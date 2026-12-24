@@ -33,7 +33,8 @@ The facts of a component live in its npm package, because each app can have anot
 | `facts.py` | The command `facts` |
 | `rule.py` | `Finding` and `at` |
 | `rules_markup.py` | The rules `AK-01` and `AK-04` to `AK-08` for the markup |
-| `rules_style.py` | The rules `AK-02`, `AK-03` and `AK-04` for the styles |
+| `rules_style.py` | The rules `AK-02`, `AK-03`, `AK-04` and `AK-10` for the styles |
+| `rules_package.py` | The rule `AK-09`: an import of a package that the nearest `package.json` does not name |
 | `audit.py` | The command `audit` |
 
 - **Requirements:** `AS-01` facts, `AS-02` audit, `AS-03` theme, `AS-04` text readers, `AS-05` colours, `AS-06` cascade, `AS-10` the examples of the skills.
@@ -44,9 +45,10 @@ The facts of a component live in its npm package, because each app can have anot
 - **Mismatch:** a version outside the range that the app or a package declares, or 2 versions of 1 package. The packages have independent versions.
 - **Fault in the facts:** the pattern `app-screen` of version 0.0.0 gives an `h3` after an `h1`. A test names this 1 finding.
 - **Browser proof:** Chromium 161 gave the same value for the 29 cases of `test_ui_cascade.py`.
+- **Grid proof:** 12 pages at 390 px gave the rule `AK-10`. A table inside an item of a grid made the page 805 px wide with no column and 820 px with `1fr`. A table that is a direct item, or a column of `minmax(0, 1fr)`, gave 379 px.
 
 ### Add an audit rule
 
-1. Add a function to `rules_markup.py` or `rules_style.py`, and add it to `RULES`.
+1. Add a function to `rules_markup.py`, `rules_style.py` or `rules_package.py`, and add it to `RULES`.
 2. Add a hit and a near miss to the tables in `test_ui_audit.py`.
 3. Add the code to `skills/astro-check/references/questions.md`.

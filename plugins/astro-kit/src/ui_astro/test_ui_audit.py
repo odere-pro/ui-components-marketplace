@@ -6,19 +6,18 @@ from pathlib import Path
 import pytest
 
 from ui_astro import audit
-from ui_astro.app import load
+from ui_astro.app import File, load
 from ui_astro.catalog import catalog
 from ui_astro.conftest import Run, Write
 from ui_astro.rules_markup import RULES as MARKUP_RULES
+from ui_astro.rules_package import undeclared
 from ui_astro.rules_style import RULES as STYLE_RULES
 
 pytestmark = pytest.mark.req("AS-02")
 
 Capture = pytest.CaptureFixture[str]
-IMPORTS = "".join(
-    f"import {name} from '@odere-pro/astro/{name}.astro';\n"
-    for name in ("Button", "Card", "DocLayout", "EmptyState", "Field", "PageTitle", "Part", "Section")
-)
+NAMES = ("Button", "Card", "DataTable", "DocLayout", "EmptyState", "Field", "PageTitle", "Part", "Section", "Table")
+IMPORTS = "".join(f"import {name} from '@odere-pro/astro/{name}.astro';\n" for name in NAMES)
 IMPORTED = re.compile(r"@odere-pro/astro/(\w+)\.astro")
 EXAMPLE = re.compile(r"```astro\n(.*?)```", re.S)
 
@@ -31,6 +30,11 @@ def run(app: Write, capsys: Capture) -> Run:
         return code, capsys.readouterr().out.splitlines()[1:-1]
 
     return _run
+
+
+def _grid(inner: str, columns: str) -> str:
+    style = f"<style>.b {{ display: grid; {columns} }}</style>"
+    return f'{style}<div class="a b">{inner}</div>'
 
 
 HITS = {
@@ -85,6 +89,11 @@ HITS = {
         '<Button label="a" seal /><Button label="b" seal={true} />',
         '<Button label="a" seal /><EmptyState title="a" text="b" buttonLabel="c" seal />',
     ],
+    "AK-10": [
+        _grid("<section><Table {...t} /></section>", ""),
+        _grid("<section><Table {...t} /></section>", "grid-template-columns: 1fr;"),
+        _grid("{rows.map((r) => <Card title='a' text='b'><DataTable {...r} /></Card>)}", ""),
+    ],
     "AK-08": [
         "<Button />",
         '<Button label="a" variant="primary" />',
@@ -93,6 +102,13 @@ HITS = {
     ],
 }
 MISSES = [
+    _grid("<Table {...t} />", ""),
+    _grid("<><Table {...t} /></>", ""),
+    _grid("<section><Table {...t} /></section>", "grid-template-columns: minmax(0, 1fr);"),
+    _grid("<section><Table {...t} /></section>", "grid-template-columns: 200px 400px;"),
+    _grid("<section><p>x</p></section>", ""),
+    _grid("<section><p>x</p></section>", "") + "<div><section><Table {...t} /></section></div>",
+    _grid("<section><Table {...t} /></section>", "").replace("display: grid", "display: flex"),
     "<!-- <button>x</button> -->",
     "{/* <table></table> */}",
     "<script>const a = '<button>';</script>",
@@ -194,6 +210,26 @@ def test_the_examples_of_the_facts_give_the_1_real_fault_only(app: Write, fixtur
     code = audit.main(["--root", str(app(pages))])
     fault = "AK-05 src/app-screen.astro:51 <EmptyState> gives an h3 after an h1"
     assert (code, capsys.readouterr().out.splitlines()[1:-1]) == (1, [fault])
+
+
+def test_an_import_of_a_package_that_the_app_does_not_name_is_a_fault(app: Write, capsys: Capture) -> None:
+    page = "---\nimport { add16 } from '@odere-pro/icons';\nimport '@odere-pro/css/theme.css';\n---\n"
+    root = app({"package.json": '{"dependencies": {"@odere-pro/css": "0.0.0"}}', "src/a.astro": page, "src/b.css": ""})
+    assert audit.main(["--root", str(root)]) == 1
+    fault = "AK-09 src/a.astro:2 @odere-pro/icons is not in package.json: add it as a dependency of the app"
+    assert capsys.readouterr().out.splitlines()[1:-1] == [fault]
+
+
+def test_a_page_with_no_package_file_above_it_is_not_judged(tmp_path: Path) -> None:
+    page = File("a.astro", "---\nimport { add16 } from '@odere-pro/icons';\n---\n")
+    assert list(undeclared(tmp_path, page)) == []
+
+
+def test_the_nearest_package_file_names_the_packages_of_a_page(app: Write) -> None:
+    page = "---\nimport { add16 } from '@odere-pro/icons';\n---\n"
+    own = '{"devDependencies": {"@odere-pro/icons": "0.0.0"}}'
+    root = app({"package.json": "{}", "apps/shop/package.json": own, "apps/shop/src/a.astro": page})
+    assert audit.main(["--root", str(root)]) == 0
 
 
 def test_a_css_file_is_checked_for_styles_only(run: Run) -> None:

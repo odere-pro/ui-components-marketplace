@@ -6,10 +6,11 @@ timestamp: 2026-12-23T12:00:00Z
 
 # TODO: ui_astro
 
-**Bottom line:** 7 open items. Remove an item when it is done.
+**Bottom line:** 8 open items. Remove an item when it is done.
 
 | Item | Why it is open | Who decides |
 |---|---|---|
+| `AK-10` reads 1 file and a selector of 1 class | The grid can be in the layout and the table in the page. It must follow each slot | owner |
 | The model evals of the 8 skills did not run | A run costs money and needs a yes | owner |
 | `theme` does not compute `oklch()`, `lab()` and `color-mix()` | It reports them as `TH-02`. The conversion needs its own test values | owner |
 | `audit` does not read a style with `lang`, such as SCSS | A parser for each language needs a package, and plugin code uses the standard library only | owner |

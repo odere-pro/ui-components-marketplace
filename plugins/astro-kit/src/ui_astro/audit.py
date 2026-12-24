@@ -11,12 +11,14 @@ from ui_astro.files import BadInput, folder, plural, rel
 from ui_astro.packages import ASTRO
 from ui_astro.rule import Finding
 from ui_astro.rules_markup import RULES as MARKUP_RULES
+from ui_astro.rules_package import undeclared
 from ui_astro.rules_style import RULES as STYLE_RULES
 
 
-def audit(files: Iterable[File], facts: Catalog) -> list[Finding]:
+def audit(root: Path, files: Iterable[File], facts: Catalog) -> list[Finding]:
     found = set()
     for file in files:
+        found |= set(undeclared(root, file))
         rules = (*MARKUP_RULES, *STYLE_RULES) if file.path.endswith(ASTRO_FILE) else STYLE_RULES
         for rule in rules:
             found |= set(rule(file, facts))
@@ -59,7 +61,7 @@ def main(argv: list[str] | None = None) -> int:
         if facts is None:
             print(f"audit: {ASTRO} has no facts for this app, so nothing is checked")
             return 1
-        findings, skipped = audit(files, facts), unread(files)
+        findings, skipped = audit(root, files, facts), unread(files)
     except BadInput as exc:
         print(f"audit: {exc}", file=sys.stderr)
         return 2
