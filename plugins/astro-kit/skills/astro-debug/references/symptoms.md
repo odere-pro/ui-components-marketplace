@@ -42,6 +42,13 @@ Bottom line: find the symptom, do the checks from top to bottom, and stop at the
 | The value comes from data | Correct the data, or show the empty state |
 | The prop is from another version | Run `facts`, and use the props of the installed version |
 
+## A component ignores a prop
+
+| Check | Fix |
+|---|---|
+| `audit` prints `AK-08` for the prop | The installed version has no such prop. Search the facts for the component that has it now |
+| The prop is a native attribute, and the root of the component is not the control | Read the heading "Mistakes" of that component |
+
 ## The page scrolls sideways on a phone
 
 | Check | Fix |
@@ -65,6 +72,8 @@ Bottom line: find the symptom, do the checks from top to bottom, and stop at the
 | The script looks for the element before it is there | Listen on `document` |
 | Another listener stops the event | Search the app for `stopPropagation` |
 | A button must send a form | Read the heading "Needs" of the field component |
+| Enter does not send a form of 2 or more text fields | Add `<button type="submit" hidden></button>` to the form |
+| The server gets the name of a file and no content | Read the heading "Needs" of the file component |
 
 ## A part stops after a page change
 

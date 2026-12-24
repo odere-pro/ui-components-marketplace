@@ -19,16 +19,19 @@ Bottom line: a part is done when it shows its data, no data, an error, a wait an
 
 ## The error of a form value
 
-The Field writes its `message` when the page is made. No script can turn it on later. So the place of the check decides:
+A form part writes its `message` when the page is made. No script can turn it on later. So the place of the check decides:
 
 - **The server checks the form:** send the form, and make the page again with `value`, `message` and `invalidLabel`.
-- **The browser checks the form:** keep the text of the error beside the Field and hide it. Then set 2 standard attributes on the control. The Field shows the state from `aria-invalid`.
+- **The browser checks the form:** keep the text of the error beside the part and hide it. Then set 2 standard attributes on the control. The part shows the state from `aria-invalid`.
+
+This works for each part that holds 1 native control: a short text, a long text, a list of options or a file. `form.elements.namedItem(name)` gives the control.
 
 ```astro
 <form id="store-form" novalidate>
   <Field label="Store name (required)" name="store" required />
   <p id="store-error" class="error" hidden>Enter the name of the store.</p>
   <Button id="send-store" label="Send the store" />
+  <button type="submit" hidden></button>
 </form>
 
 <script>
@@ -51,10 +54,14 @@ The Field writes its `message` when the page is made. No script can turn it on l
 </script>
 ```
 
-- If the Field has a `help`, keep its `id` in `aria-describedby` after the `id` of the error.
+- Give each part with a check its own error text. Mark each wrong part, then move the focus to the first one.
+- Keep the hidden button. A Button does not send a form, and Enter sends a form of 2 or more text fields only when a submit button exists.
+- A group of answers has no single control. Put its error text beside the group, and move the focus to its first answer.
+- A server never gives a file back. After an error, ask for the file again.
+- If the part has a `help`, keep its `id` in `aria-describedby` after the `id` of the error.
 - Style the text with `--ui-color-agent-error` for an edge and `--ui-color-text` for the words.
 - Do not use an ErrorNote for 1 field. It is for a load that failed.
-- Do not add an element inside the Field, and do not look for its `data-part`.
+- Do not add an element inside the part, and do not look for its `data-part`.
 
 ## Rules
 

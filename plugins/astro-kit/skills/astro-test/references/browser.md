@@ -30,6 +30,8 @@ Astro 7.5.2 puts `astro preview` in the background when an agent starts it. The 
 | A part is there | `getByRole` with the name from the label that you gave it |
 | A dialog | Open it with its button, find the button in `getByRole('dialog')`, and assert the result on the page |
 | A form | Send a wrong value, and assert the message and the value that stays |
+| A file | `setInputFiles` on the control with a small file, then send the form and assert what the server gets |
+| A menu or a panel | Open it with Enter, use the arrow keys, close it with Escape, and assert that the focus is on its button again |
 | The keyboard | `Tab` to the control, `toBeFocused`, then `Enter` |
 | Both modes | `test.use({ colorScheme })`, and 1 press on the switch |
 | The mode stays | Load the page again and compare the background of the `html` element |

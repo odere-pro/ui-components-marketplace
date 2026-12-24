@@ -24,6 +24,7 @@ If you find no changelog, say so. Then use the difference of the facts.
 | Difference | What to do |
 |---|---|
 | A prop is gone or has a new name | Change each use of it. The code `AK-08` finds the old name |
+| A prop is gone and a new component has it | Use the new component in its place. The old prop gives no error at run time |
 | A default value is new | Look at each use that does not set the prop |
 | An event has another name or another `event.detail` | Change the listener. No check finds this fault, so test the action |
 | A `--ui-` variable is gone | Change the CSS of the app. The code `TH-04` finds the old name |
