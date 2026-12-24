@@ -20,7 +20,8 @@ Write the plan of one screen before the code. The plan names the job, the one ma
 8. Write the real words: the title, each label, the buttons, the empty state and each error message (CON-01 to CON-07). Write no sample text such as "Lorem ipsum" or "Title here".
 9. Write the keyboard path from the first Tab to the end of the job. Say where focus goes after each action, dialog and error (ACC-07 to ACC-10).
 10. Write the plan in the shape of references/plan-template.md. If the user names a file, write it there. If not, give the plan in the answer.
-11. Read the plan again as a user with a phone, then with a slow connection, then with the keyboard only. Correct what fails. List what you assumed and what stays open.
+11. Read the plan again as a user with a phone, then with a slow connection, then with the keyboard only. Correct what fails.
+12. In the answer, name the main action, the states that need a decision, what you assumed and what stays open.
 
 ## References and examples
 

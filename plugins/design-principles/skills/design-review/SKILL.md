@@ -26,6 +26,7 @@ Give a ranked list of design findings. Each one names a place, a principle with 
 - For one pair, run `PYTHONPATH=${CLAUDE_PLUGIN_ROOT}/src python3 -m ui_principles.contrast "<front>" "<ground>"`. Add `--need 3` for large text, an edge or an icon.
 - For many pairs, add `--pairs -` and give one line for each pair on the input: `<name> | <front> | <ground> | <need>`. The command then needs no file.
 - Put each colour in quotes. A shell reads `#` as the start of a comment.
+- Run each command alone and in the form above. A permission rule allows that form, and refuses a shell variable or a second command.
 
 ## References and examples
 

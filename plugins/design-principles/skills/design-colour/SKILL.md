@@ -1,6 +1,6 @@
 ---
 name: design-colour
-description: "Choose, name and check the colours of an interface by role, in light and dark mode, with a contrast ratio that code computes. Use when asked for a palette, a colour scheme, colour roles or colour variables, a dark mode, an accent or a status colour, or when asked if a colour pair has enough contrast or passes WCAG, in any framework. Not for a review of a whole screen (design-review), not for the colours of a chart, and not for the theme file of the @odere-pro components."
+description: "Choose, name and check the colours of an interface by role, in light and dark mode, with a contrast ratio that code computes. Use when asked for a palette, a colour scheme, colour roles or colour variables, a dark mode, an accent or a status colour, or when asked if a colour pair has enough contrast or passes WCAG, in any framework. Not for a review of a whole screen (design-review), not for the colours of a chart, and not for the theme file of a component library that has its own theme skill."
 allowed-tools: Read, Glob, Grep, Bash(PYTHONPATH=* python3 -m ui_principles.contrast*)
 ---
 
@@ -26,6 +26,7 @@ Give each colour a role, then let code compute the ratio of each pair in each mo
 - For a see-through ground, add `--over "<the solid colour below it>"`. A see-through front is mixed with its ground.
 - For many pairs, add `--pairs <file>`, or `--pairs -` to give the lines on the input. references/roles.md has the format.
 - Put each colour in quotes. A shell reads `#` as the start of a comment.
+- Run each command alone and in the form above. A permission rule allows that form, and refuses a shell variable or a second command.
 
 ## References and examples
 
