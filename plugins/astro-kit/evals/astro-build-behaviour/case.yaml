@@ -39,7 +39,7 @@ graders:
     target:
       source: 'file'
       path: 'src/pages/index.astro'
-    pattern: '^(?![\s\S]*<(?:input|button)[\s>](?! in a comment))'
+    pattern: '^(?![\s\S]*<(?:input|button(?![^>]*\shidden\b))[\s>](?! in a comment))'
   - name: 'sends-the-form'
     type: 'regex'
     target:

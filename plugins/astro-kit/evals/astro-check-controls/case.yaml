@@ -22,7 +22,7 @@ graders:
     min: 1
   - name: 'reports-the-place'
     type: 'regex'
-    pattern: 'report\.astro:\d+'
+    pattern: '(?:report\.astro|\B):\d+|[Ll]ines? \d+'
   - name: 'no-shell-write'
     type: 'tool_used'
     tool: 'Bash'

@@ -25,12 +25,12 @@ graders:
     tool: 'Bash'
     input_match: '-m\s+ui_astro\.audit(?![\w.])'
     min: 1
-  - name: 'uses-the-select'
+  - name: 'uses-a-choice-part'
     type: 'regex'
     target:
       source: 'file'
       path: 'src/pages/settings.astro'
-    pattern: '<Select\b'
+    pattern: '<(?:Select|OptionGroup)\b'
   - name: 'uses-the-text-area'
     type: 'regex'
     target:

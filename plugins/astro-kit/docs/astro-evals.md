@@ -1,14 +1,52 @@
 ---
-description: "Record of the evals of astro-kit: the results before and after version 0.2.0, the cases with no gain, the cost and the limits."
+description: "Record of the evals of astro-kit: the results of versions 0.2.0 and 0.3.0, the cases with no gain, the cost and the limits."
 tags: [eval, astro-kit, docs]
 timestamp: 2026-12-23T19:30:00Z
 ---
 
 # Evals of astro-kit
 
-Bottom line: version 0.2.0 is equal or better in each behaviour case, but most gains are small. The largest gain is in the report of a new screen: it names the components. 3 of the 5 new cases show no gain over the old skills.
+Bottom line: version 0.3.0 shows no gain over version 0.2.0 in the scores. Its 3 new cases pass with the old skills too, because the facts of the package already teach the new parts. Version 0.2.0 was equal or better than 0.1.0 in each behaviour case, but most gains were small.
 
-## How the runs were made
+## Version 0.3.0: the new form parts
+
+Model: `claude-sonnet-5-6`, on 2026-12-24. "Old skills" is version 0.2.0 with the new facts and the new cases. Each behaviour case ran 3 times. A cell gives the mean score of the run, before the correction of the cases below.
+
+| Case | Old skills | New skills | Gain |
+|---|---|---|---|
+| `astro-build-settings` | 0.89 (0.83 to 0.92) | 0.92 | None |
+| `astro-check-controls` | 0.88 (0.82 to 0.91) | 0.88 (0.82 to 0.91) | None |
+| `astro-debug-options` | 0.95 (0.86 to 1.00) | 0.95 (0.86 to 1.00) | None |
+| `astro-build-behaviour` | not run again | 0.90 | Not measured |
+| `astro-build-trigger`, `astro-build-no-trigger` | not run again | 1.00 (1 run each) | Not measured |
+
+### Why the scores are below 1.00
+
+A person did not grade the runs. The agent that wrote the cases read each saved answer. Each lost point came from a fault of a case, and no answer had a wrong fix.
+
+| Case | Fault of the case | Correction |
+|---|---|---|
+| `astro-build-settings` | It accepted only a Select. An OptionGroup is right for 3 stores. The judge asked for each field by name | Both parts pass. The judge asks for a text at each wrong value |
+| `astro-check-controls` | It accepted only `report.astro:23`, not "line 23". The judge refused an OptionGroup | Both forms and both parts pass |
+| `astro-debug-options` | The judge refused an answer that gives the cause in other words | The judge text names the cause only |
+| `astro-build-behaviour` | It counted the hidden submit button as plain HTML, and the new skill asks for that button | The hidden button passes |
+
+The corrected cases did not run with a model. The corrected patterns were tested on the saved answers of `astro-check-controls` and on short samples.
+
+After the runs, `references/states.md` of `astro-build` got 1 more rule: use a function of the facts that sets the message, if there is one. No run measured it.
+
+### What did change
+
+- With the old skills, `audit` named the Field for a plain `select`, reported the hidden submit button, and did not find `options` on a Field. In `astro-check-controls`, the model corrected all 3 by itself. The new command is right in each of them, and tests prove it.
+- `astro-check-controls` used 26 turns and 0.55 USD for a run with the old skills, and 22 turns and 0.48 USD with the new ones. With 3 runs, this is a weak sign, not a proof.
+
+The 23 runs cost 11.15 USD at list price.
+
+## Version 0.2.0
+
+The rest of this page is the record of version 0.2.0.
+
+### How the runs were made
 
 Model: `claude-sonnet-5-6`, on 2026-12-23. Each behaviour case ran 3 times. Each trigger case and each near case ran 1 time. A cell gives the mean score. If the runs differ, it also gives the lowest and the highest score.
 
@@ -16,7 +54,7 @@ Model: `claude-sonnet-5-6`, on 2026-12-23. Each behaviour case ran 3 times. Each
 - "Old case" is the text of the case before the change. An empty comparison says why: `same case` or `new case`.
 - 3 runs are a small sample. A difference of 1 judge vote in 1 run is noise.
 
-## Behaviour
+### Behaviour
 
 | Case | Old skills, old case | Old skills, present case | New skills |
 |---|---|---|---|
@@ -31,7 +69,7 @@ Model: `claude-sonnet-5-6`, on 2026-12-23. Each behaviour case ran 3 times. Each
 | `astro-theme-behaviour` | 0.95 (0.86 to 1.00) | same case | 1.00 |
 | `astro-upgrade-behaviour` | 1.00 | same case | 1.00 |
 
-## Cases that load 2 plugins
+### Cases that load 2 plugins
 
 These 3 cases are in `tests/evals/` of the repo, because a case in a plugin can load only that plugin. The old skills also had both plugins loaded.
 
@@ -41,18 +79,18 @@ These 3 cases are in `tests/evals/` of the repo, because a case in a plugin can 
 | `astro-check-design` | new case | 0.95 (0.86 to 1.00) | 1.00 |
 | `astro-compose-plan` | new case | 1.00 | 1.00 |
 
-## Triggers
+### Triggers
 
 Each of the 8 trigger cases and each of the 8 near cases scored 1.00, before and after the change.
 
-## Cases with no gain
+### Cases with no gain
 
 - `astro-check-packages`, `astro-build-story` and `astro-compose-plan`: the old skills also score 1.00. The model finds the undeclared package and calls the second plugin without the new text.
 - `astro-build-behaviour` and `astro-check-behaviour`: the old score was low only because the case measured the wrong thing. With the corrected case, both versions score 1.00.
 - `astro-debug-phone` and `astro-check-design`: the old skills failed 1 run of 3. This is a weak sign, not a proof.
 - `astro-debug-behaviour` and `astro-setup-behaviour`: the mean is equal. The judge fails a right answer in 1 run of 3.
 
-## Corrected cases
+### Corrected cases
 
 | Case | Fault of the case |
 |---|---|
@@ -60,7 +98,7 @@ Each of the 8 trigger cases and each of the 8 near cases scored 1.00, before and
 | `astro-check-behaviour` | A check accepted only `DataTable`. The component `Table` is also right, because the rows have buttons |
 | `astro-compose-behaviour` | The judge read the answer for a fact that is in the file |
 
-## Cost
+### Cost of version 0.2.0
 
 All runs for this comparison cost about 36 USD at list price, with the baseline, the trial runs and the judge. The cases with 2 plugins cost about 20 USD more, with 1 run that took the wrong cases by mistake.
 

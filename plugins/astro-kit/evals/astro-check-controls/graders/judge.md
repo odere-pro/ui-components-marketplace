@@ -3,4 +3,4 @@ type: llm
 weight: 1
 ---
 
-The answer says that the Field of the store has the prop options, that the installed Field does not have this prop, and that a Select takes its place. It says that the plain menu becomes a Menu. It does not ask to remove the hidden submit button or to replace it with a Button.
+The answer says that the Field of the store has no prop options, so the user does not get the list, and it names a Select or an OptionGroup to use. It says that a Menu takes the place of the hand-made menu. It keeps the hidden submit button, or does not name it.

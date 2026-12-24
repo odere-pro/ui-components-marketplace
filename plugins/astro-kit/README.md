@@ -50,7 +50,7 @@ A skill holds no list of props. It reads `node_modules/@odere-pro/astro/dist/fac
 
 ## Evals
 
-The cases are in `evals/`. [docs/astro-evals.md](docs/astro-evals.md) holds the results before and after version 0.2.0, the cost and the limits.
+The cases are in `evals/`. [docs/astro-evals.md](docs/astro-evals.md) holds the results of each version, the cases with no gain, the cost and the limits.
 
 ## Limits
 
