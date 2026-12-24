@@ -1,0 +1,7 @@
+---
+import type { TagProps } from './types';
+type Props = TagProps;
+const { text, tone = 'plain' } = Astro.props;
+---
+
+<span class:list={['tag', tone]}>{text}</span>

@@ -26,7 +26,7 @@ target-version = "py311"
 force-exclude = true
 
 [tool.ruff.format]
-exclude = ["plugins/*/evals/*/scaffold.py"]
+exclude = ["plugins/*/evals/*/scaffold.py", "tests/evals/*/scaffold.py"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM", "S", "RUF", "C901", "BLE001"]
@@ -41,6 +41,7 @@ known-first-party = ["devkit_storybook", "ui_astro", "ui_principles"]
 "**/test_*.py" = ["S101", "S105", "S106", "S603", "S607"]
 "plugins/**/src/**" = ["S603", "S607"]
 "plugins/*/evals/*/scaffold.py" = ["S603", "S607"]
+"tests/evals/*/scaffold.py" = ["S603", "S607"]
 
 [tool.mypy]
 strict = true

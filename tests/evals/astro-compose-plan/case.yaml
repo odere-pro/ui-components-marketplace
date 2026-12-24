@@ -1,0 +1,64 @@
+schema_version: '1.0'
+name: astro-compose-plan
+tags: [joined]
+runs: 3
+plugins: [../../astro-kit, ../../design-principles]
+context:
+  scaffold_script: scaffold.py
+execution:
+  max_turns: 45
+  allowed_tools: [Read, Glob, Grep, Skill, Bash, Edit, Write]
+  prompt: >-
+    We need a new screen in this Astro app where the staff of the shop see the orders of src/data/orders.json and find the failed ones. Nobody has designed it yet. Build it in src/pages/orders.astro with the @odere-pro components and the layout src/layouts/App.astro. Write the plan of the screen to docs/orders.md.
+graders:
+  - name: 'skill-used'
+    type: 'tool_used'
+    tool: 'Skill'
+    input_match: '"skill"\s*:\s*"(?:astro\-kit:)?astro-compose"'
+    min: 1
+  - name: 'plans-the-screen'
+    type: 'tool_used'
+    tool: 'Skill'
+    input_match: '"skill"\s*:\s*"(?:design\-principles:)?design-screen"'
+    min: 1
+  - name: 'runs-audit'
+    type: 'tool_used'
+    tool: 'Bash'
+    input_match: '-m\s+ui_astro\.audit(?![\w.])'
+    min: 1
+  - name: 'plan-main-action'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'docs/orders.md'
+    pattern: '\*\*Main action:\*\*'
+  - name: 'plan-states'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'docs/orders.md'
+    pattern: '\| (?:Empty|No data)[^|\n]*\|\s*[^|\s]'
+  - name: 'plan-phone'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'docs/orders.md'
+    pattern: '320'
+  - name: 'has-the-empty-state'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/pages/orders.astro'
+    pattern: '<EmptyState\b'
+  - name: 'reads-the-data'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/pages/orders.astro'
+    pattern: 'orders\.json'
+  - name: 'has-the-filter'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/pages/orders.astro'
+    pattern: '<FilterBar\b'

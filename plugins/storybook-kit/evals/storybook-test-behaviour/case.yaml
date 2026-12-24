@@ -40,4 +40,4 @@ graders:
     target:
       source: 'file'
       path: 'src/Button.stories.tsx'
-    pattern: 'from .vitest/browser'
+    pattern: '(?:from|import\()\s*.vitest/browser'

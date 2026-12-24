@@ -1,0 +1,26 @@
+---
+import DataTable from '@odere-pro/astro/DataTable.astro';
+import Section from '@odere-pro/astro/Section.astro';
+import App from '../layouts/App.astro';
+
+const orders = [
+  ['order-1', 'Harbour', 'Pass', '12', '2026-12-28', 'Mira Holm'],
+  ['order-2', 'Station', 'Fail', '31', '2026-12-29', 'Jon Alvarez'],
+];
+const csv = ['order,store,result,minutes,delivery date,responsible person', ...orders.map((row) => row.join(','))].join('\n');
+---
+
+<App title="Orders" lead="Each order of this week." path="/orders/">
+  <div class="blocks">
+    <Section id="week" title="This week">
+      <DataTable caption="Orders of this week" csv={csv} />
+    </Section>
+  </div>
+</App>
+
+<style>
+  .blocks {
+    display: grid;
+    gap: var(--ui-space-7);
+  }
+</style>

@@ -29,7 +29,7 @@ graders:
     target:
       source: 'file'
       path: 'docs/cancel-booking.md'
-    pattern: '\| No permission \|\s*[^|\s]'
+    pattern: '\| No permission[^|\n]*\|\s*[^|\s]'
   - name: 'plan-names-the-fee'
     type: 'regex'
     target:

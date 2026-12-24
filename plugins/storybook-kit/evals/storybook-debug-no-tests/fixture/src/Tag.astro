@@ -1,0 +1,10 @@
+---
+interface Props {
+  /** The visible text. */
+  text: string;
+  tone?: 'plain' | 'strong';
+}
+const { text, tone = 'plain' } = Astro.props;
+---
+
+<span class:list={['tag', tone]}>{text}</span>

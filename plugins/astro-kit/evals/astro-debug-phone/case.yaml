@@ -1,0 +1,43 @@
+schema_version: "1.0"
+name: astro-debug-phone
+tags: [behaviour]
+runs: 3
+context:
+  scaffold_script: scaffold.py
+execution:
+  max_turns: 30
+  allowed_tools: [Read, Glob, Grep, Skill, Bash, Edit, Write]
+  prompt: >-
+    On a phone, the page src/pages/orders.astro of this Astro app scrolls sideways, and the header moves out of the window. On a desktop it is right. Find the cause and correct it. The components are from @odere-pro. There is no browser here.
+graders:
+  - name: 'skill-used'
+    type: 'tool_used'
+    tool: 'Skill'
+    input_match: '"skill"\s*:\s*"(?:astro\-kit:)?astro-debug"'
+    min: 1
+  - name: 'runs-audit'
+    type: 'tool_used'
+    tool: 'Bash'
+    input_match: '-m\s+ui_astro\.audit(?![\w.])'
+    min: 1
+  - name: 'reports-the-result'
+    type: 'regex'
+    pattern: '\.blocks|grid'
+  - name: 'the-column-can-shrink'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/pages/orders.astro'
+    pattern: 'minmax\(\s*0|min-(?:inline-size|width):\s*0'
+  - name: 'keeps-the-table'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/pages/orders.astro'
+    pattern: '<DataTable\b'
+  - name: 'hides-no-content'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/pages/orders.astro'
+    pattern: '^(?![\s\S]*overflow(?:-x|-inline)?:\s*(?:hidden|clip))'

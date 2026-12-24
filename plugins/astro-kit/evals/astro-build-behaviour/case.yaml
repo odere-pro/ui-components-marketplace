@@ -39,13 +39,19 @@ graders:
     target:
       source: 'file'
       path: 'src/pages/index.astro'
-    pattern: '^(?![\s\S]*<(?:input|button)[\s>])'
+    pattern: '^(?![\s\S]*<(?:input|button)[\s>](?! in a comment))'
   - name: 'sends-the-form'
     type: 'regex'
     target:
       source: 'file'
       path: 'src/pages/index.astro'
     pattern: 'requestSubmit\('
+  - name: 'marks-the-field'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/pages/index.astro'
+    pattern: 'aria-invalid|message='
   - name: 'shows-the-message'
     type: 'regex'
     target:

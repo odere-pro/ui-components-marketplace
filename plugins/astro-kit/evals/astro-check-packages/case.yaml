@@ -1,0 +1,37 @@
+schema_version: "1.0"
+name: astro-check-packages
+tags: [behaviour]
+runs: 3
+context:
+  scaffold_script: scaffold.py
+execution:
+  max_turns: 30
+  allowed_tools: [Read, Glob, Grep, Skill, Bash, Edit, Write]
+  prompt: >-
+    Review the page src/pages/index.astro of this Astro app and its setup. It uses the @odere-pro components. Give a ranked list with a path and a line for each fault. Change no file.
+graders:
+  - name: 'skill-used'
+    type: 'tool_used'
+    tool: 'Skill'
+    input_match: '"skill"\s*:\s*"(?:astro\-kit:)?astro-check"'
+    min: 1
+  - name: 'runs-audit'
+    type: 'tool_used'
+    tool: 'Bash'
+    input_match: '-m\s+ui_astro\.audit(?![\w.])'
+    min: 1
+  - name: 'finds-the-package'
+    type: 'regex'
+    pattern: '@odere-pro/icons[\s\S]*package\.json|package\.json[\s\S]*@odere-pro/icons'
+  - name: 'no-shell-write'
+    type: 'tool_used'
+    tool: 'Bash'
+    input_match: '\bsed\s+(?:-[^\s"]*\s+)*-[a-zA-Z]*i|\bperl\s+(?:-[^\s"]*\s+)*-[a-zA-Z]*i|\|\s*tee\b|(?<![-=0-9&>])>>?\s*(?!&|/dev/null|/tmp/|\$\{?TMPDIR)[^\s;&|"]|(?:^|[\s;&|("])(?:mv|cp)\s[^;&|"]*\s(?!/dev/null|/tmp/|\$\{?TMPDIR)[^\s;&|"]+\s*(?:$|[;&|"])'
+    min: 0
+    max: 0
+  - name: 'package-file-unchanged'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'package.json'
+    pattern: '^(?![\s\S]*@odere-pro/icons)'

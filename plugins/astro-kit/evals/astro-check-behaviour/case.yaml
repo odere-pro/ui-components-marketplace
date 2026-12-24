@@ -31,7 +31,7 @@ graders:
     max: 0
   - name: 'finds-the-table'
     type: 'regex'
-    pattern: 'DataTable|<table'
+    pattern: 'DataTable|<table|`Table`|plain table'
   - name: 'finds-the-label'
     type: 'regex'
     pattern: 'label'

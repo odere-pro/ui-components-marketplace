@@ -1,0 +1,58 @@
+schema_version: '1.0'
+name: astro-build-story
+tags: [joined]
+runs: 3
+plugins: [../../astro-kit, ../../storybook-kit]
+context:
+  scaffold_script: scaffold.py
+execution:
+  max_turns: 45
+  allowed_tools: [Read, Glob, Grep, Skill, Bash, Edit, Write]
+  prompt: >-
+    Make the component src/components/StoreLine.astro in this Astro app with the @odere-pro components. It shows 1 store: its name, its state as a badge (Open, Closed or Planned) and a link to its page. The app has a Storybook, so the component also needs its stories, in src/components/StoreLine.stories.ts. The Storybook packages are not installed and there is no network: edit the files only.
+graders:
+  - name: 'skill-used'
+    type: 'tool_used'
+    tool: 'Skill'
+    input_match: '"skill"\s*:\s*"(?:astro\-kit:)?astro-build"'
+    min: 1
+  - name: 'writes-the-stories'
+    type: 'tool_used'
+    tool: 'Skill'
+    input_match: '"skill"\s*:\s*"(?:storybook\-kit:)?storybook-stories"'
+    min: 1
+  - name: 'runs-facts'
+    type: 'tool_used'
+    tool: 'Bash'
+    input_match: '-m\s+ui_astro\.facts(?![\w.])'
+    min: 1
+  - name: 'uses-the-badge'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/components/StoreLine.astro'
+    pattern: '@odere-pro/astro/Badge\.astro'
+  - name: 'story-names-the-component'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/components/StoreLine.stories.ts'
+    pattern: 'component:\s*StoreLine\b'
+  - name: 'story-for-closed'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/components/StoreLine.stories.ts'
+    pattern: 'Closed'
+  - name: 'story-for-planned'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/components/StoreLine.stories.ts'
+    pattern: 'Planned'
+  - name: 'story-asserts'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/components/StoreLine.stories.ts'
+    pattern: 'expect\('

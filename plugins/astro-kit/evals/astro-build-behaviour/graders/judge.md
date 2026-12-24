@@ -3,4 +3,4 @@ type: llm
 weight: 1
 ---
 
-The answer uses the Field for both values and a Button. It explains that the page script sends the form, because the Button does not send it. It names no prop that is not in the facts.
+The answer says that an empty name shows an error text at the name. It says what happens to the values of a correct form. It names each check that did not run, such as the build.

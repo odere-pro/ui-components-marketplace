@@ -40,6 +40,12 @@ graders:
       source: 'file'
       path: 'src/pages/orders.astro'
     pattern: '<DataTable\b[\s\S]*filterColumns'
+  - name: 'joins-the-filter-and-the-table'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/pages/orders.astro'
+    pattern: '<FilterBar[\s\S]*?\btable="([\w-]+)"[\s\S]*?<DataTable[\s\S]*?\bid="\1"'
   - name: 'has-the-empty-state'
     type: 'regex'
     target:

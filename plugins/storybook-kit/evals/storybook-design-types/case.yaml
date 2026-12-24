@@ -1,0 +1,43 @@
+schema_version: "1.0"
+name: storybook-design-types
+tags: [behaviour]
+runs: 3
+context:
+  scaffold_script: scaffold.py
+execution:
+  max_turns: 30
+  allowed_tools: [Read, Glob, Grep, Skill, Bash, Edit, Write]
+  prompt: >-
+    Which prop values of the components in src have no story yet? Give a list with the component, the prop and the value. Do not plan new content. Change no file.
+graders:
+  - name: 'skill-used'
+    type: 'tool_used'
+    tool: 'Skill'
+    input_match: '"skill"\s*:\s*"(?:storybook\-kit:)?storybook-(?:design|audit)"'
+    min: 1
+  - name: 'runs-states'
+    type: 'tool_used'
+    tool: 'Bash'
+    input_match: '-m\s+devkit_storybook\.states(?![\w.])'
+    min: 1
+  - name: 'finds-warning'
+    type: 'regex'
+    pattern: 'warning'
+  - name: 'finds-wide'
+    type: 'regex'
+    pattern: 'wide'
+  - name: 'finds-the-loading-state'
+    type: 'regex'
+    pattern: 'loading'
+  - name: 'no-shell-write'
+    type: 'tool_used'
+    tool: 'Bash'
+    input_match: '\bsed\s+(?:-[^\s"]*\s+)*-[a-zA-Z]*i|\bperl\s+(?:-[^\s"]*\s+)*-[a-zA-Z]*i|\|\s*tee\b|(?<![-=0-9&>])>>?\s*(?!&|/dev/null|/tmp/|\$\{?TMPDIR)[^\s;&|"]|(?:^|[\s;&|("])(?:mv|cp)\s[^;&|"]*\s(?!/dev/null|/tmp/|\$\{?TMPDIR)[^\s;&|"]+\s*(?:$|[;&|"])'
+    min: 0
+    max: 0
+  - name: 'stories-unchanged'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/Tag.stories.ts'
+    pattern: 'export const Danger'
