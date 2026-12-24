@@ -197,7 +197,7 @@ def test_the_clean_app_has_no_finding(fixtures: Path, capsys: Capture) -> None:
     assert capsys.readouterr().out.splitlines()[-1] == "audit: 4 files, 0 findings, 0 not read"
 
 
-def test_the_examples_of_the_facts_give_the_1_real_fault_only(app: Write, fixtures: Path, capsys: Capture) -> None:
+def test_the_examples_of_the_facts_give_no_finding(app: Write, fixtures: Path, capsys: Capture) -> None:
     folder = fixtures / "node_modules/@odere-pro/astro/dist/facts"
     names = {path.stem for path in folder.glob("*.md")}
     pages = {
@@ -206,10 +206,9 @@ def test_the_examples_of_the_facts_give_the_1_real_fault_only(app: Write, fixtur
         for text in EXAMPLE.findall(path.read_text(encoding="utf-8"))
         if set(IMPORTED.findall(text)) <= names
     }
-    assert len(pages) > 20
+    assert len(pages) > 60
     code = audit.main(["--root", str(app(pages))])
-    fault = "AK-05 src/app-screen.astro:51 <EmptyState> gives an h3 after an h1"
-    assert (code, capsys.readouterr().out.splitlines()[1:-1]) == (1, [fault])
+    assert (code, capsys.readouterr().out.splitlines()[1:-1]) == (0, [])
 
 
 def test_an_import_of_a_package_that_the_app_does_not_name_is_a_fault(app: Write, capsys: Capture) -> None:

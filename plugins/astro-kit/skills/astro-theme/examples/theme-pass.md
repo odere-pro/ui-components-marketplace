@@ -34,13 +34,16 @@ need | system dark | system light | data-mode dark | data-mode light | pair
    3 |        5.86 |         6.78 |           5.86 |            6.78 | seal on page
    3 |        5.39 |         6.25 |           5.39 |            6.25 | seal on surface
    3 |        6.17 |         6.25 |           6.17 |            6.25 | seal on side
+   3 |        4.50 |         3.61 |           4.50 |            3.61 | aura edge on page
+   3 |        4.14 |         3.33 |           4.14 |            3.33 | aura edge on surface
+   3 |        4.74 |         3.33 |           4.74 |            3.33 | aura edge on side
    3 |        4.20 |         4.85 |           4.20 |            4.85 | muted icon on the quiet fill on surface
    3 |        3.74 |         3.97 |           3.74 |            3.97 | lead on mesh-spot
    3 |        4.22 |         3.05 |           4.22 |            3.05 | chart context on page
    3 |        4.13 |         3.00 |           4.13 |            3.00 | chart context on surface
    3 |        4.25 |         3.00 |           4.25 |            3.00 | chart context on side
    3 |        7.05 |         9.56 |           7.05 |            9.56 | filled part on track
-theme: 28 pairs in 4 states, 0 findings
+theme: 31 pairs in 4 states, 0 findings
 ```
 
 Exit code: 0.

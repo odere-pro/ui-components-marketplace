@@ -34,6 +34,9 @@ need | system dark | system light | data-mode dark | data-mode light | pair
    3 |        4.09 |         3.97 |           4.09 |            7.29 | seal on page
    3 |        3.76 |         3.66 |           3.76 |            6.72 | seal on surface
    3 |        4.31 |         3.66 |           4.31 |            6.72 | seal on side
+   3 |        4.50 |         3.61 |           4.50 |            3.61 | aura edge on page
+   3 |        4.14 |         3.33 |           4.14 |            3.33 | aura edge on surface
+   3 |        4.74 |         3.33 |           4.74 |            3.33 | aura edge on side
    3 |           ? |            ? |              ? |               ? | muted icon on the quiet fill on surface
    3 |           ? |            ? |              ? |               ? | lead on mesh-spot
    3 |        4.22 |         3.05 |           4.22 |            3.05 | chart context on page
@@ -44,7 +47,7 @@ TH-01 src/styles/theme.css:3, src/styles/theme.css:2 on-seal on seal is 4.37 and
 TH-02 src/styles/theme.css:4 cannot read the value `oklch(0.7 0 0)` of --ui-color-muted, so there is no ratio for edge of a swatch on the done wash, edge of a swatch on the error wash, lead on mesh-spot, muted icon on the quiet fill on surface, muted on page, muted on side, muted on surface
 TH-04 src/styles/theme.css:5 --ui-color-acent is not a variable of the installed theme
 TH-05 --ui-color-seal has 2 values for the light mode: #7a5cff in system light; #4b2bd6 in data-mode light, data-mode light with the system in dark
-theme: 28 pairs in 4 states, 4 findings
+theme: 31 pairs in 4 states, 4 findings
 ```
 
 Exit code: 1.

@@ -41,7 +41,7 @@ def test_the_theme_of_the_package_passes_in_each_state(run: Run) -> None:
     code, out = run("")
     assert code == 0
     assert out[1] == "changed: none"
-    assert out[-1] == "theme: 28 pairs in 4 states, 0 findings"
+    assert out[-1] == "theme: 31 pairs in 4 states, 0 findings"
     assert _ratios(out) == ["5.44", "4.97", "5.44", "4.97"]
     assert _ratios(out, "text on page") == ["16.44", "17.65", "16.44", "17.65"]
     assert _ratios(out, "text on the quiet fill on page") == ["13.78", "15.25", "13.78", "15.25"]
@@ -55,7 +55,7 @@ def test_a_pair_below_its_need_is_a_finding_with_its_place(run: Run) -> None:
     assert out[-2] == (
         f"TH-01 app.css:2 {PAIR} is 3.56 and needs 4.5, in system dark, data-mode dark: {ON} #ffffff and {SEAL} #d96629"
     )
-    assert out[-1] == "theme: 28 pairs in 4 states, 1 finding"
+    assert out[-1] == "theme: 31 pairs in 4 states, 1 finding"
 
 
 @pytest.mark.parametrize(("seal", "ratio", "code"), [("#767676", "4.54", 0), ("#777777", "4.47", 1)])
