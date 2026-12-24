@@ -28,12 +28,17 @@ Go from the symptom to 1 proven cause, and correct the app at that place.
 - `audit`: run `PYTHONPATH=${CLAUDE_PLUGIN_ROOT}/src python3 -m ui_astro.audit`. Add `--file <path>` for 1 page.
 - Add the path of the app when it is not the current folder, such as `--root apps/shop`.
 - Exit code 0 is a pass, 1 is a finding and 2 is a wrong path. The commands need Python 3.11 or newer.
+- Run each command alone and in the form above. A permission rule allows that form, and refuses a shell variable or a second command.
 
 ## References and examples
 
 - [references/symptoms.md](references/symptoms.md): from each symptom to its causes.
 - [examples/facts.md](examples/facts.md): a page that stays dark: the last finding is the cause.
 - [examples/audit.md](examples/audit.md): a build that stops at a prop: the code AK-08 names it.
+
+## With the other plugins
+
+- If the page is right and only the story is wrong, use `storybook-kit:storybook-debug`.
 
 ## Limits
 

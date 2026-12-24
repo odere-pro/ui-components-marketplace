@@ -27,12 +27,18 @@ Give a ranked list of faults with a place and a fix. Code finds the mechanical p
 - `audit`: run `PYTHONPATH=${CLAUDE_PLUGIN_ROOT}/src python3 -m ui_astro.audit`. Add `--file <path>` for 1 page.
 - Add the path of the app when it is not the current folder, such as `--root apps/shop`.
 - Exit code 0 is a pass, 1 is a finding and 2 is a wrong path. The commands need Python 3.11 or newer.
+- Run each command alone and in the form above. A permission rule allows that form, and refuses a shell variable or a second command.
 
 ## References and examples
 
 - [references/questions.md](references/questions.md): the codes of the command and the questions for the model.
 - [examples/audit.md](examples/audit.md): the review of an app with 9 faults.
 - [examples/facts.md](examples/facts.md): the setup of the same app.
+
+## With the other plugins
+
+- This skill finds the wrong use of the components. For the design of the screen, such as the order, the words and the states, use `design-principles:design-review`.
+- For the stories and the setup of a Storybook, use `storybook-kit:storybook-audit`.
 
 ## Limits
 

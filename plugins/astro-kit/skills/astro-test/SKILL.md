@@ -28,12 +28,17 @@ Prove a page with the build first, then with a browser test that uses it as a pe
 - `facts`: run `PYTHONPATH=${CLAUDE_PLUGIN_ROOT}/src python3 -m ui_astro.facts`.
 - Add the path of the app when it is not the current folder, such as `--root apps/shop`.
 - Exit code 0 is a pass, 1 is a finding and 2 is a wrong path. The commands need Python 3.11 or newer.
+- Run each command alone and in the form above. A permission rule allows that form, and refuses a shell variable or a second command.
 
 ## References and examples
 
 - [references/browser.md](references/browser.md): how to test a page in a browser.
 - [examples/page-test.md](examples/page-test.md): a browser test of a page.
 - [examples/facts.md](examples/facts.md): the setup before the tests.
+
+## With the other plugins
+
+- For the story tests of a component, use `storybook-kit:storybook-test`. This skill tests a whole page of the built app.
 
 ## Limits
 

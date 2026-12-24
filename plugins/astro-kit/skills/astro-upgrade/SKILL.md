@@ -30,11 +30,16 @@ Upgrade all `@odere-pro` packages in 1 step, and let the difference of the facts
 - `theme`: run `PYTHONPATH=${CLAUDE_PLUGIN_ROOT}/src python3 -m ui_astro.theme`. Add `--css <file>` for each CSS file of the app that sets a variable.
 - Add the path of the app when it is not the current folder, such as `--root apps/shop`.
 - Exit code 0 is a pass, 1 is a finding and 2 is a wrong path. The commands need Python 3.11 or newer.
+- Run each command alone and in the form above. A permission rule allows that form, and refuses a shell variable or a second command.
 
 ## References and examples
 
 - [references/order.md](references/order.md): where the changes are written, and the way back.
 - [examples/facts.md](examples/facts.md): an upgrade that stopped in the middle: 2 versions of 1 package.
+
+## With the other plugins
+
+- For a new version of Storybook, use `storybook-kit:storybook-migrate`, in a different change.
 
 ## Limits
 

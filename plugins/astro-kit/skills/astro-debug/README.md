@@ -32,6 +32,7 @@ PYTHONPATH=src python3 -m ui_astro.audit --root tests/fixtures/shop-clean
 
 - `astro-debug-trigger`
 - `astro-debug-behaviour`
+- `astro-debug-phone`
 - `astro-debug-no-trigger`
 
 ## References and examples

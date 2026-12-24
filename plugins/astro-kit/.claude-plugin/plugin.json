@@ -1,6 +1,6 @@
 {
   "name": "astro-kit",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Skills to build an Astro app with the @odere-pro components: set up, build, compose, theme, check, test, debug and upgrade. They read the facts of the installed version, so the advice fits the app.",
   "license": "MIT",
   "keywords": [
@@ -11,5 +11,9 @@
   ],
   "author": {
     "name": "odere-pro"
-  }
+  },
+  "dependencies": [
+    "design-principles",
+    "storybook-kit"
+  ]
 }

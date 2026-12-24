@@ -32,11 +32,13 @@ PYTHONPATH=src python3 -m ui_astro.audit --root tests/fixtures/shop-clean
 
 - `astro-compose-trigger`
 - `astro-compose-behaviour`
+- `astro-compose-plan` in `tests/evals/` of the repo, with `design-principles`
 - `astro-compose-no-trigger`
 
 ## References and examples
 
 - [references/events.md](references/events.md): how to join the events of the parts.
+- [references/gaps.md](references/gaps.md): what to do when the facts do not cover the need, and the widths of a grid.
 - [examples/screen.md](examples/screen.md): a screen with a filter, a question and an undo.
 - [examples/audit.md](examples/audit.md): the check of the app of that screen.
 

@@ -32,6 +32,7 @@ PYTHONPATH=src python3 -m ui_astro.audit --root tests/fixtures/shop-clean
 
 - `astro-build-trigger`
 - `astro-build-behaviour`
+- `astro-build-story` in `tests/evals/` of the repo, with `storybook-kit`
 - `astro-build-no-trigger`
 
 ## References and examples

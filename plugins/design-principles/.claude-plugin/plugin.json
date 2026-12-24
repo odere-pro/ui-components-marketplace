@@ -1,6 +1,6 @@
 {
   "name": "design-principles",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Skills to design and review an interface: a screen, its states and words, its contrast, and an interface for an agent. Each principle has a primary source. They work with any framework.",
   "license": "MIT",
   "keywords": [

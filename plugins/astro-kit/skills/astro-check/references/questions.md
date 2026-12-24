@@ -20,6 +20,8 @@ Bottom line: the command finds the first table. You answer the second table with
 | `AK-06` | A field with no label, or an image with no `alt` | A screen reader user does not know the field |
 | `AK-07` | A second `seal` in 1 file | The user does not see the main action |
 | `AK-08` | A prop or a component that the installed version does not know | A build that stops, or a prop with no effect |
+| `AK-09` | An import of an `@odere-pro` package that `package.json` does not name | A build that stops on a different machine |
+| `AK-10` | A grid that grows with a table inside one of its items | A page that scrolls sideways on a phone |
 
 ## The questions for you
 

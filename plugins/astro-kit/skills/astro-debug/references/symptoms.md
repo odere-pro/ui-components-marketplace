@@ -42,6 +42,21 @@ Bottom line: find the symptom, do the checks from top to bottom, and stop at the
 | The value comes from data | Correct the data, or show the empty state |
 | The prop is from another version | Run `facts`, and use the props of the installed version |
 
+## The page scrolls sideways on a phone
+
+| Check | Fix |
+|---|---|
+| `audit` prints `AK-10` | Set `grid-template-columns: minmax(0, 1fr)` on that grid |
+| A grid of the layout holds the slot with the table | Set the same column on the grid of the layout |
+| An element is wider than the page: compare each `getBoundingClientRect().right` with `innerWidth` | Remove its fixed width, or let the text wrap |
+
+## The build does not find a package
+
+| Check | Fix |
+|---|---|
+| `audit` prints `AK-09` | Add the package to `package.json`. A strict package manager hides a package that only a component needs |
+| The package is in `package.json`, but not in `node_modules` | Run the install command of the package manager |
+
 ## An event does not arrive
 
 | Check | Fix |

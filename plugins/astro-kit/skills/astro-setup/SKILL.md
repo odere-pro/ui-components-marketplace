@@ -27,12 +27,18 @@ Make an Astro app ready for the `@odere-pro` components, and prove it with 1 com
 - `facts`: run `PYTHONPATH=${CLAUDE_PLUGIN_ROOT}/src python3 -m ui_astro.facts`.
 - Add the path of the app when it is not the current folder, such as `--root apps/shop`.
 - Exit code 0 is a pass, 1 is a finding and 2 is a wrong path. The commands need Python 3.11 or newer.
+- Run each command alone and in the form above. A permission rule allows that form, and refuses a shell variable or a second command.
 
 ## References and examples
 
 - [references/modes.md](references/modes.md): the 3 kinds of mode and what each one needs.
 - [examples/facts-before.md](examples/facts-before.md): an app with 3 faults.
 - [examples/facts-after.md](examples/facts-after.md): the same app after the setup.
+
+## With the other plugins
+
+- To set up a Storybook in the app, use `storybook-kit:storybook-config`.
+- To choose the colours of a brand, use `design-principles:design-colour` first. Then `astro-theme` writes them.
 
 ## Limits
 

@@ -12,16 +12,19 @@ Build the screen from the pattern of the installed version, then join its parts 
 
 1. Run the `facts` command on the app. It prints the installed versions, the path of the facts, the theme imports, the language and the mode.
 2. If it finds no package or no facts, stop and tell the owner. Offer the skill `astro-setup`. Do not guess a prop.
-3. Read `index.md` at the path that `facts` prints. Pick the pattern by the work of the user, and read its file.
-4. If no pattern fits, say so. Then pick the layout component that fits: the screen of an app or a page to read.
-5. Read the facts file of each part that the pattern names. Read no other component file.
-6. Put the layout, the navigation and the language in 1 layout file. Each page fills its slot.
-7. Write the page with fixed data first. Show the empty state and the error state in the place of the data.
-8. List the events of the parts from their tables "Events". For each one, write what the page does.
-9. Join the events with references/events.md. Listen on `document`, so a page change does not remove the listener.
-10. Give the `seal` to 1 button: the main action. Count the layout and the page together.
-11. Run `audit` on the app, then the type check and the build.
-12. Do the whole task on the page: with the keyboard only, at 390 px and in both modes. Say which of the 3 you did not do.
+3. Plan the screen before the code with the skill `design-principles:design-screen`: the main action, the content in order, each state, the words and 320 px. If the user gave a plan, use it.
+4. Read `index.md` at the path that `facts` prints. Pick the pattern by the work of the user, and read its file.
+5. If no pattern fits, say so. Then pick the layout component that fits: the screen of an app or a page to read.
+6. Read the facts file of each part that the pattern names. If the plan needs more than the facts give, follow references/gaps.md.
+7. Put the layout, the navigation and the language in 1 layout file. Each page fills its slot.
+8. Write the page with fixed data first. Show the empty state and the error state in the place of the data.
+9. List the events of the parts from their tables "Events". For each one, write what the page does.
+10. Join the events with references/events.md. Listen on `document`, so a page change does not remove the listener.
+11. Give the `seal` to 1 button: the main action. Count the layout and the page together.
+12. Run `audit` on the app and correct each finding. Then run the type check and the build.
+13. Open the page at 390 px. `scrollWidth` of the document must not be more than `clientWidth`.
+14. Do the whole task on the page with the keyboard only and in both modes. Say which check of steps 13 and 14 you did not do.
+15. Report the components of the page by name, the main action, the states and the gaps. Then list the checks that did not run.
 
 ## Commands
 
@@ -29,12 +32,20 @@ Build the screen from the pattern of the installed version, then join its parts 
 - `audit`: run `PYTHONPATH=${CLAUDE_PLUGIN_ROOT}/src python3 -m ui_astro.audit`. Add `--file <path>` for 1 page.
 - Add the path of the app when it is not the current folder, such as `--root apps/shop`.
 - Exit code 0 is a pass, 1 is a finding and 2 is a wrong path. The commands need Python 3.11 or newer.
+- Run each command alone and in the form above. A permission rule allows that form, and refuses a shell variable or a second command.
 
 ## References and examples
 
 - [references/events.md](references/events.md): how to join the events of the parts.
+- [references/gaps.md](references/gaps.md): what to do when the facts do not cover the need, and the widths of a grid.
 - [examples/screen.md](examples/screen.md): a screen with a filter, a question and an undo.
 - [examples/audit.md](examples/audit.md): the check of the app of that screen.
+
+## With the other plugins
+
+- `design-principles:design-screen` makes the plan of step 3. This skill picks the parts and writes the code.
+- After the build, offer a review of the screen with `design-principles:design-review`.
+- If the project has a Storybook, write the stories of each new component with `storybook-kit:storybook-stories`.
 
 ## Limits
 

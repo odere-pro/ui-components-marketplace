@@ -28,12 +28,17 @@ Change the `--ui-` variables in 1 file of the app, for both modes, and prove the
 - `theme`: run `PYTHONPATH=${CLAUDE_PLUGIN_ROOT}/src python3 -m ui_astro.theme`. Add `--css <file>` for each CSS file of the app that sets a variable.
 - Add the path of the app when it is not the current folder, such as `--root apps/shop`.
 - Exit code 0 is a pass, 1 is a finding and 2 is a wrong path. The commands need Python 3.11 or newer.
+- Run each command alone and in the form above. A permission rule allows that form, and refuses a shell variable or a second command.
 
 ## References and examples
 
 - [references/modes-and-layers.md](references/modes-and-layers.md): the 3 blocks, the layers and the codes of the command.
 - [examples/theme-faults.md](examples/theme-faults.md): a theme with 4 faults.
 - [examples/theme-pass.md](examples/theme-pass.md): a theme that passes.
+
+## With the other plugins
+
+- If the owner has no values yet, choose them by role with `design-principles:design-colour`. This skill maps them to the `--ui-` variables and checks the installed pairs.
 
 ## Limits
 

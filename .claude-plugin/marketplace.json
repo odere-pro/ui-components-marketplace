@@ -9,19 +9,19 @@
       "name": "astro-kit",
       "source": "./plugins/astro-kit",
       "description": "Skills to build an Astro app with the @odere-pro components: set up, build, compose, theme, check, test, debug and upgrade. They read the facts of the installed version, so the advice fits the app.",
-      "version": "0.1.0"
+      "version": "0.2.0"
     },
     {
       "name": "design-principles",
       "source": "./plugins/design-principles",
       "description": "Skills to design and review an interface: a screen, its states and words, its contrast, and an interface for an agent. Each principle has a primary source. They work with any framework.",
-      "version": "0.1.0"
+      "version": "0.2.0"
     },
     {
       "name": "storybook-kit",
       "source": "./plugins/storybook-kit",
       "description": "Skills to set up, design, write, test, debug, audit, upgrade and extend a Storybook. They use the instructions of the installed Storybook first, then dated references. Four commands give the facts of the project, a ranked audit, the prop values with no story and a source check.",
-      "version": "0.2.0"
+      "version": "0.3.0"
     }
   ]
 }

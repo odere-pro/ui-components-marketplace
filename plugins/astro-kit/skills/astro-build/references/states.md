@@ -12,10 +12,49 @@ Bottom line: a part is done when it shows its data, no data, an error, a wait an
 |---|---|---|
 | No data | Why the place is empty, and 1 next step | `EmptyState` in `index.md` |
 | Error of a load | What went wrong, and a way to try again | `ErrorNote` in `index.md` |
-| Error of a form value | The message at the field, and the value that the user wrote | The table "Props" of the field component |
+| Error of a form value | The message at the field, and the value that the user wrote | See "The error of a form value" below |
 | Wait | Words that say what the app does now | The table "Props" of the component, or a text with `role="status"` |
 | Long text | The whole text or a clear cut, and no sideways scroll | A test with a name of 60 characters and a word of 40 |
 | Many rows | A name for the table, and a filter or pages | The pattern for a table with a filter |
+
+## The error of a form value
+
+The Field writes its `message` when the page is made. No script can turn it on later. So the place of the check decides:
+
+- **The server checks the form:** send the form, and make the page again with `value`, `message` and `invalidLabel`.
+- **The browser checks the form:** keep the text of the error beside the Field and hide it. Then set 2 standard attributes on the control. The Field shows the state from `aria-invalid`.
+
+```astro
+<form id="store-form" novalidate>
+  <Field label="Store name (required)" name="store" required />
+  <p id="store-error" class="error" hidden>Enter the name of the store.</p>
+  <Button id="send-store" label="Send the store" />
+</form>
+
+<script>
+  document.addEventListener('click', ({ target }) => {
+    const button = (target as Element).closest('#send-store');
+    if (button) button.closest('form')?.requestSubmit();
+  });
+  document.addEventListener('submit', (event) => {
+    const form = event.target as HTMLFormElement;
+    if (form.id !== 'store-form') return;
+    event.preventDefault();
+    const store = form.elements.namedItem('store') as HTMLInputElement;
+    const error = document.getElementById('store-error') as HTMLElement;
+    const empty = store.value.trim() === '';
+    error.hidden = !empty;
+    store.setAttribute('aria-invalid', String(empty));
+    store.setAttribute('aria-describedby', error.id);
+    if (empty) store.focus();
+  });
+</script>
+```
+
+- If the Field has a `help`, keep its `id` in `aria-describedby` after the `id` of the error.
+- Style the text with `--ui-color-agent-error` for an edge and `--ui-color-text` for the words.
+- Do not use an ErrorNote for 1 field. It is for a load that failed.
+- Do not add an element inside the Field, and do not look for its `data-part`.
 
 ## Rules
 

@@ -28,12 +28,18 @@ Pick the component that fits the need, write it with the props of the installed 
 - `audit`: run `PYTHONPATH=${CLAUDE_PLUGIN_ROOT}/src python3 -m ui_astro.audit`. Add `--file <path>` for 1 page.
 - Add the path of the app when it is not the current folder, such as `--root apps/shop`.
 - Exit code 0 is a pass, 1 is a finding and 2 is a wrong path. The commands need Python 3.11 or newer.
+- Run each command alone and in the form above. A permission rule allows that form, and refuses a shell variable or a second command.
 
 ## References and examples
 
 - [references/states.md](references/states.md): the states of a part and how to show each one.
 - [examples/audit.md](examples/audit.md): the check of 1 page.
 - [examples/states.md](examples/states.md): a table with its empty state and its error.
+
+## With the other plugins
+
+- If you made a new component and the project has a Storybook, write its stories with `storybook-kit:storybook-stories`.
+- If the owner asks what the page must hold, plan it with `design-principles:design-screen` before the code.
 
 ## Limits
 
