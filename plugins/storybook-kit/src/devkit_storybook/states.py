@@ -16,6 +16,7 @@ from devkit_storybook.jstext import Source
 from devkit_storybook.project import Project
 from devkit_storybook.props import Prop, Unit, units
 from devkit_storybook.storyargs import Story, StoryFile, can_set_args, read
+from devkit_storybook.typefiles import TypeFiles
 
 DEFAULT_IMPORT = re.compile(r"\s*(\w+)")
 RENAMED = re.compile(r"(\w+)\s+as\s+(\w+)")
@@ -103,9 +104,10 @@ def _notes(unit: Unit) -> Iterator[str]:
 
 
 def report(project: Project) -> Iterator[tuple[str, str]]:
-    known = {path: units(path, src) for path, src in components(project).items()}
     resolver = Resolver(project)
-    files = {path: read(src) for path, src in project.stories.items()}
+    types = TypeFiles(project.sources, resolver.resolve)
+    known = {path: units(path, src, types) for path, src in components(project).items()}
+    files = {path: read(src, path, types) for path, src in project.stories.items()}
     reached = {path: [p for p in _candidates(resolver, path, found) if p in known] for path, found in files.items()}
     targets = {path: _target(project.stories[path], found, reached[path], known) for path, found in files.items()}
     importers = coverage(project)

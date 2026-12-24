@@ -27,6 +27,10 @@ ROOT_STYLE = re.compile(
     r"\b(?:canvasElement|document\.body|document\.documentElement)\.style(?:\.setProperty\(|\.\w+\s*=(?!=))"
 )
 CLEANUP = re.compile(r"\bbeforeEach\b")
+FRAMEWORK_CONFIG = re.compile(
+    r"import\s*\{[^}]*\bdefineConfig\b[^}]*\}\s*from\s*[\"'](?!vitest/)[^\"'\n]*framework/vitest[\"']"
+)
+STORY_PLUGIN = re.compile(r"\bstorybookTest\s*\(")
 PATH_ADDON = re.compile(r"[./]|file:|[A-Za-z]:\\")
 
 
@@ -60,6 +64,11 @@ def unlisted_addons(project: Project) -> Iterator[Hit]:
     for name in project.addons if main else []:
         if main and not PATH_ADDON.match(name) and package_name(name) not in project.declared:
             yield Hit(main.rel, main.line(main.code.find(name)), f"{package_name(name)}: ")
+
+
+def framework_config(src: Source) -> list[int]:
+    found = FRAMEWORK_CONFIG.search(src.code)
+    return [found.start()] if found and STORY_PLUGIN.search(src.mask) else []
 
 
 def lasting_style(project: Project) -> Iterator[Hit]:
@@ -179,5 +188,13 @@ RULES = (
         (),
         "this style stays on the next story in the browser: restore it in a function that beforeEach returns",
         scan=lasting_style,
+    ),
+    Rule(
+        "QA-15",
+        HIGH,
+        QUALITY,
+        ("runner config",),
+        "the story tests do not start with this defineConfig: import it from 'vitest/config'",
+        check=framework_config,
     ),
 )

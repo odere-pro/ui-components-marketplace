@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import re
+from collections.abc import Callable
+from typing import Any
 
 from devkit_storybook.jstext import OPEN, Source, Span, close
 
@@ -19,6 +21,8 @@ UNSET = "undefined"
 CONTINUES = ("|", "&", "=", ":")
 DEPTH = 4
 
+Look = Callable[[str], "tuple[str, Any] | None"]
+
 
 def literal(text: str) -> str | None:
     found = LITERAL.fullmatch(CONST.sub("", text.strip()))
@@ -35,12 +39,12 @@ def value_span(mask: str, start: int, end: int) -> Span:
             depth += 1 if char in OPEN else -1
             if depth < 0:
                 return start, found.start()
-        elif depth == 0 and (char in ";," or _ends(mask, start, found.start())):
+        elif depth == 0 and (char in ";," or ends(mask, start, found.start())):
             return start, found.start()
     return start, end
 
 
-def _ends(mask: str, start: int, at: int) -> bool:
+def ends(mask: str, start: int, at: int) -> bool:
     before = mask[start:at].strip()
     follows = NEXT.match(mask, at)
     return bool(before) and not before.endswith(CONTINUES) and not (follows and follows.group(1) in ("|", "&"))
@@ -50,7 +54,7 @@ def after(mask: str, start: int) -> int:
     return min(close(mask, start) + 1, len(mask))
 
 
-def _alias(src: Source, name: str) -> str | None:
+def alias(src: Source, name: str) -> str | None:
     found = list(re.finditer(rf"\btype\s+{re.escape(name)}\s*=", src.mask))
     if len(found) != 1:
         return None
@@ -58,16 +62,24 @@ def _alias(src: Source, name: str) -> str | None:
     return src.code[begin:end]
 
 
-def _words(src: Source, word: str, depth: int) -> list[str] | None:
+def _own(src: Source) -> Look:
+    def look(word: str) -> tuple[str, Look] | None:
+        text = alias(src, word)
+        return (text, look) if text else None
+
+    return look
+
+
+def _words(word: str, look: Look, depth: int) -> list[str] | None:
     if word == "boolean":
         return list(BOOLEAN)
     if word in (*BOOLEAN, "null", UNSET):
         return [word]
-    alias = _alias(src, word) if depth < DEPTH else None
-    return union(src, alias, depth + 1) if alias else None
+    found = look(word) if depth < DEPTH else None
+    return _union(found[0], found[1], depth + 1) if found else None
 
 
-def union(src: Source, text: str, depth: int = 0) -> list[str] | None:
+def _union(text: str, look: Look, depth: int) -> list[str] | None:
     out: list[str] = []
     rest = text.strip().removeprefix("|").rstrip()
     pos = 0
@@ -76,12 +88,16 @@ def union(src: Source, text: str, depth: int = 0) -> list[str] | None:
         if not found:
             return None
         part = found.group(1)
-        values = _words(src, part, depth) if WORD.fullmatch(part) else [literal(part) or part]
+        values = _words(part, look, depth) if WORD.fullmatch(part) else [literal(part) or part]
         if values is None:
             return None
         out += values
         pos = found.end()
     return list(dict.fromkeys(out)) or None
+
+
+def union(src: Source, text: str, look: Look | None = None) -> list[str] | None:
+    return _union(text, look or _own(src), 0)
 
 
 def is_open(text: str) -> bool:

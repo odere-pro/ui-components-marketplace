@@ -205,6 +205,26 @@ def test_a_package_without_a_config_folder_is_still_listed(write: Write, run: Ru
 
 
 @pytest.mark.parametrize(
+    ("packages", "shown", "reference"),
+    [
+        (
+            {"@storybook-astro/framework": "2.1.0", "@storybook/builder-vite": "11.0.8"},
+            "@storybook-astro/framework 2.1.0 (community, declared, no main file yet)",
+            "references/astro.md",
+        ),
+        ({"@storybook/react-vite": "11.0.8", "@storybook/svelte-vite": "11.0.8"}, "unknown", "none"),
+        ({"@storybook/react": "11.0.8", "@storybook/addon-docs": "11.0.8"}, "unknown", "none"),
+    ],
+)
+def test_before_the_first_setup_the_framework_comes_from_the_packages(
+    write: Write, run: Run, packages: dict[str, str], shown: str, reference: str
+) -> None:
+    write({"package.json": package({"storybook": "11.0.8", **packages})})
+    out = run()[1]
+    assert (_line(out, "framework"), _line(out, "read")) == (shown, reference)
+
+
+@pytest.mark.parametrize(
     ("text", "name"),
     [
         ("export default { framework: '@storybook/react-vite' }", "@storybook/react-vite"),

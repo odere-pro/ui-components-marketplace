@@ -2474,3 +2474,19 @@ holds = "11.1"
 read = "2026-12-23"
 status = "stable"
 how = "read"
+
+[[source]]
+id = "SB-470"
+url = "https://github.com/storybook-astro/storybook-astro/blob/v2.1.0/apps/website/src/content/docs/guides/testing.md"
+holds = "@storybook-astro/framework 2.0.0"
+read = "2026-12-23"
+status = "community"
+how = "run"
+
+[[source]]
+id = "SB-471"
+url = "https://storybook.js.org/docs/ai/connect"
+holds = "11.0.7"
+read = "2026-12-23"
+status = "stable"
+how = "run"

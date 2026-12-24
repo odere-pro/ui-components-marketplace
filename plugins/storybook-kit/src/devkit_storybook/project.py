@@ -110,6 +110,7 @@ class Project:
             "config": lambda: list(self.config.values()),
             "mdx": lambda: self.mdx,
             "code": lambda: list(self.sources.values()),
+            "runner config": lambda: [s for p, s in self.sources.items() if RUNNER_CONFIG.fullmatch(p.name)],
             "package": lambda: self.packages,
             "scripts": lambda: [only_scripts(src) for src in self.packages],
             "vitest setup": lambda: self.vitest_setup,

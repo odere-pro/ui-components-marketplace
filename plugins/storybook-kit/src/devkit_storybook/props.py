@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, replace
 from pathlib import Path
 
+from devkit_storybook.bodies import Body, block, named
 from devkit_storybook.components import MARKUP
-from devkit_storybook.jstext import Source, Span, close, elements
-from devkit_storybook.literals import BOOLEAN, UNSET, after, is_open, literal, union, value_span
+from devkit_storybook.jstext import Source, Span, elements
+from devkit_storybook.literals import BOOLEAN, UNSET, after, literal
+from devkit_storybook.typefiles import Scope, TypeFiles
 
 ONE_COMPONENT = frozenset({".astro", ".svelte"})
 DECLARED = re.compile(
@@ -20,13 +22,11 @@ WRAPPER = re.compile(r"\b(?:FC|FunctionComponent)<\s*(\w+)\s*>|\bforwardRef<[^<>
 TYPED = re.compile(r"\s*:\s*(?:(\{)|(?:(?:React\.)?(?:Readonly|PropsWithChildren)<\s*)?([A-Z]\w*)\s*>?\s*(?=[,)=]))")
 PATTERN = re.compile(r"\b(?:const|let)\s*(\{)")
 GIVEN = re.compile(r"\s*(?::[^=;]*)?=\s*(?:Astro\.props\b|\$props\b)")
-MEMBER = re.compile(r"""\s*(?:readonly\s+)?(["']?)([\w$-]+)\1\s*(\??)\s*:""")
 DEFAULT = re.compile(r"""\s*(["']?)([\w$-]+)\1\s*(?::\s*\w+\s*)?=(.*)""", re.DOTALL)
-OTHERS = r"(?:[\w.]+(?:<[^{}=]*>)?\s*&\s*)*"
-MORE = re.compile(r"\s*((?:&\s*[\w.]+(?:<[^{}=;]*>)?\s*)*)([|&]?)")
 ENDS = re.compile(r"\s*[,)=]")
 FALSE_OR_UNSET = "false or unset"
 UNKNOWN = "?"
+PROPS = "Props"
 
 
 @dataclass(frozen=True)
@@ -47,47 +47,15 @@ class Unit:
     more: str = ""
 
 
-@dataclass
-class _Body:
-    start: int
-    more: list[str] = field(default_factory=list)
-
-
-def _named(src: Source, name: str) -> _Body | None:
-    head = rf"\binterface\s+{name}\b\s*(?:<[^{{}}]*>)?\s*(?:extends\s+([^{{}}]+?))?\s*\{{"
-    alias = rf"\btype\s+{name}\s*(?:<[^={{}}]*>)?\s*=\s*({OTHERS})\{{"
-    found = [*re.finditer(head, src.mask), *re.finditer(alias, src.mask)]
-    if len(found) != 1:
-        return None
-    start = found[0].end() - 1
-    follows = MORE.match(src.mask, after(src.mask, start))
-    if follows and follows.group(2):
-        return None
-    spans = [found[0].span(1), *([follows.span(1)] if follows else [])]
-    texts = [" ".join(src.code[begin:end].split()).strip("& ") for begin, end in spans if begin >= 0]
-    return _Body(start, [text for text in texts if text])
-
-
-def _typed(src: Source, at: int) -> _Body | None:
-    found = TYPED.match(src.mask, at)
+def _typed(files: TypeFiles, scope: Scope, at: int) -> Body | None:
+    mask = scope.src.mask
+    found = TYPED.match(mask, at)
     if not found:
         return None
     if found.group(2):
-        return _named(src, found.group(2))
+        return named(files, replace(scope, name=found.group(2)))
     start = found.start(1)
-    return _Body(start) if ENDS.match(src.mask, after(src.mask, start)) else None
-
-
-def _members(src: Source, start: int) -> dict[str, tuple[str, bool]]:
-    out: dict[str, tuple[str, bool]] = {}
-    end, pos = close(src.mask, start), start + 1
-    while pos < end:
-        found = MEMBER.match(src.code, pos, end)
-        _, stop = value_span(src.mask, found.end() if found else pos, end)
-        if found:
-            out[found.group(2)] = (src.code[found.end() : stop], bool(found.group(3)))
-        pos = stop + 1
-    return out
+    return block(files, scope, start) if ENDS.match(mask, after(mask, start)) else None
 
 
 def _defaults(src: Source, start: int | None) -> dict[str, str]:
@@ -106,19 +74,18 @@ def _prop(name: str, values: list[str], optional: bool, default: str | None) -> 
     return Prop(name, (*closed, "unset"), "unset")
 
 
-def _unit(src: Source, name: str, default: bool, body: _Body | None, pattern: int | None) -> Unit:
+def _unit(src: Source, name: str, default: bool, body: Body | None, pattern: int | None) -> Unit:
     if body is None:
         return Unit(name, default)
     defaults = _defaults(src, pattern)
     props: list[Prop] = []
     opened: list[str] = []
     unread: list[str] = []
-    for key, (text, optional) in _members(src, body.start).items():
-        values = union(src, text)
-        if values:
-            props.append(_prop(key, values, optional, defaults.get(key)))
+    for key, member in body.members.items():
+        if member.values:
+            props.append(_prop(key, list(member.values), member.optional, defaults.get(key)))
         else:
-            (opened if is_open(text) else unread).append(key)
+            (opened if member.open else unread).append(key)
     return Unit(name, default, True, tuple(props), tuple(opened), tuple(unread), ", ".join(body.more))
 
 
@@ -127,7 +94,8 @@ def _inner_pattern(src: Source, span: Span, name: str) -> int | None:
     return found.end() - 1 if found else None
 
 
-def _function(src: Source, name: str, default: bool, span: Span) -> Unit:
+def _function(files: TypeFiles, scope: Scope, default: bool, span: Span) -> Unit:
+    src, name = scope.src, scope.name
     params = PARAMS.search(src.mask, *span)
     if not params:
         return Unit(name, default)
@@ -138,46 +106,49 @@ def _function(src: Source, name: str, default: bool, span: Span) -> Unit:
         pattern, at = _inner_pattern(src, span, params.group(2)), params.end(2)
     else:
         return Unit(name, default, True)
-    body = _typed(src, at)
+    body = _typed(files, scope, at)
     wrapper = WRAPPER.search(src.mask, span[0], params.start())
     if body is None and wrapper:
-        body = _named(src, wrapper.group(1) or wrapper.group(2))
+        body = named(files, replace(scope, name=wrapper.group(1) or wrapper.group(2)))
     return _unit(src, name, default, body, pattern)
 
 
-def _functions(src: Source) -> list[Unit]:
+def _functions(files: TypeFiles, path: Path, src: Source) -> list[Unit]:
     listed = {
         part.split()[0]
         for found in EXPORT_LIST.finditer(src.mask)
         for part in found.group(1).split(",")
         if part.strip()
     }
-    named = set(re.findall(r"\bexport\s+default\s+(\w+)", src.mask))
+    defaults = set(re.findall(r"\bexport\s+default\s+(\w+)", src.mask))
     out = []
     for found in DECLARED.finditer(src.mask):
         name = found.group(3)
-        if not (found.group().startswith("export") or name in listed | named):
+        if not (found.group().startswith("export") or name in listed | defaults):
             continue
         follows = TOP.search(src.mask, found.end())
         span = (found.end(), follows.start() if follows else len(src.mask))
-        default = bool(found.group(1)) or name in named
+        default = bool(found.group(1)) or name in defaults
         if MARKUP.search(src.mask, *span) or WRAPPED.search(src.mask, *span):
-            out.append(Unit(name, default) if found.group(2) else _function(src, name, default, span))
+            unit = Unit(name, default)
+            out.append(unit if found.group(2) else _function(files, Scope(path, src, name), default, span))
     return out
 
 
-def _whole_file(src: Source, name: str) -> Unit:
+def _whole_file(files: TypeFiles, path: Path, src: Source, name: str) -> Unit:
+    scope = Scope(path, src, PROPS)
     patterns = [found.start(1) for found in PATTERN.finditer(src.mask)]
     given = [start for start in patterns if GIVEN.match(src.mask, after(src.mask, start))]
-    body = _named(src, "Props")
+    body = named(files, scope)
     if body is None and given:
-        body = _typed(src, after(src.mask, given[0]))
+        body = _typed(files, scope, after(src.mask, given[0]))
     uses = re.search(r"\bAstro\.props\b|\$props\b|\bexport\s+let\b|\binterface\s+Props\b|\btype\s+Props\b", src.mask)
     return _unit(src, name, True, body, given[0] if given else None) if uses else Unit(name, True, True)
 
 
-def units(path: Path, src: Source) -> list[Unit]:
+def units(path: Path, src: Source, files: TypeFiles | None = None) -> list[Unit]:
+    files = files or TypeFiles({path: src}, lambda origin, spec: [])
     name = path.parent.name if path.stem == "index" else path.stem
     if path.suffix in ONE_COMPONENT:
-        return [_whole_file(src, name)]
-    return (_functions(src) if path.suffix == ".tsx" else []) or [Unit(name, True)]
+        return [_whole_file(files, path, src, name)]
+    return (_functions(files, path, src) if path.suffix == ".tsx" else []) or [Unit(name, True)]

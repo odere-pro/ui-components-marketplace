@@ -50,7 +50,8 @@ Bottom line: Use `@storybook-astro/framework` 2.1.0 or newer, and expect no Cont
 - Without TypeScript 5 or 6, the framework skips descriptions and props tables, and prints that. [SB-159]
 - The component manifest describes only Astro components. [SB-159]
 - For `@storybook/addon-vitest`, use a separate Vitest config without `setupFiles`. [SB-160]
-- Do not wrap that config in the framework `defineConfig`. Absolute `stories` paths match nothing, with no message. [SB-160]
+- Do not wrap that config in the framework `defineConfig`: import it from `vitest/config`. With version 2.0.0 and Vitest 5.1.2, no test starts. The error says that the iframe `did not become ready within 60000ms`. [SB-470]
+- Absolute `stories` paths match nothing, with no message. [SB-160]
 - A Controls change after a `play` function replaces the page, and `play` does not run again. [SB-160]
 
 ## Known limits

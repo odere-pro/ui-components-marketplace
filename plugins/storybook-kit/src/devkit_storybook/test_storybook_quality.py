@@ -15,6 +15,10 @@ BUTTON = "export function Button() { return <button onClick={go}>go</button>; }\
 BUTTON_META = "import { Button } from './Button';\nexport default { component: Button };\n"
 PLAY = "export const A = { play: async () => {} };"
 Files = dict[str, str]
+RUNNER = (
+    "import {{ storybookTest }} from '@storybook/addon-vitest/vitest-plugin';\n"
+    "import {{ defineConfig }} from '{}';\nexport default defineConfig({{ plugins: [storybookTest()] }});\n"
+)
 
 
 def _story(text: str) -> Files:
@@ -53,9 +57,12 @@ HITS: list[tuple[str, Files, str]] = [
     ("QA-13", {".storybook/main.ts": MAIN.replace("addon-docs", "addon-themes")}, ".storybook/main.ts:4"),
     ("QA-14", _story("play: ({ canvasElement }) => {\n  canvasElement.style.inlineSize = '320px';\n}"), f"{STORY}:2"),
     ("QA-14", _story("document.body.style.setProperty('color', 'red');"), f"{STORY}:1"),
+    ("QA-15", {"vitest.config.ts": RUNNER.format("@storybook-astro/framework/vitest")}, "vitest.config.ts:2"),
 ]
 
 NEAR: list[tuple[str, Files]] = [
+    ("QA-15", {"vitest.config.ts": RUNNER.format("vitest/config")}),
+    ("QA-15", {"vitest.config.ts": RUNNER.format("@storybook-astro/framework/vitest").replace("storybookTest()", "")}),
     ("QA-01", {"src/Card.tsx": CARD, STORY: META}),
     ("QA-01", {"src/Card.test.tsx": CARD, "src/pages/Home.tsx": CARD, "src/layout.tsx": CARD, "lib/Card.tsx": CARD}),
     ("QA-01", {"src/theme.tsx": "export const theme = { gap: 4 };", "src/Hook.tsx": "export function useX() {}"}),

@@ -7,7 +7,7 @@ from pathlib import Path
 
 from devkit_storybook.books import Storybook, addons, find, framework
 from devkit_storybook.files import BadInput, folder, plural, rel
-from devkit_storybook.packages import Version, mismatches, version
+from devkit_storybook.packages import Version, dependencies, mismatches, version
 from devkit_storybook.project_rules import project_rules
 from devkit_storybook.record import PLUGIN, SOURCES, compare
 
@@ -19,6 +19,11 @@ REFERENCES = (
     (re.compile(r"svelte"), "references/svelte.md"),
     (re.compile(r"(?<!p)react|nextjs|tanstack"), "references/react.md"),
 )
+FRAMEWORK = re.compile(
+    r"@storybook/(?!builder-)(?:[\w-]+-(?:vite|webpack5)|nextjs|sveltekit|angular|ember|tanstack-react)"
+    r"|@storybook-astro/framework|storybook-[\w-]+-(?:vite|rsbuild)"
+)
+NO_MAIN = ", no main file yet"
 NOT_INSTALLED = "declared, not installed"
 DECLARED = "declared"
 
@@ -36,15 +41,22 @@ def _tool(book: Storybook, name: str) -> str | None:
     return f"{name} {found.text}" + ("" if found.installed else f" ({DECLARED})")
 
 
+def _framework(book: Storybook) -> str | None:
+    if book.main:
+        return framework(book.main)
+    found = [name for name in dependencies(book.folder) if FRAMEWORK.fullmatch(name)]
+    return found[0] if len(found) == 1 else None
+
+
 def _framework_line(book: Storybook) -> str:
-    name = framework(book.main)
+    name = _framework(book)
     if name is None:
         return "unknown"
     found = version(name, book.folder, book.root)
     owner = "core" if name.startswith(CORE) else "community"
     if found is None:
         return f"{name} ({owner}, {'local' if name.startswith('.') else 'not in package.json'})"
-    return f"{name} {found.text} ({owner}{'' if found.installed else f', {DECLARED}'})"
+    return f"{name} {found.text} ({owner}{'' if found.installed else f', {DECLARED}'}{'' if book.main else NO_MAIN})"
 
 
 def _skills_line(found: Version | None) -> str:
@@ -71,7 +83,7 @@ def report(book: Storybook, record: Path) -> tuple[list[str], bool]:
         "mismatch": ", ".join(wrong) or "none",
         "built-in skills": _skills_line(core),
         "record": compare(record, core),
-        "read": reference(framework(book.main)),
+        "read": reference(_framework(book)),
         "project rules": ", ".join(project_rules(book)) or "none",
     }
     head = f"storybook: {rel(book.root, book.folder)}"

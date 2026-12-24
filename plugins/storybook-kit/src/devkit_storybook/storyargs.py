@@ -2,10 +2,13 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field, replace
+from pathlib import Path
 
 from devkit_storybook.csf import STORY_FILTER, meta_start
 from devkit_storybook.jstext import FIELD, Source, Span, elements
 from devkit_storybook.literals import after, literal
+from devkit_storybook.typefiles import Scope, TypeFiles
+from devkit_storybook.values import PATH, reference, resolve
 
 STORY = re.compile(r"^export\s+const\s+(\w+)\s*(?::[^=\n]+)?=\s*", re.MULTILINE)
 FORM = re.compile(r"(\{)|\w+\.story\(\s*(?:(\{)|\))|(\w+)\.extend\(\s*(\{)")
@@ -37,29 +40,52 @@ class Story:
 
 
 @dataclass(frozen=True)
+class Book:
+    scope: Scope
+    files: TypeFiles | None = None
+
+
+@dataclass(frozen=True)
 class StoryFile:
     component: str | None
     stories: tuple[Story, ...]
 
 
-def _args(src: Source, span: Span | None, known: dict[str, Story]) -> Args:
+def _args(book: Book, span: Span | None, known: dict[str, Story]) -> Args:
     if span is None:
         return Args()
+    src = book.scope.src
     start = span[1] - len(src.mask[span[0] : span[1]].lstrip())
-    if src.mask[start : start + 1] != "{" or not CAST.fullmatch(src.mask, after(src.mask, start), span[1]):
+    if src.mask[start : start + 1] != "{":
+        found = resolve(book.files, book.scope, (start, span[1])) if book.files else None
+        return _object(replace(book, scope=found[0]), found[1], {}) if found else Args(open=True)
+    if not CAST.fullmatch(src.mask, after(src.mask, start), span[1]):
         return Args(open=True)
+    return _object(book, start, known)
+
+
+def _object(book: Book, start: int, known: dict[str, Story]) -> Args:
     out = Args()
-    for begin, end in elements(src, start):
-        out = out.under(_element(src, (begin, end), known))
+    for span in elements(book.scope.src, start):
+        out = out.under(_element(book, span, known))
     return out
 
 
-def _element(src: Source, span: Span, known: dict[str, Story]) -> Args:
+def _spread(book: Book, text: str, known: dict[str, Story]) -> Args:
+    found = SPREAD_ARGS.fullmatch(text)
+    base = known.get(found.group(1)) if found else None
+    if base:
+        return Args(open=True) if base.skip else base.args
+    name = text.removeprefix(SPREAD).strip()
+    target = reference(book.files, book.scope, name) if book.files and PATH.fullmatch(name) else None
+    return _object(replace(book, scope=target[0]), target[1], {}) if target else Args(open=True)
+
+
+def _element(book: Book, span: Span, known: dict[str, Story]) -> Args:
+    src = book.scope.src
     text = src.code[span[0] : span[1]].strip()
     if text.startswith(SPREAD):
-        found = SPREAD_ARGS.fullmatch(text)
-        base = known.get(found.group(1)) if found else None
-        return base.args if base and not base.skip else Args(open=True)
+        return _spread(book, text, known)
     key = FIELD.match(src.code, *span)
     if not key:
         return Args(open=True)
@@ -86,8 +112,8 @@ def _skip(src: Source, keys: dict[str, Span]) -> str:
     return "mapping" if "argTypes" in keys and MAPPING.search(src.mask, *keys["argTypes"]) else ""
 
 
-def _story(src: Source, found: re.Match[str], known: dict[str, Story]) -> Story:
-    name = found.group(1)
+def _story(book: Book, found: re.Match[str], known: dict[str, Story]) -> Story:
+    src, name = book.scope.src, found.group(1)
     form = FORM.match(src.mask, found.end())
     base = known.get(form.group(3)) if form and form.group(3) else Story("")
     if not form or base is None:
@@ -97,14 +123,15 @@ def _story(src: Source, found: re.Match[str], known: dict[str, Story]) -> Story:
         return Story(name)
     keys = _keys(src, start)
     skip = base.skip or _skip(src, keys) or ("component" if "component" in keys else "")
-    return Story(name, base.args.under(_args(src, keys.get("args"), known)), skip)
+    return Story(name, base.args.under(_args(book, keys.get("args"), known)), skip)
 
 
-def _exported(src: Source) -> list[Story]:
+def _exported(book: Book) -> list[Story]:
+    src = book.scope.src
     known: dict[str, Story] = {}
     for found in STORY.finditer(src.mask):
         if not found.group(1).startswith("__"):
-            known[found.group(1)] = _story(src, found, known)
+            known[found.group(1)] = _story(book, found, known)
     names = OTHER_FORM.findall(src.mask)
     for found in EXPORT_LIST.finditer(src.mask):
         names += [part.split()[-1] for part in found.group(1).split(",") if part.strip()]
@@ -123,15 +150,16 @@ def can_set_args(preview: Source) -> bool:
     return start is not None and bool({"args", SPREAD} & _keys(preview, start).keys())
 
 
-def read(src: Source) -> StoryFile:
+def read(src: Source, path: Path | None = None, files: TypeFiles | None = None) -> StoryFile:
+    book = Book(Scope(path or Path(src.rel), src, ""), files)
     start = None if src.rel.endswith((".svelte", ".vue")) else meta_start(src)
     if start is None:
         return StoryFile(None, ())
     keys = _keys(src, start)
-    stories = _exported(src)
+    stories = _exported(book)
     changed = set(LATER.findall(src.mask))
     stop = _meta_skip(src, keys, bool(changed - {story.name for story in stories}))
-    meta = _args(src, keys.get("args"), {})
+    meta = _args(book, keys.get("args"), {})
     text = src.code[slice(*keys["component"])].strip() if "component" in keys else ""
     out = []
     for story in stories:

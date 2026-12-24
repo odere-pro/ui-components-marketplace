@@ -29,10 +29,14 @@ A model guesses the version, the framework and the addons of a project. Code rea
 | `imports.py` | `Resolver`: the files that a story reaches through a path, an alias or an index file |
 | `components.py` | `components` and `coverage`: the component files and the story files that import each one |
 | `rules_upgrade.py` | The rules `UP-01` to `UP-22`: what Storybook 11 removed, changed or deprecated |
-| `rules_quality.py` | The rules `QA-01` to `QA-14` |
+| `rules_quality.py` | The rules `QA-01` to `QA-15` |
 | `guide.py` | The seven items of the Storybook Guide page, as `done` or `open` |
 | `audit.py` | The command `audit`, with `--only upgrade` or `--only quality` |
 | `literals.py` | `literal`, `union` and `value_span`: a literal value, the values of a closed type, and the end of a value in a type |
+| `typefiles.py` | `TypeFiles.find`: the declaration of a type or a const, through an import, a re-export, an alias, a linked package and an installed package |
+| `values.py` | `reference`: the object that a path such as `card.samples.small` names, also through a call such as `define({ ... })` |
+| `schema.py` | `inferred`, `members` and `values_of`: the props of a type that comes from a schema object, such as `z.infer<typeof card>` |
+| `bodies.py` | `Body`: the members of a type from its interfaces, its `extends` list, its joined types and its schema. A part that code cannot read goes to `more` |
 | `props.py` | `units`: the components of one file, with the closed values and the default of each prop |
 | `storyargs.py` | `read`: the component of the meta, and the args of each story or the reason why code cannot read them |
 | `states.py` | The command `states` |
@@ -45,7 +49,9 @@ A model guesses the version, the framework and the addons of a project. Code rea
 - **Proof of a value:** `states` counts a story only when its meta names the component. The arg must then be a literal, or the prop is absent and has a literal default. A `render`, a spread, a `mapping` or a later change of the args stops the proof.
 - **`none` and `not proven`:** `none` says that code read each story of the component, and no story has the value. `not proven` says that code cannot read one of them.
 - **A boolean with no default:** its second value is `false or unset`, because code cannot tell if the component treats them alike.
-- **What `states` cannot see:** a decorator or an addon that changes the args, and a second declaration of the props in a different file.
+- **What `states` cannot see:** a decorator or an addon that changes the args, and a value that a helper function gives. A type that a function computes, such as `VariantProps<typeof x>`, is not read.
+- **Where `states` finds a type:** a named import comes first, then a declaration, then an `export *`. In another file, only an exported name counts. In a linked workspace package, the source comes before the build.
+- **Framework before the first setup:** without a main file, `facts` takes the framework from `package.json`, if exactly 1 package is a framework.
 - **Output:** paths relative to the root, in a stable order. No absolute path and no time.
 - **Storybook folder:** a folder with a main file. A `package.json` with `storybook` counts only when no folder with a main file is below it.
 - **Config folder:** `.storybook`, or the folder that a script gives with `-c` or `--config-dir`.
