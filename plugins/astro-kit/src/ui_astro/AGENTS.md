@@ -42,8 +42,12 @@ The facts of a component live in its npm package, because each app can have anot
 - **Not read:** a `<style lang="scss">` block gets a line `not read` and exit 1.
 - **Not known is not a pass:** `theme` prints `?` for a ratio that it cannot compute, and a finding with the reason.
 - **Two light modes:** the table of `theme` has 4 columns. `TH-05` compares all 6 states.
+- **Plain HTML that is not a finding:** a `ul` or an `ol`, because it can hold links or cards. A `fieldset`, because an Option needs one. A `button` with `hidden`, because Enter sends a form of 2 or more text fields only when the form has a submit button. Chromium and WebKit gave this result.
+- **Older facts:** a rule offers only a component that the installed facts name. If the Field has the prop `options`, a plain `select` gets the Field.
+- **A prop in lower case:** `AK-08` reports it when a different component has the prop. `NATIVE` in `rules_markup.py` holds the HTML attributes that are always correct.
+- **The fixture facts:** `make plugin facts` copies them from the built `packages/astro`. Do not change them by hand.
 - **Mismatch:** a version outside the range that the app or a package declares, or 2 versions of 1 package. The packages have independent versions.
-- **Fault in the facts:** the pattern `app-screen` of version 0.0.0 gives an `h3` after an `h1`. A test names this 1 finding.
+- **Examples of the facts:** `audit` gives no finding for the example of each component and each pattern. A test runs all of them.
 - **Browser proof:** Chromium 161 gave the same value for the 29 cases of `test_ui_cascade.py`.
 - **Grid proof:** 12 pages at 390 px gave the rule `AK-10`. A table inside an item of a grid made the page 805 px wide with no column and 820 px with `1fr`. A table that is a direct item, or a column of `minmax(0, 1fr)`, gave 379 px.
 

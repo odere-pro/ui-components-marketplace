@@ -12,12 +12,22 @@ PLAIN = {
     "button": ("Button",),
     "table": ("Table", "DataTable"),
     "dialog": ("Dialog",),
-    "select": ("Field",),
+    "textarea": ("TextArea",),
     "progress": ("ProgressBar",),
     "figure": ("Figure",),
+    "blockquote": ("Quote",),
+    "hr": ("Divider",),
 }
+INPUTS = {
+    "checkbox": ("Checkbox",),
+    "radio": ("OptionGroup", "Option"),
+    "range": ("Slider",),
+    "file": ("FileField",),
+}
+ROLES = {"menu": ("Menu",), "combobox": ("Autocomplete",), "slider": ("Slider",), "menuitem": ()}
 HEADING = re.compile(r"h([1-6])")
 NO_LABEL_NEEDED = frozenset({"hidden", "submit", "button", "reset", "image"})
+NATIVE = frozenset({"disabled", "hidden", "id", "lang", "name", "open", "title", "type", "value"})
 CONTROLS = frozenset({"input", "select", "textarea"})
 NAMES = ("aria-label", "aria-labelledby", "title")
 IMAGES = frozenset({"img", "Image", "Picture"})
@@ -25,23 +35,42 @@ ASSETS = "astro:assets"
 ALTERNATIVE = re.compile(r":\s*\(?\s*<")
 
 
-def _input(tag: Tag, facts: Catalog) -> str:
+def _input(tag: Tag, facts: Catalog) -> tuple[str, ...]:
     kind = tag.get("type")
     if tag.spread or (kind and kind.kind == CODE):
-        return ""
+        return ()
     value = kind.value.lower() if kind else "text"
-    if value == "checkbox":
-        return "Checkbox"
+    if value in INPUTS:
+        return INPUTS[value]
     field = facts.get("Field")
     prop = field.props.get("type") if field else None
-    return "Field" if prop and value in prop.choices else ""
+    return ("Field",) if prop and value in prop.choices else ()
+
+
+def _select(tag: Tag, facts: Catalog) -> tuple[str, ...]:
+    if tag.get("multiple"):
+        return ("MultiSelect",)
+    field = facts.get("Field")
+    return ("Field",) if field and "options" in field.props else ("Select",)
+
+
+def _wanted(tag: Tag, facts: Catalog) -> tuple[str, ...]:
+    role = tag.get("role")
+    if role and role.value in ROLES:
+        return ROLES[role.value]
+    if tag.name == "input":
+        return _input(tag, facts)
+    if tag.name == "select":
+        return _select(tag, facts)
+    if tag.name == "button" and tag.get("hidden"):
+        return ()
+    return PLAIN.get(tag.name) or (("Popover", "Menu") if tag.get("popover") else ())
 
 
 def plain_html(file: File, facts: Catalog) -> Iterator[Finding]:
     for tag in file.page.tags:
-        wanted = (_input(tag, facts),) if tag.name == "input" else PLAIN.get(tag.name, ())
-        names = [name for name in wanted if name in facts.names]
-        if names and "svg" not in tag.parents:
+        names = [name for name in _wanted(tag, facts) if name in facts.names]
+        if names and not tag.component and "svg" not in tag.parents:
             yield at("AK-01", file, tag.offset, f"<{tag.name}> is plain HTML: use {' or '.join(names)}")
 
 
@@ -148,6 +177,10 @@ def seals(file: File, facts: Catalog) -> Iterator[Finding]:
         yield at("AK-07", file, tag.offset, f"<{tag.name}> is a second seal: line {first} has the first")
 
 
+def _unknown(key: str, facts: Catalog) -> bool:
+    return bool(re.fullmatch(r"[a-z]+[A-Z]\w*", key)) or (key in facts.props and key not in NATIVE)
+
+
 def props(file: File, facts: Catalog) -> Iterator[Finding]:
     for tag, name in file.used():
         known = facts.get(name)
@@ -158,7 +191,7 @@ def props(file: File, facts: Catalog) -> Iterator[Finding]:
         if missing and not tag.spread:
             yield at("AK-08", file, tag.offset, f"<{tag.name}> has no {', '.join(missing)}: {name} needs it")
         for key, item in given.items():
-            if key not in known.props and re.fullmatch(r"[a-z]+[A-Z]\w*", key):
+            if key not in known.props and _unknown(key, facts):
                 yield at("AK-08", file, tag.offset, f"<{tag.name}> has the prop {key}, and {name} does not know it")
             choices = known.props[key].choices if key in known.props else ()
             if choices and item.kind == TEXT and item.value not in choices:

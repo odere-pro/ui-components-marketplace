@@ -89,6 +89,10 @@ class Catalog:
         names = (re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "-", name).lower() for name in sorted(self.names, reverse=True))
         return re.compile(rf"(?<![\w-])ui-(?:{'|'.join(names)})(?!\w|-\w)")
 
+    @cached_property
+    def props(self) -> frozenset[str]:
+        return frozenset(prop for name in self.names if (item := self.get(name)) for prop in item.props)
+
     def get(self, name: str) -> Component | None:
         if name not in self.names or not (self.folder / f"{name}.md").is_file():
             return None

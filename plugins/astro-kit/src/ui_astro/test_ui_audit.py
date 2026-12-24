@@ -47,6 +47,12 @@ HITS = {
         '<input aria-label="q" type="email" />',
         '<input aria-label="q" type="checkbox" />',
         '<select aria-label="q"><option>x</option></select>',
+        '<textarea aria-label="q"></textarea>',
+        '<input aria-label="q" type="file" />',
+        "<blockquote>x</blockquote>",
+        "<p>a</p><hr /><p>b</p>",
+        '<div id="a" popover>x</div>',
+        '<ul role="menu"><li>x</li></ul>',
     ],
     "AK-02": [
         "<style>.a { color: #fff }</style>",
@@ -80,9 +86,9 @@ HITS = {
         '<PageTitle title="a" /><Part id="a" number="1" kicker="b" title="c" />',
     ],
     "AK-06": [
-        '<textarea name="a"></textarea>',
-        '<label for="b">B</label><textarea id="a"></textarea>',
-        '<textarea aria-label=""></textarea>',
+        '<input type="color" name="a" />',
+        '<label for="b">B</label><input type="color" id="a" />',
+        '<input type="color" aria-label="" />',
         '<img src="a.png" />',
     ],
     "AK-07": [
@@ -98,6 +104,8 @@ HITS = {
         "<Button />",
         '<Button label="a" variant="primary" />',
         '<Button label="a" onClick={go} />',
+        '<Field label="a" name="b" options={list} />',
+        '<Field label="a" name="b" placeholder="c" />',
         "---\n---",
     ],
 }
@@ -113,7 +121,7 @@ MISSES = [
     "{/* <table></table> */}",
     "<script>const a = '<button>';</script>",
     "<p>{'<button>'}</p>",
-    '<svg><figure>x</figure></svg><input type="hidden" /><input aria-label="q" type="range" />',
+    '<svg><figure>x</figure></svg><input type="hidden" /><input aria-label="q" type="color" />',
     "<input {...rest} /><input aria-label='q' type={kind} />",
     "<style>.a { --ui-color-page: #fff; --own: #000 }</style>",
     "<style>.a { color: var(--ui-color-text); background: transparent; border-color: currentColor }</style>",
@@ -132,18 +140,21 @@ MISSES = [
     '<h1>a</h1><Card title="b" level={level} /><h4>c</h4>',
     '<h1>a</h1><Card title="b" text="x" level={2} />',
     '<DocLayout title="a" leftLabel="b"><Part id="a" number="1" kicker="b" title="c" level={2} /></DocLayout>',
-    '<label>a <textarea></textarea></label><label for="a">a</label><textarea id="a"></textarea>',
-    '<textarea id={id}></textarea><textarea {...rest}></textarea><textarea aria-labelledby="x"></textarea>',
-    '<Own><textarea></textarea></Own><img alt="" /><img {...rest} />',
+    '<label>a <input type="color" /></label><label for="a">a</label><input type="color" id="a" />',
+    '<input type="color" id={id} /><input type="color" {...rest} /><input type="color" aria-labelledby="x" />',
+    '<Own><input type="color" /></Own><img alt="" /><img {...rest} />',
+    '<form><button type="submit" hidden></button></form><button role="menuitem">x</button><Own popover role="menu" />',
+    "<ul><li><a href='/a/'>a</a></li></ul><fieldset><legend>a</legend></fieldset><p role={role}>x</p>",
     '<Button label="a" seal /><Button label="b" seal={false} />',
     '{a ? <Button label="a" seal /> : <Button label="b" seal />}',
     '<Button {...rest} /><Button label="a" onclick="go()" data-x="1" class:list={["a"]} />',
     '<Button {label} variant={look} /><Field label="a" name="b" type="email" />',
-    "<Own onClick={go} variant='x' />",
+    "<Own onClick={go} variant='x' options={list} />",
+    '<Button label="a" name="b" value="c" type="button" title="d" disabled slot="e" role="tab" />',
 ]
 
 
-@pytest.mark.parametrize(("rule", "body"), [(rule, body) for rule, bodies in HITS.items() for body in bodies[:10]])
+@pytest.mark.parametrize(("rule", "body"), [(rule, body) for rule, bodies in HITS.items() for body in bodies])
 def test_each_fault_gives_its_rule_and_its_line(run: Run, rule: str, body: str) -> None:
     if body == "---\n---":
         body = "<script>\nimport Pie from '@odere-pro/astro/PieChart.astro';\n</script>"
@@ -160,7 +171,15 @@ def test_each_fault_gives_its_rule_and_its_line(run: Run, rule: str, body: str) 
         ("<button>x</button>", "use Button"),
         ("<table></table>", "use Table or DataTable"),
         ("<dialog></dialog>", "use Dialog"),
-        ("<select aria-label='q'></select>", "use Field"),
+        ("<select aria-label='q'></select>", "use Select"),
+        ("<select aria-label='q' multiple></select>", "use MultiSelect"),
+        ("<textarea aria-label='q'></textarea>", "use TextArea"),
+        ("<input aria-label='q' type='file' />", "use FileField"),
+        ("<input aria-label='q' type='range' />", "use Slider"),
+        ("<input aria-label='q' type='radio' />", "use OptionGroup or Option"),
+        ("<input aria-label='q' type='date' />", "use Field"),
+        ("<input aria-label='q' role='combobox' />", "use Autocomplete"),
+        ("<div popover='auto'>x</div>", "use Popover or Menu"),
         ("<input aria-label='q' type='checkbox' />", "use Checkbox"),
         ("<input aria-label='q' />", "use Field"),
     ],
@@ -243,13 +262,25 @@ def test_a_style_in_another_language_is_not_a_pass(run: Run) -> None:
 
 
 def test_a_component_that_the_installed_version_does_not_have_is_not_offered(app: Write, capsys: Capture) -> None:
-    root = app({"a.astro": "<progress /><textarea aria-label='x' />"})
+    root = app({"a.astro": "<progress /><textarea aria-label='x' /><select aria-label='x' /><hr />"})
     (root / "node_modules").unlink()
     place = "node_modules/@odere-pro/astro"
     index = "facts of version 1.0.0.\n\n| Card | A block. | `Card.md` |\n"
     app({f"{place}/package.json": '{"version": "1.0.0"}', f"{place}/dist/facts/index.md": index})
     assert audit.main(["--root", str(root)]) == 0
     assert capsys.readouterr().out.startswith("checked with the facts of @odere-pro/astro 1.0.0\n")
+
+
+def test_a_version_whose_field_holds_the_options_gets_the_field(app: Write, capsys: Capture) -> None:
+    root = app({"a.astro": "<select aria-label='x' />"})
+    (root / "node_modules").unlink()
+    place = "node_modules/@odere-pro/astro"
+    index = "facts of version 1.0.0.\n\n| Field | A field. | `Field.md` |\n"
+    field = "# Field\n\n## Props\n\n| Prop | Type | Default |\n| --- | --- | --- |\n| `options` | `list` | optional |\n"
+    facts = {f"{place}/dist/facts/index.md": index, f"{place}/dist/facts/Field.md": field}
+    app({f"{place}/package.json": '{"version": "1.0.0"}', **facts})
+    assert audit.main(["--root", str(root)]) == 1
+    assert "<select> is plain HTML: use Field" in capsys.readouterr().out
 
 
 def test_only_the_named_files_are_checked(app: Write, capsys: Capture) -> None:
