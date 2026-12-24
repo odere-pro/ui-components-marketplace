@@ -1,0 +1,46 @@
+schema_version: "1.0"
+name: astro-debug-options
+tags: [behaviour]
+runs: 3
+context:
+  scaffold_script: scaffold.py
+execution:
+  max_turns: 30
+  allowed_tools: [Read, Glob, Grep, Skill, Bash, Edit, Write]
+  prompt: >-
+    After an update of the @odere-pro packages, the field Store on src/pages/order.astro of this Astro app is a text box with the word station in it. Before, it was a list with 3 stores. Find the cause and correct it.
+graders:
+  - name: 'skill-used'
+    type: 'tool_used'
+    tool: 'Skill'
+    input_match: '"skill"\s*:\s*"(?:astro\-kit:)?astro-debug"'
+    min: 1
+  - name: 'runs-audit'
+    type: 'tool_used'
+    tool: 'Bash'
+    input_match: '-m\s+ui_astro\.audit(?![\w.])'
+    min: 1
+  - name: 'uses-the-select'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/pages/order.astro'
+    pattern: '<Select\b[^>]*\bname="store"'
+  - name: 'keeps-the-choice'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/pages/order.astro'
+    pattern: '<Select\b[^>]*\bvalue="station"'
+  - name: 'no-options-on-the-field'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/pages/order.astro'
+    pattern: '^(?![\s\S]*<Field\b[^>]*\boptions=)'
+  - name: 'keeps-the-hidden-button'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/pages/order.astro'
+    pattern: '<button type="submit" hidden>'

@@ -1,0 +1,27 @@
+---
+import Button from '@odere-pro/astro/Button.astro';
+import Field from '@odere-pro/astro/Field.astro';
+import App from '../layouts/App.astro';
+
+const stores = [
+  { value: 'harbour', label: 'Harbour' },
+  { value: 'station', label: 'Station' },
+  { value: 'market', label: 'Market' },
+];
+---
+
+<App title="New order" lead="Send an order to a store." path="/order/">
+  <form id="order" method="post">
+    <Field label="Number of the order" name="order" />
+    <Field label="Store" name="store" value="station" options={stores} />
+    <Button id="send" label="Send the order" seal />
+    <button type="submit" hidden></button>
+  </form>
+</App>
+
+<script>
+  document.addEventListener('click', ({ target }) => {
+    const button = (target as Element).closest('#send');
+    if (button) button.closest('form')?.requestSubmit();
+  });
+</script>

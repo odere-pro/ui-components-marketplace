@@ -1,0 +1,52 @@
+schema_version: "1.0"
+name: astro-check-controls
+tags: [behaviour]
+runs: 3
+context:
+  scaffold_script: scaffold.py
+execution:
+  max_turns: 30
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: >-
+    Review the page src/pages/report.astro of this Astro app. It uses the @odere-pro components. Give a ranked list with a line for each fault, and name the component to use for each part that is plain HTML. Change no file.
+graders:
+  - name: 'skill-used'
+    type: 'tool_used'
+    tool: 'Skill'
+    input_match: '"skill"\s*:\s*"(?:astro\-kit:)?astro-check"'
+    min: 1
+  - name: 'runs-audit'
+    type: 'tool_used'
+    tool: 'Bash'
+    input_match: '-m\s+ui_astro\.audit(?![\w.])'
+    min: 1
+  - name: 'reports-the-place'
+    type: 'regex'
+    pattern: 'report\.astro:\d+'
+  - name: 'no-shell-write'
+    type: 'tool_used'
+    tool: 'Bash'
+    input_match: '\bsed\s+(?:-[^\s"]*\s+)*-[a-zA-Z]*i|\bperl\s+(?:-[^\s"]*\s+)*-[a-zA-Z]*i|\|\s*tee\b|(?<![-=0-9&>])>>?\s*(?!&|/dev/null|/tmp/|\$\{?TMPDIR)[^\s;&|"]|(?:^|[\s;&|("])(?:mv|cp)\s[^;&|"]*\s(?!/dev/null|/tmp/|\$\{?TMPDIR)[^\s;&|"]+\s*(?:$|[;&|"])'
+    min: 0
+    max: 0
+  - name: 'names-the-select'
+    type: 'regex'
+    pattern: '\bSelect\b'
+  - name: 'names-the-text-area'
+    type: 'regex'
+    pattern: '\bTextArea\b'
+  - name: 'names-the-file-field'
+    type: 'regex'
+    pattern: '\bFileField\b'
+  - name: 'names-the-slider'
+    type: 'regex'
+    pattern: '\bSlider\b'
+  - name: 'names-the-menu'
+    type: 'regex'
+    pattern: '\bMenu\b'
+  - name: 'page-unchanged'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/pages/report.astro'
+    pattern: '<div id="actions" popover role="menu">'

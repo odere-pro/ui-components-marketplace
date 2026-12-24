@@ -1,0 +1,15 @@
+---
+import App from '../layouts/App.astro';
+---
+
+<App title="Settings" lead="The contact and the prices of a store." path="/settings/">
+  <div class="blocks"></div>
+</App>
+
+<style>
+  .blocks {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ui-space-7);
+  }
+</style>
