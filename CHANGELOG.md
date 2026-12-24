@@ -10,6 +10,28 @@ This file lists the changes of each plugin release. The owner sets the tags.
 
 ## Not released
 
+### astro-kit 0.3.3: a filter with no table
+
+- `audit` has the new rule `AK-11`: a FilterBar whose `table` is the `id` of no element in the app. The filter then stays hidden, and the build is green.
+- `astro-debug` also starts for a part that does not show, and its table of symptoms has that case.
+- `astro-compose` says clearly that `design-screen` makes the plan. `astro-setup` gives the content a margin.
+
+### design-principles 0.2.2: plain words start the skill
+
+- `design-agent-ui` also names the question when an assistant must ask before it acts.
+
+### storybook-kit 0.3.3: fewer false findings
+
+- The rule `UP-17` for `--no-open` now has the lowest level. Storybook 10 has the option, and Storybook 11 ignores it with a warning.
+- `audit` and `states` do not count a file that has only a context provider as a component.
+- `storybook-extend` runs the story that it writes, or says that it is not proven. It knows the non-breaking space that `Intl` writes.
+- `storybook-design` takes the names of the settings from its reference.
+
+### All 3 plugins
+
+- On a Python older than 3.11, each command prints 1 clear line and gives exit code 2.
+- The README tells how to remove an older `storybook-kit` of a different marketplace.
+
 ### astro-kit 0.3.2: the facts of the table filter and of the form messages
 
 - `astro-compose` gives a sort of the rows as the example of a gap. The facts now tell how to filter a table with a button in each row.

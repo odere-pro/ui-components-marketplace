@@ -12,7 +12,7 @@ Build the screen from the pattern of the installed version, then join its parts 
 
 1. Run the `facts` command on the app. It prints the installed versions, the path of the facts, the theme imports, the language and the mode.
 2. If it finds no package or no facts, stop and tell the owner. Offer the skill `astro-setup`. Do not guess a prop.
-3. Plan the screen before the code with the skill `design-principles:design-screen`: the main action, the content in order, each state, the words and 320 px. If the user gave a plan, use it.
+3. Start the skill `design-principles:design-screen` and get its plan, before you open `index.md` or write code. A short plan of your own does not replace it. If the user gave a plan, use that one.
 4. Read `index.md` at the path that `facts` prints. Pick the pattern by the work of the user, and read its file.
 5. If no pattern fits, say so. Then pick the layout component that fits: the screen of an app or a page to read.
 6. Read the facts file of each part that the pattern names. If the plan needs more than the facts give, follow references/gaps.md.
@@ -24,7 +24,7 @@ Build the screen from the pattern of the installed version, then join its parts 
 12. Run `audit` on the app and correct each finding. Then run the type check and the build.
 13. Open the page at 390 px. `scrollWidth` of the document must not be more than `clientWidth`.
 14. Do the whole task on the page with the keyboard only and in both modes. Say which check of steps 13 and 14 you did not do.
-15. Report the components of the page by name, the main action, the states and the gaps. Then list the checks that did not run.
+15. Report who made the plan of step 3, the components of the page by name, the main action, the states and the gaps. Then list the checks that did not run.
 
 ## Commands
 

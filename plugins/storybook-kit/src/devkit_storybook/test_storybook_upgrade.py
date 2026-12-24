@@ -94,7 +94,7 @@ NEAR = [
 @pytest.mark.parametrize(("rule", "path", "text"), HITS)
 def test_a_removed_api_is_found_in_its_file(site: Write, rule: str, path: str, text: str) -> None:
     extra = {MANIFEST: _with("@storybook/addon-vitest")} if rule == "UP-15" else {}
-    level = "LOW" if rule == "UP-22" else "HIGH"
+    level = "LOW" if rule in ("UP-17", "UP-22") else "HIGH"
     found = audit(projects(site({**extra, path: text})), "upgrade")
     assert [(f.rule, f.level) for f in found] == [(rule, level)]
     assert found[0].path == path

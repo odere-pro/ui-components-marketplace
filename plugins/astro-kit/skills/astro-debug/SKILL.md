@@ -1,6 +1,6 @@
 ---
 name: astro-debug
-description: "Find the cause when an @odere-pro component does not work in an Astro app: it has no style, the mode is wrong or flashes, the build stops with a message about a prop, an event does not arrive, or a part stops after a page change. Use when a page with @odere-pro components is broken, looks wrong or does nothing."
+description: "Find the cause when a part of a page does not work in an Astro app that uses @odere-pro: a filter, a button or a table does not show, it has no style, the mode is wrong or flashes, the build stops with a message about a prop, an event does not arrive, or a part stops after a page change. Use when something on a page of such an app is missing, is broken, looks wrong or does nothing, also when the request does not name @odere-pro or a component."
 allowed-tools: Read, Glob, Grep, Edit, Write, Bash(PYTHONPATH=* python3 -m ui_astro.facts*), Bash(PYTHONPATH=* python3 -m ui_astro.audit*)
 ---
 

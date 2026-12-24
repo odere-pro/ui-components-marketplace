@@ -23,6 +23,9 @@ from devkit_storybook.jstext import source
 pytestmark = pytest.mark.req("SK-01")
 
 
+CONTEXT = "import { createContext } from 'react';\nconst Money = createContext(null);\n"
+
+
 def _project(root: Path) -> project.Project:
     return project.Project(books.find(root)[0], tuple(files.tree(root)))
 
@@ -52,6 +55,16 @@ def test_a_play_function_is_known_in_each_form(text: str, found: bool) -> None:
         ("Card.ts", "export const Card = () => null;", False),
         ("Card.svelte", "<b>x</b>", True),
         ("Shell.astro", "<html><slot /></html>", False),
+        ("money.tsx", f"{CONTEXT}export function MoneyProvider() {{ return <Money.Provider />; }}", False),
+        (
+            "money.tsx",
+            f"{CONTEXT}const MoneyProvider = () => <Money.Provider />;\nexport {{ MoneyProvider, Money }};",
+            True,
+        ),
+        ("money.tsx", f"{CONTEXT}export default MoneyProvider;\nconst x = <Money.Provider />;", False),
+        ("money.tsx", f"{CONTEXT}export const Price = () => <b />;\nexport const MoneyProvider = Price;", True),
+        ("money.tsx", f"{CONTEXT}export default () => <Money.Provider />;", True),
+        ("DataProvider.tsx", "export const DataProvider = () => <b>x</b>;", True),
     ],
 )
 def test_a_component_file_has_markup_and_an_export(name: str, text: str, found: bool) -> None:

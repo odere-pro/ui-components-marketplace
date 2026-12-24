@@ -15,6 +15,12 @@ claude plugin marketplace add odere-pro/ui-components-marketplace
 claude plugin install storybook-kit@ui-components-marketplace --scope project
 ```
 
+If you installed `storybook-kit` from the marketplace `agentic-dev-kit` before, remove it first. Claude Code loads both with no warning, and the older skills can run:
+
+```bash
+claude plugin uninstall storybook-kit@agentic-dev-kit --scope project
+```
+
 The plugin works alone. Its commands need `python3` 3.11 or later and no package.
 
 ## Skills

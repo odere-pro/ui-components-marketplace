@@ -24,6 +24,14 @@ EXPORTS = re.compile(
     r"\bexport\s+(?:default\b|(?:async\s+)?(?:function|const|class|let|var)\s+[A-Z])|\bexport\s*\{[^{}]*\}(?!\s*from\b)"
 )
 NOT_A_COMPONENT = re.compile(r"<html\b|\b(?:createRoot|hydrateRoot)\(|\bReactDOM\.render\(")
+CONTEXT = re.compile(r"\bcreateContext\b")
+EXPORTED = re.compile(
+    r"\bexport\s+(?:default\s+)?(?:async\s+)?(?:function|const|class|let|var)\s+([A-Z]\w*)"
+    r"|\bexport\s+default\s+([A-Z]\w*)\s*(?:;|$)|\bexport\s*\{([^{}]*)\}(?!\s*from\b)",
+    re.MULTILINE,
+)
+EXPORT_LIST = re.compile(r"(?:^|,)\s*([A-Z]\w*)")
+WITH_NO_LOOK = ("Provider", "Context")
 HANDLER = re.compile(r"\bonClick\b|\bonclick\b|\bon:click\b|\s@click\b|<form\b|<input\b|<dialog\b")
 
 
@@ -41,8 +49,15 @@ def _other_role(project: Project, path: Path) -> bool:
     )
 
 
+def _only_context(src: Source) -> bool:
+    names: list[str] = []
+    for direct, default, listed in EXPORTED.findall(src.mask):
+        names += [name for name in (direct, default) if name] + EXPORT_LIST.findall(listed)
+    return bool(CONTEXT.search(src.mask) and names and all(name.endswith(WITH_NO_LOOK) for name in names))
+
+
 def is_component(path: Path, src: Source) -> bool:
-    if path.suffix not in SUFFIXES or NOT_A_COMPONENT.search(src.mask):
+    if path.suffix not in SUFFIXES or NOT_A_COMPONENT.search(src.mask) or _only_context(src):
         return False
     return path.suffix not in SCRIPTED or bool(MARKUP.search(src.mask) and EXPORTS.search(src.mask))
 

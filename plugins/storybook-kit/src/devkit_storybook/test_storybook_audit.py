@@ -26,14 +26,14 @@ def test_the_fault_fixture_gives_each_level_and_open_items(fixtures: Path, capsy
     assert code == 1
     assert [" ".join(row.split()[:3]) for row in lines if not row.startswith(("guide", "audit"))] == [
         "HIGH UP-11 src/Button.stories.tsx:7",
-        "HIGH UP-17 package.json:6",
         "MEDIUM QA-01 src/Card.tsx:1",
         "MEDIUM QA-03 src/Button.stories.tsx:19",
         "LOW QA-06 src/Button.stories.tsx:20",
+        "LOW UP-17 package.json:6",
     ]
     assert "guide: done interaction tests" in lines
     assert "guide: open accessibility tests: the addon is there, set a11y: { test: 'error' } in the preview" in lines
-    assert lines[-1] == "audit: 2 high, 2 medium, 1 low, 5 guide items open"
+    assert lines[-1] == "audit: 1 high, 2 medium, 2 low, 5 guide items open"
 
 
 def test_the_clean_fixture_gives_no_finding(fixtures: Path, capsys: pytest.CaptureFixture[str]) -> None:
@@ -49,7 +49,7 @@ def test_only_upgrade_leaves_out_the_quality_rules_and_the_guide(
     code, lines = _run(fixtures / "react-faults", capsys, "--only", "upgrade")
     assert code == 1
     assert [row.split()[1] for row in lines[:-1]] == ["UP-11", "UP-17"]
-    assert lines[-1] == "audit: 2 high, 0 medium, 0 low, guide not checked"
+    assert lines[-1] == "audit: 1 high, 0 medium, 1 low, guide not checked"
 
 
 def test_only_quality_leaves_out_the_upgrade_rules(fixtures: Path, capsys: pytest.CaptureFixture[str]) -> None:

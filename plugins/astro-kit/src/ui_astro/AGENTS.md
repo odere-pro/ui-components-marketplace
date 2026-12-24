@@ -34,6 +34,7 @@ The facts of a component live in its npm package, because each app can have anot
 | `rule.py` | `Finding` and `at` |
 | `rules_markup.py` | The rules `AK-01` and `AK-04` to `AK-08` for the markup |
 | `rules_style.py` | The rules `AK-02`, `AK-03`, `AK-04` and `AK-10` for the styles |
+| `rules_app.py` | The rule `AK-11`: a FilterBar whose table is not in the app. It reads each page, also with `--file`. A table whose `id` comes from code can be any table, so the rule then finds nothing |
 | `rules_package.py` | The rule `AK-09`: an import of a package that the nearest `package.json` does not name |
 | `audit.py` | The command `audit` |
 

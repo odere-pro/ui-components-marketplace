@@ -34,6 +34,12 @@ claude plugin install design-principles@ui-components-marketplace --scope projec
 claude plugin install storybook-kit@ui-components-marketplace --scope project
 ```
 
+If you installed `storybook-kit` from the marketplace `agentic-dev-kit` before, remove it first. Claude Code loads both with no warning, and the older skills can run:
+
+```bash
+claude plugin uninstall storybook-kit@agentic-dev-kit --scope project
+```
+
 The plugin code uses the Python standard library only. It runs from the plugin folder and needs no install. It needs `python3` 3.11 or later. The `python3` that macOS gives is older, so install a newer one there.
 
 Updates are off by default for a marketplace that you add. Run `claude plugin marketplace update ui-components-marketplace` to get a new version, or turn on the automatic update of the marketplace in `/plugin`.

@@ -8,6 +8,16 @@ timestamp: 2026-12-23T12:00:00Z
 
 Bottom line: find the symptom, do the checks from top to bottom, and stop at the first one that is true.
 
+## A part does not show
+
+| Check | Fix |
+|---|---|
+| `audit` prints `AK-11` | Give the table the `id` that the prop `table` of the FilterBar names |
+| The facts file of the part has the word "hidden" under "Mistakes" | Do what that line says. The part hides itself, and no error shows |
+| The part gets an empty list | Correct the data, or show the empty state |
+| The part is a layer, such as a Dialog or a Popover | Read its heading "Needs". A control must open it |
+| The console of the browser has an error of a script | Correct that error first. A part can wait for its script |
+
 ## A component has no style
 
 | Check | Fix |

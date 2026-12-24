@@ -52,6 +52,7 @@ A model guesses the version, the framework and the addons of a project. Code rea
 - **What `states` cannot see:** a decorator or an addon that changes the args, and a value that a helper function gives. A type that a function computes, such as `VariantProps<typeof x>`, is not read.
 - **Where `states` finds a type:** a named import comes first, then a declaration, then an `export *`. In another file, only an exported name counts. In a linked workspace package, the source comes before the build.
 - **Framework before the first setup:** without a main file, `facts` takes the framework from `package.json`, if exactly 1 package is a framework.
+- **Context files:** a file that exports only a `...Provider` or a `...Context` and calls `createContext` is not a component. It has no look, so it needs no story.
 - **Output:** paths relative to the root, in a stable order. No absolute path and no time.
 - **Storybook folder:** a folder with a main file. A `package.json` with `storybook` counts only when no folder with a main file is below it.
 - **Config folder:** `.storybook`, or the folder that a script gives with `-c` or `--config-dir`.

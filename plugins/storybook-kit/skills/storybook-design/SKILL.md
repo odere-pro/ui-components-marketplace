@@ -18,7 +18,7 @@ Decide what a Storybook shows, and give a story plan that the owner can approve 
 6. Give each state one story, or one reason to leave it out. Do not plan a story with 2 states, and do not plan each combination of the props.
 7. Write the content of each story: the exact texts and data. Take them from the product. If you invent one, mark it as a proposal.
 8. Decide which screens and flows get a story, which modes and widths each story needs, and what a reviewer must see in 1 look.
-9. Decide the title, the names, the order in the sidebar and the text of the docs page, with references/sidebar-and-docs.md.
+9. Read references/sidebar-and-docs.md. Then decide the title, the names, the order in the sidebar and the text of the docs page. Take the name of each setting from that file.
 10. Give the plan in the shape of examples/story-plan.md. Each row of the table has the component, the story, the state, the content, the check and the reason. After the table come the gaps against the stories that exist, and the open questions. Then stop and let the owner approve it.
 
 ## Commands

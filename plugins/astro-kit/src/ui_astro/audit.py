@@ -10,6 +10,7 @@ from ui_astro.catalog import Catalog, catalog
 from ui_astro.files import BadInput, folder, plural, rel
 from ui_astro.packages import ASTRO
 from ui_astro.rule import Finding
+from ui_astro.rules_app import SOURCES, lost_filters
 from ui_astro.rules_markup import RULES as MARKUP_RULES
 from ui_astro.rules_package import undeclared
 from ui_astro.rules_style import RULES as STYLE_RULES
@@ -61,7 +62,9 @@ def main(argv: list[str] | None = None) -> int:
         if facts is None:
             print(f"audit: {ASTRO} has no facts for this app, so nothing is checked")
             return 1
-        findings, skipped = audit(root, files, facts), unread(files)
+        lost = lost_filters(files, load(root, SOURCES), facts)
+        findings = sorted({*audit(root, files, facts), *lost}, key=lambda finding: finding.order)
+        skipped = unread(files)
     except BadInput as exc:
         print(f"audit: {exc}", file=sys.stderr)
         return 2
