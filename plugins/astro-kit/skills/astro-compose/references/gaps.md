@@ -10,7 +10,7 @@ Bottom line: say each gap to the owner, fill it with plain code of the app, and 
 
 ## When the facts do not cover the need
 
-An example is a filter for a table that has a button in each row. The FilterBar reads a DataTable, and a DataTable holds text only.
+An example is a table that the user sorts with a press on a column heading. The facts of the DataTable and the Table name no sort.
 
 1. Write the gap in 1 sentence: the need, and the facts file that does not cover it.
 2. Look for a different part or pattern in `index.md` that gives the user the same result.
