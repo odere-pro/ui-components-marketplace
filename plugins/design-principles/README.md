@@ -79,7 +79,7 @@ contrast: 1 finding in 1 pair
 
 ## Evals
 
-Each skill has 3 cases in `evals/`: a request that starts it, a near request that does not, and a task with planted facts. The trigger case also fails if another skill of this plugin starts. No case ran yet, because a run costs money.
+Each skill has 3 cases in `evals/`: a request that starts it, a near request that does not, and a task with planted facts. The trigger case also fails if another skill of this plugin starts. [docs/design-evals.md](docs/design-evals.md) holds the results, the cost and the limits.
 
 ## Limits
 

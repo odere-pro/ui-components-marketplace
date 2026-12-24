@@ -75,7 +75,7 @@ A project rule wins over a skill of this plugin. Write only what is different in
 
 ## Evals
 
-[docs/storybook-evals.md](docs/storybook-evals.md) holds the results with and without the skills, the cost and the limits. The cases of `storybook-design` did not run yet.
+[docs/storybook-evals.md](docs/storybook-evals.md) holds the results with and without the skills, the cost and the limits.
 
 ## Limits
 
