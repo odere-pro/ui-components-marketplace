@@ -18,6 +18,7 @@ Run them from the plugin folder. They show an example project.
 
 ```bash
 PYTHONPATH=src python3 -m devkit_storybook.facts --root tests/fixtures/react-faults
+PYTHONPATH=src python3 -m devkit_storybook.audit --root tests/fixtures/react-faults
 ```
 
 ## Code
@@ -25,11 +26,13 @@ PYTHONPATH=src python3 -m devkit_storybook.facts --root tests/fixtures/react-fau
 | Module | Test |
 |---|---|
 | `src/devkit_storybook/facts.py` | `src/devkit_storybook/test_skill_example_storybook_debug.py` |
+| `src/devkit_storybook/audit.py` | `src/devkit_storybook/test_storybook_audit.py`, `src/devkit_storybook/test_storybook_quality.py` |
 
 ## Evals
 
 - `storybook-debug-trigger`
 - `storybook-debug-behaviour`
+- `storybook-debug-no-tests`
 - `storybook-debug-no-trigger`
 
 ## References and examples

@@ -32,6 +32,7 @@ PYTHONPATH=src python3 -m devkit_storybook.states --root tests/fixtures/react-st
 
 - `storybook-design-trigger`
 - `storybook-design-behaviour`
+- `storybook-design-types`
 - `storybook-design-no-trigger`
 
 ## References and examples

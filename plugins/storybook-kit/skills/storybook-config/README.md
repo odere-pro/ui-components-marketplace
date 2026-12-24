@@ -32,6 +32,7 @@ PYTHONPATH=src python3 -m devkit_storybook.audit --root tests/fixtures/react-fau
 
 - `storybook-config-trigger`
 - `storybook-config-behaviour`
+- `storybook-config-first-setup`
 - `storybook-config-no-trigger`
 
 ## References and examples

@@ -1,7 +1,7 @@
 ---
 name: storybook-audit
 description: "Review an existing Storybook and rank what to improve, with evidence for each finding. Use when asked to review, audit, assess, clean up or improve a Storybook or its set of stories, or when asked what is missing in it. It reports first and changes files only after the owner picks findings."
-allowed-tools: Read, Glob, Grep, Bash(PYTHONPATH=* python3 -m devkit_storybook.facts*), Bash(PYTHONPATH=* python3 -m devkit_storybook.audit*)
+allowed-tools: Read, Glob, Grep, Bash(PYTHONPATH=* python3 -m devkit_storybook.facts*), Bash(PYTHONPATH=* python3 -m devkit_storybook.audit*), Bash(PYTHONPATH=* python3 -m devkit_storybook.states*)
 ---
 
 # storybook-audit
@@ -15,16 +15,19 @@ Give a ranked list of findings with evidence. Code finds the mechanical part, an
 3. If `record` says that the installed version is newer, read the live docs page that it names. An `UP-` rule can be too old for that version.
 4. Run the `audit` command on the package. Copy its findings and its `guide` lines. Do not change the level of a finding without a reason.
 5. Open each place that a finding names. Remove a finding that is wrong or that a project rule asks for, and say why.
-6. Judge what the command cannot see with references/checklist.md. Read the stories of 3 components. Take the one with the most stories, the one with the fewest, and one with a form or a dialog.
-7. If the packages are installed, run the story tests and `npx storybook doctor` once. Add what fails.
-8. Rank the list: first what hides a fault, then what is missing, then what is old. Give each finding a path, the evidence, the effect and the smallest fix.
-9. Stop and let the owner pick. Then correct one finding at a time with the skill that fits. Use `storybook-design` to plan missing states or a new sidebar. Use `storybook-stories`, `storybook-test`, `storybook-config` or `storybook-migrate` for the change.
+6. Run the `states` command on the package. It lists each closed prop value and the stories that prove it. Report the values with `none` as missing states, and read the story for each `not proven`.
+7. Judge what the command cannot see with references/checklist.md. Read the stories of 3 components. Take the one with the most stories, the one with the fewest, and one with a form or a dialog.
+8. If the packages are installed, run the story tests and `npx storybook doctor` once. Add what fails.
+9. Rank the list: first what hides a fault, then what is missing, then what is old. Give each finding a path, the evidence, the effect and the smallest fix.
+10. Stop and let the owner pick. Then correct one finding at a time with the skill that fits. Use `storybook-design` to plan missing states or a new sidebar. Use `storybook-stories`, `storybook-test`, `storybook-config` or `storybook-migrate` for the change.
 
 ## Commands
 
 - Run `PYTHONPATH=${CLAUDE_PLUGIN_ROOT}/src python3 -m devkit_storybook.facts`.
 - Run `PYTHONPATH=${CLAUDE_PLUGIN_ROOT}/src python3 -m devkit_storybook.audit`.
+- Run `PYTHONPATH=${CLAUDE_PLUGIN_ROOT}/src python3 -m devkit_storybook.states`.
 - Add the path of the project when it is not the current folder, such as `--root packages/ui`.
+- Run each command alone and in the form above. A permission rule allows that form, and refuses a shell variable or a second command.
 
 ## References and examples
 
@@ -38,4 +41,4 @@ Give a ranked list of findings with evidence. Code finds the mechanical part, an
 - The skill allows only its Python commands without a question. `npx`, `npm` and the build need the permission of the user.
 - If a hook or a permission rule denies `npx`, do not look for a way around it. Do what its message says, and name each check that did not run.
 - A finding against a written project rule is not a finding. Name it as a question.
-- The command reads text with patterns. It does not run the stories.
+- The commands read text with patterns. They do not run the stories. `audit` does not see a prop value with no story, and `states` does.

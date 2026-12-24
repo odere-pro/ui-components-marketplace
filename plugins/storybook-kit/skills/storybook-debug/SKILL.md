@@ -1,7 +1,7 @@
 ---
 name: storybook-debug
 description: "Find the cause of a Storybook fault from its symptom and correct it. Use when a canvas is blank, a story does not render, the Storybook dev server or build fails, a story test fails or is flaky, addons or versions conflict, styles are missing or wrong in Storybook, or the static build differs from dev."
-allowed-tools: Read, Glob, Grep, Edit, Write, Bash(PYTHONPATH=* python3 -m devkit_storybook.facts*)
+allowed-tools: Read, Glob, Grep, Edit, Write, Bash(PYTHONPATH=* python3 -m devkit_storybook.facts*), Bash(PYTHONPATH=* python3 -m devkit_storybook.audit*)
 ---
 
 # storybook-debug
@@ -16,7 +16,7 @@ Start from the symptom, find the layer that broke, prove the cause, and only the
 4. Write the symptom in one sentence: what you see, where (dev, static build or test), and since which change. Read the exact error text.
 5. Reproduce it with the smallest command: one story in the browser, `npx vitest run <file>` for a test, or `npx storybook build`. Plain Vitest prints the `Caused by` line that `storybook tools test run` leaves out.
 6. Find the layer, from the outside in: packages, main file, preview file, addon, decorator, story, component. If all stories fail, look at the first four. If one story fails, look at the last two.
-7. Look up the symptom in references/symptoms.md and an `SB_` code in references/error-codes.md. Read the framework reference that `read` names, in `${CLAUDE_PLUGIN_ROOT}`.
+7. Run the `audit` command: a `HIGH` line can be the cause. Look up the symptom in references/symptoms.md and an `SB_` code in references/error-codes.md. Read the framework reference that `read` names, in `${CLAUDE_PLUGIN_ROOT}`.
 8. Prove the cause: undo or bypass that one part and see the symptom go away. If it stays, the cause is a different one. Go back to step 6.
 9. Correct the cause with the smallest change. Do not delete a cache, raise a timeout or add a retry as the fix, unless you proved that it is the cause.
 10. Run the command of step 5 again, then all story tests. Add a story or an assertion that fails with the old fault.
@@ -24,7 +24,9 @@ Start from the symptom, find the layer that broke, prove the cause, and only the
 ## Commands
 
 - Run `PYTHONPATH=${CLAUDE_PLUGIN_ROOT}/src python3 -m devkit_storybook.facts`.
+- Run `PYTHONPATH=${CLAUDE_PLUGIN_ROOT}/src python3 -m devkit_storybook.audit`.
 - Add the path of the project when it is not the current folder, such as `--root packages/ui`.
+- Run each command alone and in the form above. A permission rule allows that form, and refuses a shell variable or a second command.
 
 ## References and examples
 

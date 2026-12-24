@@ -20,6 +20,7 @@ Bottom line: when a story test fails without a cause, run `npx vitest run` and r
 
 | Symptom | How to confirm | Cause and fix | Cite |
 |---|---|---|---|
+| `No configuration files have been found` from `npx storybook skills` | No `.storybook/main` exists | Write the main file first, then run the command again. | [SB-471] |
 | Build exits 0, but stories are broken | Run the story tests | `build` passes a component that throws, a blank decorator and a removed parameter. Gate on tests. | [SB-347] |
 | Build exits 1 | Read the log for a preview import or a story id | A preview import does not exist, or two stories have one id. Fix that file. | [SB-347] |
 | `Could not resolve entry module .../mocker-runtime.template.js` | `npx storybook doctor` shows mixed versions | `storybook` moved without the `@storybook/*` packages. Put all on one version. | [SB-348] |
@@ -35,6 +36,7 @@ Bottom line: when a story test fails without a cause, run `npx vitest run` and r
 | That path is `setup-file-with-project-annotations.js` | Read `Caused by:` | The preview file or an addon preview is broken, for example a missing CSS import. | [SB-305] |
 | That path is a `*.stories.*` file | Read `Caused by:` | The story file is broken. An exported number gives `Cannot create property 'parameters' on number '3'`. | [SB-305] |
 | That path is `vitest-plugin/setup-file.js` | Check for a linked `node_modules` | The addon files are outside the project root. Keep `node_modules` inside it. | [SB-305] |
+| `The iframe ... did not become ready within 60000ms`, and `no tests` | `audit` prints `QA-15` | The Vitest config uses the `defineConfig` of the framework package. Import it from `vitest/config`. Seen with `@storybook-astro/framework` 2.0.0 and Vitest 5.1.2. | [SB-470] |
 | `Failed to fetch dynamically imported module` or `Cannot connect to the iframe` in CI, in random files | It passes locally | Open bug under load. Shard, try `isolate: false`, and remove dead development proxy calls. | [SB-353] |
 | Many suites fail after `optimized dependencies changed. reloading` | Run with `DEBUG=vite:deps` on an empty cache | Vite optimizes dependencies during the run. Add the named packages to `optimizeDeps.include`. | [SB-354] |
 | First cold run fails on React stories with vector images from `vite-plugin-svgr` | Delete `node_modules/.vite` and `node_modules/.cache` | Two React copies. Upgrade to 11.0. | [SB-355] |

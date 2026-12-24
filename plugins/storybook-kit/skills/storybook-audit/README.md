@@ -19,6 +19,7 @@ Run them from the plugin folder. They show an example project.
 ```bash
 PYTHONPATH=src python3 -m devkit_storybook.facts --root tests/fixtures/react-faults
 PYTHONPATH=src python3 -m devkit_storybook.audit --root tests/fixtures/react-faults
+PYTHONPATH=src python3 -m devkit_storybook.states --root tests/fixtures/react-faults
 ```
 
 ## Code
@@ -27,6 +28,7 @@ PYTHONPATH=src python3 -m devkit_storybook.audit --root tests/fixtures/react-fau
 |---|---|
 | `src/devkit_storybook/facts.py` | `src/devkit_storybook/test_skill_example_storybook_audit.py` |
 | `src/devkit_storybook/audit.py` | `src/devkit_storybook/test_skill_example_storybook_audit.py` |
+| `src/devkit_storybook/states.py` | `src/devkit_storybook/test_storybook_states.py` |
 
 ## Evals
 
@@ -45,4 +47,4 @@ PYTHONPATH=src python3 -m devkit_storybook.audit --root tests/fixtures/react-fau
 - Do not write facts about Storybook from memory. A model knows the versions before 11 best, and 11 removed many of their options.
 - If a hook or a permission rule denies `npx`, do not look for a way around it. Do what its message says, and name each check that did not run.
 - A finding against a written project rule is not a finding. Name it as a question.
-- The command reads text with patterns. It does not run the stories.
+- The commands read text with patterns. They do not run the stories.

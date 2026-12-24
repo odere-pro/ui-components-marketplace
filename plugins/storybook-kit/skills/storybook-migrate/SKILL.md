@@ -28,6 +28,7 @@ Upgrade one major at a time from a clean commit, prove each step, and keep a way
 - Run `PYTHONPATH=${CLAUDE_PLUGIN_ROOT}/src python3 -m devkit_storybook.facts`.
 - Run `PYTHONPATH=${CLAUDE_PLUGIN_ROOT}/src python3 -m devkit_storybook.audit`.
 - Add the path of the project when it is not the current folder, such as `--root packages/ui`.
+- Run each command alone and in the form above. A permission rule allows that form, and refuses a shell variable or a second command.
 
 ## References and examples
 
