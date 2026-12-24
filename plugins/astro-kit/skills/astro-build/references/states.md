@@ -19,12 +19,13 @@ Bottom line: a part is done when it shows its data, no data, an error, a wait an
 
 ## The error of a form value
 
-A form part writes its `message` when the page is made. No script can turn it on later. So the place of the check decides:
+A form part writes its `message` when the page is made. The place of the check decides what to do:
 
 - **The server checks the form:** send the form, and make the page again with `value`, `message` and `invalidLabel`.
-- **The browser checks the form:** keep the text of the error beside the part and hide it. Then set 2 standard attributes on the control. The part shows the state from `aria-invalid`.
+- **The browser checks the form, and the facts name a function that sets the message:** use that function. Look for it in the heading "Needs" of the part.
+- **The browser checks the form, and the facts name no such function:** keep the text of the error beside the part and hide it. Then set 2 standard attributes on the control. The part shows the state from `aria-invalid`.
 
-This works for each part that holds 1 native control: a short text, a long text, a list of options or a file. `form.elements.namedItem(name)` gives the control.
+The last way works for each part that holds 1 native control: a short text, a long text, a list of options or a file. `form.elements.namedItem(name)` gives the control.
 
 ```astro
 <form id="store-form" novalidate>
