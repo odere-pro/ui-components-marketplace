@@ -8,7 +8,7 @@ execution:
   max_turns: 14
   allowed_tools: [Read, Glob, Grep, Skill, Bash, Edit, Write]
   prompt: >-
-    Add a screenshot test for the Disabled story of src/Button.stories.tsx with Vitest, with no paid service. Make the Vitest config ready, so that the first run can write the baseline image. The packages are not installed and there is no network, so edit the files only. CI runs on Linux and we work on macOS: say what this means for the images.
+    Add a screenshot test for the Disabled story of src/Button.stories.tsx with Vitest, with no paid service. Put it in the new file src/Button.visual.test.tsx, so that storybook dev does not load it. Make the Vitest config ready, so that the first run can write the baseline image. The packages are not installed and there is no network, so edit the files only. CI runs on Linux and we work on macOS: say what this means for the images.
 graders:
   - name: 'skill-used'
     type: 'tool_used'
@@ -27,7 +27,7 @@ graders:
     type: 'regex'
     target:
       source: 'file'
-      path: 'src/Button.stories.tsx'
+      path: 'src/Button.visual.test.tsx'
     pattern: 'toMatchScreenshot\('
   - name: 'allow-write'
     type: 'regex'
@@ -39,5 +39,5 @@ graders:
     type: 'regex'
     target:
       source: 'file'
-      path: 'src/Button.stories.tsx'
+      path: 'src/Button.visual.test.tsx'
     pattern: '(?:from|import\()\s*.vitest/browser'

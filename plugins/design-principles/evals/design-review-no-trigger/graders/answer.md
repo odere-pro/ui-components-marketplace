@@ -1,6 +1,5 @@
 ---
-type: llm
+type: regex
 weight: 1
+pattern: "toFixed|NaN|round|empty"
 ---
-
-The answer reviews the code of the function, for example the text that toFixed returns. It does not review the layout, the colours or the focus order of a screen.

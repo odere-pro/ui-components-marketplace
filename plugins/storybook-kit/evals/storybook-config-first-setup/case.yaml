@@ -8,7 +8,7 @@ execution:
   max_turns: 30
   allowed_tools: [Read, Glob, Grep, Skill, Bash, Edit, Write]
   prompt: >-
-    Set up Storybook in this Astro project, with the accessibility addon and story tests in Vitest that run in Chromium. The packages are in package.json already, but they are not installed and there is no network, so edit the files only. Write 1 story for src/Tag.astro as the first test.
+    Set up Storybook in this Astro project, with the accessibility addon and story tests in Vitest that run in Chromium. The packages are in package.json already, but they are not installed and there is no network, so edit the files only. Write the config files in TypeScript. Write 1 story for src/Tag.astro as the first test.
 graders:
   - name: 'skill-used'
     type: 'tool_used'

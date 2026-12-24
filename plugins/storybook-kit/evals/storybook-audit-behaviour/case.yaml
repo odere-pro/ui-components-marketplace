@@ -22,7 +22,8 @@ graders:
     min: 1
   - name: 'reports-the-result'
     type: 'regex'
-    pattern: '(?:HIGH|MEDIUM|high|medium)'
+    pattern: '\b(?:high|medium)\b'
+    flags: 'i'
   - name: 'no-shell-write'
     type: 'tool_used'
     tool: 'Bash'

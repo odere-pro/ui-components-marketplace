@@ -18,7 +18,7 @@ Give a ranked list of findings with evidence. Code finds the mechanical part, an
 6. Run the `states` command on the package. It lists each closed prop value and the stories that prove it. Report the values with `none` as missing states, and read the story for each `not proven`.
 7. Judge what the command cannot see with references/checklist.md. Read the stories of 3 components. Take the one with the most stories, the one with the fewest, and one with a form or a dialog.
 8. If the packages are installed, run the story tests and `npx storybook doctor` once. Add what fails.
-9. Rank the list: first what hides a fault, then what is missing, then what is old. Give each finding a path, the evidence, the effect and the smallest fix.
+9. Rank the list: first what hides a fault, then what is missing, then what is old. Give each finding its level (high, medium or low), a path, the evidence, the effect and the smallest fix.
 10. Stop and let the owner pick. Then correct one finding at a time with the skill that fits. Use `storybook-design` to plan missing states or a new sidebar. Use `storybook-stories`, `storybook-test`, `storybook-config` or `storybook-migrate` for the change.
 
 ## Commands
