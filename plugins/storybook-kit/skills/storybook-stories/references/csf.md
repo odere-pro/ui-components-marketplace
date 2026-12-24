@@ -38,6 +38,11 @@ export const Small = Primary.extend({ args: { size: 'small' } });
 - Write `title`, `id`, `tags`, `includeStories` and `excludeStories` as literal values. [SB-223]
 - The lint rule `storybook/static-csf-properties` reports dynamic values. [SB-223]
 - An exported number breaks the import of the whole CSF file. [SB-219]
+
+## Texts in a play function
+
+- `getByText` changes each group of spaces on the page to 1 normal space, but it does not change your string. [SB-472]
+- `Intl` puts a non-breaking space in a price, such as `49,00 kr`. Search for `price.replace(/\s+/g, ' ')`. [SB-472]
 - Without `title`, Storybook takes it from the file path. A meta `id` keeps links stable after a rename. [SB-224]
 - A `|` in `title` makes no sidebar group. `Forms|Button` gives the id `forms-button`. [SB-224]
 - A duplicate story id makes `storybook build` exit with code 1. [SB-224]

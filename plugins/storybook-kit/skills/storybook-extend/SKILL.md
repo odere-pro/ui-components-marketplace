@@ -18,7 +18,9 @@ Use the smallest tool that solves the need, and keep it in the project until a s
 6. Read references/extend.md for the tools inside a project. Read references/packages.md for a published addon, a framework or a renderer.
 7. Write it. Import from `storybook/manager-api` and `storybook/preview-api`. Use an import from `storybook/internal` only when no public one exists, and list it in your report.
 8. Add one story that shows the extension, and one test for its logic.
-9. Prove it in dev and in the static build. Report the exit codes.
+9. If a test searches for a text that `Intl` formats, change its spaces first: `text.replace(/\s+/g, ' ')`. `getByText` does this to the page, not to your text.
+10. Run the new story and the new test. If you cannot run them, write "not proven" for each one in the report, with its command.
+11. Prove it in dev and in the static build. Report the exit codes.
 
 ## Commands
 

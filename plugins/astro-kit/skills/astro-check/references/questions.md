@@ -22,6 +22,7 @@ Bottom line: the command finds the first table. You answer the second table with
 | `AK-08` | A prop or a component that the installed version does not know, such as a prop that moved to another component | A build that stops, or a prop with no effect |
 | `AK-09` | An import of an `@odere-pro` package that `package.json` does not name | A build that stops on a different machine |
 | `AK-10` | A grid that grows with a table inside one of its items | A page that scrolls sideways on a phone |
+| `AK-11` | A FilterBar whose `table` is the `id` of no element in the app | A filter that does not show, with no error |
 
 ## The questions for you
 

@@ -2490,3 +2490,19 @@ holds = "11.0.7"
 read = "2026-12-23"
 status = "stable"
 how = "run"
+
+[[source]]
+id = "SB-472"
+url = "https://testing-library.com/docs/queries/about#normalization"
+holds = "storybook 11.0.8"
+read = "2026-12-24"
+status = "stable"
+how = "read"
+
+[[source]]
+id = "SB-473"
+url = "https://github.com/dequelabs/axe-core/blob/v4.14.1/lib/checks/color/color-contrast-evaluate.js"
+holds = "axe-core 4.14.1"
+read = "2026-12-24"
+status = "stable"
+how = "read"

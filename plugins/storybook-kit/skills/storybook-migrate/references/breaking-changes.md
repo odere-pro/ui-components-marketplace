@@ -17,7 +17,7 @@ Bottom line: search all source for the old text, because automigrations miss fil
 | `nodeLinker: pnp`, `--use-pnp` | `nodeLinker: node-modules` | Yarn Plug'n'Play does not work | [SB-399] |
 | `@storybook/addon-svelte-csf` | `defineMeta` from the Svelte framework package | Storybook does not start while `addons` lists it | [SB-400] |
 | `<Meta`, `<Template`, `let:args` in Svelte | `defineMeta` with a `template` snippet | Manual change | [SB-401] |
-| `--no-open` | Remove it, or add `--open` | `dev` no longer opens a browser | [SB-402] |
+| `--no-open` | Remove it, or add `--open` | `dev` opens no browser, and prints a warning for the old option | [SB-402] |
 | `storybook ai` | `storybook skills setup`, `storybook tools` | Exits 1 | [SB-403] |
 | `setProjectAnnotations` in Vitest setup | Delete it. Keep the call for portable stories elsewhere. | The addon throws | [SB-404] |
 

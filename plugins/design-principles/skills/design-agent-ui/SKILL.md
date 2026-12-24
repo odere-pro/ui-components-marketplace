@@ -1,6 +1,6 @@
 ---
 name: design-agent-ui
-description: "Design the interface around an AI agent: a chat, a task list, the activity of its tools, an approval, a result to accept or a run that failed, so that the user sees progress, keeps control, can judge the result and can undo it. Use when asked to design or improve how people start, watch, stop, approve, correct or trust the work of an agent, an assistant or a copilot, in any framework. Not for the code of the agent, its prompts or its tools, and not for a screen with no AI in it (design-screen)."
+description: "Design the interface around an AI agent: a chat, a task list, the activity of its tools, an approval, a result to accept or a run that failed, so that the user sees progress, keeps control, can judge the result and can undo it. Use when asked to design or improve how people start, watch, stop, approve, correct or trust the work of an agent, an assistant or a copilot, in any framework. Use it also for the question when an assistant with tools must ask before it acts, or what people see while it works. Not for the code of the agent, its prompts or its tools, and not for a screen with no AI in it (design-screen)."
 allowed-tools: Read, Glob, Grep, Edit, Write
 ---
 

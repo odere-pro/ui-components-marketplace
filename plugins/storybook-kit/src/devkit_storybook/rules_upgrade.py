@@ -139,7 +139,8 @@ RULES = (
         17,
         ("scripts",),
         r"\bstorybook\b[^\"\n]*?\s--no-open\b",
-        "--no-open is gone: remove it, because storybook dev does not open a browser now",
+        "Storybook 11 ignores --no-open with a warning, and dev opens no browser: remove it",
+        LOW,
     ),
     _rule(
         18,

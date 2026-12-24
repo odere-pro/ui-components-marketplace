@@ -54,6 +54,7 @@ instances: [{ browser: "chromium" }]
 - Default rules cover Web Content Accessibility Guidelines (WCAG) 2.0 and 2.1 and best practices, without `region`. Version 2.2 needs `options.runOnly`. [SB-321]
 - The WCAG 2.2 rule `target-size` is off. Turn it on with `a11y.options.rules`: `{ 'target-size': { enabled: true } }`. It then fails small controls that are too near each other. [SB-321]
 - The global `a11y.manual: true` stops automatic checks. The old `parameters.a11y.manual` is not the switch. [SB-322]
+- The contrast rule gives no violation for a text of 1 character. Prove an accessibility check with a longer text. [SB-473]
 - CI runs return only violations and incomplete results in full. Set `a11y.options.resultTypes` for the other results. [SB-323]
 
 ## Coverage
