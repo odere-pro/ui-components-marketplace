@@ -10,6 +10,11 @@ This file lists the changes of each plugin release. The owner sets the tags.
 
 ## Not released
 
+### astro-kit 0.3.2: the facts of the table filter and of the form messages
+
+- `astro-compose` gives a sort of the rows as the example of a gap. The facts now tell how to filter a table with a button in each row.
+- The facts of the test fixture name `formMessages.setMessage` for each form part.
+
 ### astro-kit 0.3.1: the new address
 
 - The plugin is now in the marketplace `ui-components-marketplace`. Its skills and commands keep their names.
