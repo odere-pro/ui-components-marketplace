@@ -4,7 +4,7 @@ tags: [readme, root]
 timestamp: 2026-12-23T12:00:00Z
 ---
 
-# ui-components-kit
+# ui-components-marketplace
 
 A Claude Code marketplace with 3 plugins for work on user interfaces. Add the marketplace, then install the plugins that you need.
 
@@ -12,7 +12,7 @@ A Claude Code marketplace with 3 plugins for work on user interfaces. Add the ma
 
 | Plugin | What it gives |
 |---|---|
-| `astro-kit` | Skills to build an Astro app with the `@odere-pro` components: set up, build, compose, theme, check, test, debug and upgrade |
+| `astro-kit` | Skills to build an Astro app with the `@odere-pro` components: set up, build, compose, theme, check, test, debug and upgrade. It brings the other 2 plugins |
 | `design-principles` | Skills to design and review an interface, with a source for each principle. For any framework |
 | `storybook-kit` | Skills to set up, design, write, test, debug, audit, upgrade and extend a Storybook |
 
@@ -23,23 +23,28 @@ The 3 plugins are ready. The components are not on npm yet, so `astro-kit` has n
 ## Install
 
 ```bash
-claude plugin marketplace add odere-pro/ui-components-kit
-claude plugin install astro-kit@ui-components-kit --scope project
-claude plugin install design-principles@ui-components-kit --scope project
-claude plugin install storybook-kit@ui-components-kit --scope project
+claude plugin marketplace add odere-pro/ui-components-marketplace
+claude plugin install astro-kit@ui-components-marketplace --scope project
 ```
 
-Each plugin works alone. The plugin code uses the Python standard library only. It runs from the plugin folder and needs no install. It needs `python3` 3.11 or later. The `python3` that macOS gives is older, so install a newer one there.
+`astro-kit` needs the other 2 plugins, and this command installs all 3. `design-principles` and `storybook-kit` work alone and with any framework. To install only one of them, use its name:
 
-Updates are off by default for a marketplace that you add. Run `claude plugin marketplace update ui-components-kit` to get a new version, or turn on the automatic update of the marketplace in `/plugin`.
+```bash
+claude plugin install design-principles@ui-components-marketplace --scope project
+claude plugin install storybook-kit@ui-components-marketplace --scope project
+```
+
+The plugin code uses the Python standard library only. It runs from the plugin folder and needs no install. It needs `python3` 3.11 or later. The `python3` that macOS gives is older, so install a newer one there.
+
+Updates are off by default for a marketplace that you add. Run `claude plugin marketplace update ui-components-marketplace` to get a new version, or turn on the automatic update of the marketplace in `/plugin`.
 
 ## The components
 
-The components come from npm, for example `@odere-pro/astro`. Their source is the repository `odere-pro/design-library`. Each package holds the facts of its components, and `astro-kit` reads the facts of the version that your app has.
+The components come from npm, for example `@odere-pro/astro`. Their source and their Storybook are in the repo `odere-pro/ui-components-kit`. Each package holds the facts of its components, and `astro-kit` reads the facts of the version that your app has.
 
 ## Develop
 
-Clone `odere-pro/agentic-dev-kit` next to this repo, because its lints check this repo too. Then run:
+Clone `odere-pro/agentic-dev-kit` next to this repo, because its lints check the plugins too. Then run:
 
 ```bash
 make setup

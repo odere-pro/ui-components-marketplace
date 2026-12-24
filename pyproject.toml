@@ -1,7 +1,7 @@
 [project]
-name = "ui-components-kit"
+name = "ui-components-marketplace"
 version = "0.1.0"
-description = "Python side of the ui-components-kit plugins: read-only commands and their tests."
+description = "Python side of the ui-components-marketplace plugins: read-only commands and their tests."
 requires-python = ">=3.11"
 dependencies = []
 

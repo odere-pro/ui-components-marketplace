@@ -11,8 +11,8 @@ Bottom line: storybook-kit gives an agent 8 skills and 4 commands to design, bui
 ## Install
 
 ```bash
-claude plugin marketplace add odere-pro/ui-components-kit
-claude plugin install storybook-kit@ui-components-kit --scope project
+claude plugin marketplace add odere-pro/ui-components-marketplace
+claude plugin install storybook-kit@ui-components-marketplace --scope project
 ```
 
 The plugin works alone. Its commands need `python3` 3.11 or later and no package.

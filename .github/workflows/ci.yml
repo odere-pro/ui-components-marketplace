@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    name: Check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+      - run: |
+          git clone --quiet "$GITHUB_SERVER_URL/odere-pro/agentic-dev-kit" "$RUNNER_TEMP/agentic-dev-kit"
+          git -C "$RUNNER_TEMP/agentic-dev-kit" checkout --quiet 7961adfac7ab79b974cad05abfdb45c6f01a56eb
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 26
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+      - run: npm install --global @anthropic-ai/claude-code@2.1.329
+      - run: make check DEVKIT="$RUNNER_TEMP/agentic-dev-kit"

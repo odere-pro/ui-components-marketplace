@@ -16,5 +16,5 @@ timestamp: 2026-12-23T12:00:00Z
 | `audit` counts the `h1` and the `seal` in 1 file, not in the layout and the page together | It must follow each layout import and each slot. The skill asks the model until then | owner |
 | `theme` does not judge `prefers-contrast` and `min-width` | It reports them as `TH-03`. Each one doubles the states of the table | owner |
 | No gate builds `shop-clean` with the real packages | The packages are not on npm yet. A build in the gate also needs Node.js | owner |
-| The fixture facts are of version 0.0.0 | Run `make plugin facts` after the first release, and read each test that changes | owner |
+| The fixture facts are of version 0.0.0 | Run `make facts` after the first release, and read each test that changes | owner |
 | No gate says that the fixture facts are old | A gate would make each change of a component change the plugin too | owner |

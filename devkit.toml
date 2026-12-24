@@ -3,7 +3,7 @@ apps = []
 
 [lints]
 ste_level = 1
-ste_glossary = ["ADR", "AGENTS", "AI", "CSF", "CSS", "HTML", "MDX", "MIT", "MSW", "PASS", "FAIL", "README", "SKILL", "UI", "WCAG"]
+ste_glossary = ["ADR", "AGENTS", "AI", "CSF", "CSS", "HTML", "MDX", "MIT", "MSW", "PASS", "FAIL", "HIGH", "MB", "README", "SKILL", "UI", "USD", "WCAG"]
 skip = ["evals", "fixtures"]
 link_checks = ["links", "fences", "commands"]
 

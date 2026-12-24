@@ -37,8 +37,8 @@ def test_the_guide_names_each_skill_and_each_command() -> None:
 
 
 def test_the_guide_gives_the_install_line_of_this_marketplace() -> None:
-    assert "claude plugin marketplace add odere-pro/ui-components-kit\n" in README
-    assert "claude plugin install storybook-kit@ui-components-kit --scope project\n" in README
+    assert "claude plugin marketplace add odere-pro/ui-components-marketplace\n" in README
+    assert "claude plugin install storybook-kit@ui-components-marketplace --scope project\n" in README
 
 
 @pytest.mark.parametrize("name", ["storybook-audit", "storybook-config", "storybook-stories"])

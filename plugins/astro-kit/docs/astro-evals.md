@@ -27,7 +27,7 @@ A person did not grade the runs. The agent that wrote the cases read each saved 
 | Case | Fault of the case | Correction |
 |---|---|---|
 | `astro-build-settings` | It accepted only a Select. An OptionGroup is right for 3 stores. The judge asked for each field by name | Both parts pass. The judge asks for a text at each wrong value |
-| `astro-check-controls` | It accepted only `report.astro:23`, not "line 23". The judge refused an OptionGroup | Both forms and both parts pass |
+| `astro-check-controls` | It accepted only the file name with the line number, not "line 23". The judge refused an OptionGroup | Both forms and both parts pass |
 | `astro-debug-options` | The judge refused an answer that gives the cause in other words | The judge text names the cause only |
 | `astro-build-behaviour` | It counted the hidden submit button as plain HTML, and the new skill asks for that button | The hidden button passes |
 
@@ -105,4 +105,4 @@ All runs for this comparison cost about 36 USD at list price, with the baseline,
 ## Limits
 
 - The app of the cases has no installed Astro, so no run built a page. The faults behind `AK-09` and `AK-10` were seen in a real app and measured in a browser.
-- `make plugin evals PLUGIN=astro-kit TAG=behaviour SCAFFOLD=1` runs the cases again. `PLUGIN=joined SCAFFOLD=1` runs the cases with 2 plugins. A run costs money, so ask the owner first.
+- `make evals PLUGIN=astro-kit TAG=behaviour SCAFFOLD=1` runs the cases again. `PLUGIN=joined SCAFFOLD=1` runs the cases with 2 plugins. A run costs money, so ask the owner first.

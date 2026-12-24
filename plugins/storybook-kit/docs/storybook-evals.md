@@ -34,7 +34,7 @@ Model: `claude-sonnet-5-6`, on 2026-12-23. Each behaviour case ran 3 times. Each
 
 Each of the 8 trigger cases and each of the 8 near cases scored 1.00, before and after the change.
 
-The clear gain is `storybook-design-types`: the new skills ran `states` in 3 of 3 runs, and the old skills in 0 of 3. `states` could not read these types before. The answer had the right values in each run, because the model also reads the files.
+The clear gain is `storybook-design-types`: the new skills ran `states` in 3 of 3 runs, and the old skills in 0 of 3. Before, `states` did not read these types. The answer had the right values in each run, because the model also reads the files.
 
 These cases show no gain:
 
@@ -105,15 +105,15 @@ One `worker` and one `developer` got a task that named no skill. Each one starte
 
 ## Run them again
 
-A run costs money, so ask the owner first. Run the commands in the root of the repo `ui-components-kit`. `DEVKIT` is the path of a clone of `odere-pro/agentic-dev-kit`. `MAX_USD` sets the limit of one command, and the default is 5.
+A run costs money, so ask the owner first. Run the commands in the root of the repo `ui-components-marketplace`. `DEVKIT` is the path of a clone of `odere-pro/agentic-dev-kit`. `MAX_USD` sets the limit of one command, and the default is 5.
 
 ```bash
-make plugin evals PLUGIN=storybook-kit TAG=trigger DEVKIT=<path>
-make plugin evals PLUGIN=storybook-kit TAG=no-trigger DEVKIT=<path>
-make plugin evals PLUGIN=storybook-kit TAG=behaviour SCAFFOLD=1 DEVKIT=<path>
+make evals PLUGIN=storybook-kit TAG=trigger DEVKIT=<path>
+make evals PLUGIN=storybook-kit TAG=no-trigger DEVKIT=<path>
+make evals PLUGIN=storybook-kit TAG=behaviour SCAFFOLD=1 DEVKIT=<path>
 ```
 
-`make plugin evals` runs the plugin with its skills only. The comparison above also has a run without them, with the option `--ablation with-without` of `claude plugin eval`.
+`make evals` runs the plugin with its skills only. The comparison above also has a run without them, with the option `--ablation with-without` of `claude plugin eval`.
 
 ## Where the first runs were made
 

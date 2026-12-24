@@ -11,8 +11,8 @@ Bottom line: astro-kit gives an agent 8 skills and 3 commands to build an Astro 
 ## Install
 
 ```bash
-claude plugin marketplace add odere-pro/ui-components-kit
-claude plugin install astro-kit@ui-components-kit --scope project
+claude plugin marketplace add odere-pro/ui-components-marketplace
+claude plugin install astro-kit@ui-components-marketplace --scope project
 ```
 
 The install also brings `design-principles` and `storybook-kit`, because the skills use both. A skill plans and reviews a screen with the first, and writes and tests stories with the second.

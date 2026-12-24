@@ -59,4 +59,4 @@ All runs for this comparison cost about 16 USD at list price, with the baseline,
 ## Limits
 
 - The cases have planted facts and one request each. They do not measure the quality of a design.
-- To run the cases again, use `make plugin evals PLUGIN=design-principles TAG=behaviour SCAFFOLD=1` in the repo. A run costs money, so ask the owner first.
+- To run the cases again, use `make evals PLUGIN=design-principles TAG=behaviour SCAFFOLD=1` in the repo. A run costs money, so ask the owner first.

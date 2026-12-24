@@ -620,7 +620,7 @@ wheels = [
 ]
 
 [[package]]
-name = "ui-components-kit"
+name = "ui-components-marketplace"
 version = "0.1.0"
 source = { virtual = "." }
 

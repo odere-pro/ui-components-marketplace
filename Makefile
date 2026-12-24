@@ -8,7 +8,7 @@ COV_MIN ?= 85
 COV_FILE_MIN ?= 80
 TEST_WORKERS ?= 4
 
-.PHONY: help setup kit fmt lint type test coverage-files lint-kit lint-sources skills-lint skill-new skill-standard pii-scan secrets validate check eval-plugin tag
+.PHONY: help setup kit fmt lint type test coverage-files lint-kit lint-sources skills-lint skill-new skill-standard pii-scan secrets validate check facts evals tag
 
 help: ## List targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-14s %s\n", $$1, $$2}'
@@ -74,15 +74,28 @@ validate: ## claude plugin validate on the marketplace and on each plugin
 
 check: lint lint-kit lint-sources type test coverage-files skills-lint pii-scan secrets validate ## The gate before every commit
 
-EVAL_OUT = out/evals/$(PLUGIN)
+ASTRO_FACTS ?= $(CURDIR)/../ui-components-kit/packages/astro/dist/facts
+KIT_FACTS := plugins/astro-kit/tests/fixtures/node_modules/@odere-pro/astro/dist/facts
 
-eval-plugin: kit ## Opt-in, uses tokens: make eval-plugin PLUGIN=astro-kit [TAG=trigger] [RUNS=1] [CASE=<glob>] [SCAFFOLD=1]
-	@mkdir -p $(EVAL_OUT)
-	@copy=$$($(KIT) devkit_lints.eval_copy plugins/$(PLUGIN) out/eval-plugins/$(PLUGIN)) || exit 2; \
-	  claude plugin eval "$$copy" --tag $${TAG:-trigger} --runs $${RUNS:-1} --ablation none \
-	  --concurrency 4 --max-cost-usd $${MAX_USD:-5} --no-publish --trust-plugin \
-	  $(if $(CASE),--case $(CASE)) $(if $(SCAFFOLD),--scaffold --allow-tools Bash Edit Write) \
-	  --output-dir $(EVAL_OUT) --json $(EVAL_OUT)/result.json
+facts: ## Copy the facts of a built @odere-pro/astro to the fixture of astro-kit: make facts [ASTRO_FACTS=<path>]
+	@test -f $(ASTRO_FACTS)/index.md || { echo "facts: build packages/astro in ui-components-kit first, or set ASTRO_FACTS=<path>"; exit 1; }
+	@rm -rf $(KIT_FACTS)
+	@cp -R $(ASTRO_FACTS) $(KIT_FACTS)
+
+PLUGIN ?= astro-kit
+TAG ?= trigger
+RUNS ?= 1
+MAX_USD ?= 5
+
+evals: kit ## Opt-in, uses tokens: make evals PLUGIN=astro-kit|joined [TAG=trigger] [RUNS=1] [CASE=<glob>] [SCAFFOLD=1]
+	@mkdir -p out/evals/$(PLUGIN)
+	@for folder in plugins/*/; do name=$$(basename $$folder); \
+	  $(KIT) devkit_lints.eval_copy plugins/$$name out/eval-plugins/$$name > /dev/null || exit 2; done
+	@cp -R tests/evals out/eval-plugins/
+	@claude plugin eval out/eval-plugins/$(filter-out joined,$(PLUGIN)) --tag $(if $(filter joined,$(PLUGIN)),joined,$(TAG)) --runs $(RUNS) --ablation none --concurrency 4 \
+	  --max-cost-usd $(MAX_USD) --no-publish --trust-plugin $(if $(CASE),--case $(CASE)) \
+	  $(if $(SCAFFOLD),--scaffold --allow-tools Bash Edit Write) \
+	  --output-dir out/evals/$(PLUGIN) --json out/evals/$(PLUGIN)/result.json
 
 tag: ## Tag each plugin at its manifest version, as <plugin>--v<version>
 	@for p in plugins/*/; do n=$$(basename $$p); \
