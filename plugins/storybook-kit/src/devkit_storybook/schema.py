@@ -5,7 +5,7 @@ import re
 from devkit_storybook.jstext import Source, Span, elements, fields
 from devkit_storybook.literals import BOOLEAN, UNSET, after, literal
 from devkit_storybook.typefiles import Scope, TypeFiles
-from devkit_storybook.values import key, reference
+from devkit_storybook.values import DEPTH, PATH, Found, expression, key, reference
 
 INFERRED = re.compile(r"(?:[\w$.]*(?:[Ii]nfer|PropsOf)\w*|z\.input|z\.output)\s*<\s*typeof\s+([\w$]+)\s*>")
 PROPS = "props"
@@ -16,7 +16,10 @@ WORD = re.compile(r"[A-Za-z_$][\w$]*")
 CHOICES = frozenset({"enum", "oneOf", "picklist"})
 OPEN = frozenset({"string", "number", "listOf", "array", "shape", "object", "mapOf", "record", "date", "func", "any"})
 MAYBE = frozenset({"optional", "exactOptional", "nullish"})
+SPREAD = "..."
 SILENT = frozenset({"describe", "meta", "readonly", "min", "max", "trim", "int"})
+
+Place = tuple[Source, Span]
 
 
 def inferred(text: str) -> str | None:
@@ -24,10 +27,36 @@ def inferred(text: str) -> str | None:
     return found.group(1) if found else None
 
 
-def members(files: TypeFiles, scope: Scope, name: str) -> tuple[Source, dict[str, Span]] | None:
+def _field(files: TypeFiles, scope: Scope, span: Span) -> Place:
+    for _ in range(DEPTH):
+        text = scope.src.code[slice(*span)].strip()
+        found = expression(files, scope, text) if PATH.fullmatch(text) else None
+        if found is None:
+            break
+        scope, span = found
+    return scope.src, span
+
+
+def _fields(files: TypeFiles, at: Found, depth: int = 0) -> tuple[dict[str, Place], list[str]]:
+    scope, start = at
+    out: dict[str, Place] = {}
+    more: list[str] = []
+    for span in elements(scope.src, start):
+        text = scope.src.code[slice(*span)].strip()
+        if not text.startswith(SPREAD):
+            continue
+        name = text.removeprefix(SPREAD).strip()
+        target = reference(files, scope, name) if depth < DEPTH and PATH.fullmatch(name) else None
+        places, others = _fields(files, target, depth + 1) if target else ({}, [text])
+        out |= places
+        more += others
+    return out | {name: _field(files, scope, span) for name, span in fields(scope.src, start).items()}, more
+
+
+def members(files: TypeFiles, scope: Scope, name: str) -> tuple[dict[str, Place], list[str]] | None:
     whole = reference(files, scope, name)
     found = (key(files, whole, PROPS) or whole) if whole else None
-    return (found[0].src, fields(found[0].src, found[1])) if found else None
+    return _fields(files, found) if found else None
 
 
 def _list(src: Source, span: Span) -> int | None:

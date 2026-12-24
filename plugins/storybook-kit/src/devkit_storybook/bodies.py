@@ -62,12 +62,12 @@ def _schema(files: TypeFiles, scope: Scope, name: str) -> Body | None:
     found = members(files, scope, name)
     if found is None:
         return None
-    src, spans = found
+    places, more = found
     out = {}
-    for name, span in spans.items():
+    for name, (src, span) in places.items():
         values, opened = values_of(src, span)
         out[name] = Member(tuple(values or ()), False, opened)
-    return Body(out)
+    return Body(out, more)
 
 
 def _stops(mask: str, begin: int, at: int, char: str, split: str) -> bool:

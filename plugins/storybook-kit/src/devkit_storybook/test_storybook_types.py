@@ -160,6 +160,10 @@ def test_the_other_part_of_a_joined_type_is_named(site: Write, capsys: pytest.Ca
         "{meta}export const S = { args: samples.small };\n",
         "import { samples } from './samples';\n{meta}export const S = { args: { ...samples.small, text: 'x' } };\n",
         "const small = { size: 's' };\n{meta}export const S = { args: small };\n",
+        "import { card } from './samples';\nconst { samples } = card;\n"
+        "{meta}export const S = { args: samples.small };\n",
+        "import { card } from './samples';\nconst {\n  name,\n  samples: own,\n} = card;\n"
+        "{meta}export const S = { args: { ...own.small, text: 'x' } };\n",
     ],
 )
 def test_args_from_a_shared_object_prove_their_values(
@@ -181,6 +185,62 @@ def test_args_that_code_cannot_follow_prove_nothing(site: Write, capsys: pytest.
     rows = _rows(_card(site, {"src/types.ts": PLAIN}, story=story), capsys)
     assert 'size="s": not proven' in rows
     assert "story not read: S (args)" in rows
+
+
+@pytest.mark.parametrize("taken", ["{ samples = {} } = card", "{ ...samples } = card", "{ samples } = make()"])
+def test_a_taken_name_that_code_cannot_follow_proves_nothing(
+    site: Write, capsys: pytest.CaptureFixture[str], taken: str
+) -> None:
+    story = STORY.replace("{ size: 's' }", "samples.small")
+    story += f"const card = {{ samples: {{ small: {{ size: 's' }} }} }};\nconst {taken};\n"
+    rows = _rows(_card(site, {"src/types.ts": PLAIN}, story=story), capsys)
+    assert 'size="s": not proven' in rows
+
+
+@pytest.mark.parametrize(
+    "props",
+    [
+        "{ ...shared, text: string() }",
+        "{ size, text: string() }",
+        "{ size: shared.size }",
+        "{ size: own }",
+    ],
+)
+def test_a_schema_that_takes_a_shared_prop_gives_its_values(
+    site: Write, capsys: pytest.CaptureFixture[str], props: str
+) -> None:
+    schema = (
+        "import { shared } from './shared';\n"
+        "const { size, size: own } = shared;\n"
+        f"const card = define({{ name: 'Card', props: {props} }});\n"
+        "export type CardProps = PropsOf<typeof card>;\n"
+    )
+    shared = "export const shared = { size: optional(oneOf(['s', 'm'])) };\n"
+    rows = _rows(_card(site, {"src/types.ts": schema, "src/shared.ts": shared}), capsys)
+    assert 'size="s": S' in rows
+    assert 'size="m" (default): none' in rows
+
+
+def test_a_shared_part_of_a_schema_that_code_cannot_follow_is_named(
+    site: Write, capsys: pytest.CaptureFixture[str]
+) -> None:
+    schema = (
+        "const card = define({ name: 'Card', props: { size: optional(oneOf(['s', 'm'])), ...make() } });\n"
+        "export type CardProps = PropsOf<typeof card>;\n"
+    )
+    rows = _rows(_card(site, {"src/types.ts": schema}), capsys)
+    assert 'size="s": S' in rows
+    assert "other props not read: ...make()" in rows
+
+
+def test_2_schemas_that_take_each_other_end_with_a_name(site: Write, capsys: pytest.CaptureFixture[str]) -> None:
+    schema = (
+        "const one = { ...two };\nconst two = { ...one };\n"
+        "const card = define({ name: 'Card', props: { ...one } });\n"
+        "export type CardProps = PropsOf<typeof card>;\n"
+    )
+    rows = _rows(_card(site, {"src/types.ts": schema}), capsys)
+    assert any(row.startswith("other props not read: ...") for row in rows)
 
 
 def test_an_import_wins_over_a_local_name_in_a_function(site: Write, capsys: pytest.CaptureFixture[str]) -> None:

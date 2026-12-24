@@ -34,8 +34,8 @@ A model guesses the version, the framework and the addons of a project. Code rea
 | `audit.py` | The command `audit`, with `--only upgrade` or `--only quality` |
 | `literals.py` | `literal`, `union` and `value_span`: a literal value, the values of a closed type, and the end of a value in a type |
 | `typefiles.py` | `TypeFiles.find`: the declaration of a type or a const, through an import, a re-export, an alias, a linked package and an installed package |
-| `values.py` | `reference`: the object that a path such as `card.samples.small` names, also through a call such as `define({ ... })` |
-| `schema.py` | `inferred`, `members` and `values_of`: the props of a type that comes from a schema object, such as `z.infer<typeof card>` |
+| `values.py` | `reference`: the object that a path such as `card.samples.small` names, also through a call such as `define({ ... })` or a `const { samples } = card`. `expression`: the value of a path, which can be no object |
+| `schema.py` | `inferred`, `members` and `values_of`: the props of a type that comes from a schema object, such as `z.infer<typeof card>`. A spread and a shared prop lead to their own file. A spread that code cannot follow goes to `other props not read` |
 | `bodies.py` | `Body`: the members of a type from its interfaces, its `extends` list, its joined types and its schema. A part that code cannot read goes to `more` |
 | `props.py` | `units`: the components of one file, with the closed values and the default of each prop |
 | `storyargs.py` | `read`: the component of the meta, and the args of each story or the reason why code cannot read them |
