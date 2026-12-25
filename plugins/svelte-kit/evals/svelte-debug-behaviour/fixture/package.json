@@ -8,9 +8,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@odere-pro/core": "0.0.0",
-    "@odere-pro/css": "0.0.0",
-    "@odere-pro/svelte": "0.0.0",
+    "@odere-pro/ui-components-kit-core": "0.0.0",
+    "@odere-pro/ui-components-kit-css": "0.0.0",
+    "@odere-pro/ui-components-kit-svelte": "0.0.0",
     "svelte": "^5.57.0"
   },
   "devDependencies": {

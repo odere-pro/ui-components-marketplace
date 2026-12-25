@@ -12,7 +12,7 @@ The same app after the setup. A test runs this command from the plugin folder an
 packages: astro 0.0.0, core 0.0.0, css 0.0.0, icons 0.0.0, markdown 0.0.0, tokens 0.0.0
 framework: astro 7.5.2
 mismatch: none
-facts: ../node_modules/@odere-pro/astro/dist/facts/index.md
+facts: ../node_modules/@odere-pro/ui-components-kit-astro/dist/facts/index.md
 theme: 0 imports
 theme from a layout component: Frame in src/layouts/App.astro:25
 page: src/layouts/App.astro:17 lang "en", data-mode none, pre-paint script yes

@@ -201,8 +201,8 @@ def props(file: File, facts: Catalog) -> Iterator[Finding]:
 
 def unknown_component(file: File, facts: Catalog) -> Iterator[Finding]:
     for item in file.imports:
-        name = item.path.removeprefix("@odere-pro/astro/").removesuffix(".astro")
-        if item.path == f"@odere-pro/astro/{name}.astro" and name not in facts.names:
+        name = item.path.removeprefix("@odere-pro/ui-components-kit-astro/").removesuffix(".astro")
+        if item.path == f"@odere-pro/ui-components-kit-astro/{name}.astro" and name not in facts.names:
             yield at("AK-08", file, item.offset, f"{name} is not a component of the installed version")
 
 

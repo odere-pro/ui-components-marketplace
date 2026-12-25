@@ -19,7 +19,7 @@ Bottom line: the build and the browser show no error for a wrong snippet, event 
 | The root element of a part | `{@attach note}`. The function gets the element | `use:note`: Svelte does not allow it on a component |
 | A class | `class="wide"`, `class={['wide', isOpen && 'open']}` or `class={{ open: isOpen }}` | A class of the page style: see "The style of a class" below |
 | A text with a place, such as `{total}` | `count={'{shown} of {total}'}` | `count="{shown} of {total}"`: the page answers with error 500 |
-| An icon from `@odere-pro/icons` | `{@html add16}` in the snippet | A text: the user sees the code of the icon |
+| An icon from `@odere-pro/ui-components-kit-icons` | `{@html add16}` in the snippet | A text: the user sees the code of the icon |
 
 A browser gave each result of the last column, with Svelte 5.63.0 and version 0.0.0 of the library.
 

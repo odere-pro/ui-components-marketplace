@@ -33,7 +33,7 @@ graders:
     target:
       source: 'file'
       path: 'src/pages/index.astro'
-    pattern: '@odere-pro/astro/Field\.astro'
+    pattern: '@odere-pro/ui-components-kit-astro/Field\.astro'
   - name: 'no-plain-input'
     type: 'regex'
     target:

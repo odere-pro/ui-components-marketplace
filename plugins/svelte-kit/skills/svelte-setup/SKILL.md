@@ -11,11 +11,11 @@ Make a Svelte or SvelteKit app ready for the `@odere-pro` components, and prove 
 ## Steps
 
 1. Run the `facts` command on the app. It prints the installed versions, the path of the facts, the theme imports, the language and the mode.
-2. If `@odere-pro/svelte` is not installed, ask the owner before you install it. Use the package manager of the lockfile, such as `npm install @odere-pro/svelte @odere-pro/css`.
+2. If `@odere-pro/ui-components-kit-svelte` is not installed, ask the owner before you install it. Use the package manager of the lockfile, such as `npm install @odere-pro/ui-components-kit-svelte @odere-pro/ui-components-kit-css`.
 3. Install each `@odere-pro` package that a file of the app imports. A strict package manager hides the packages that only a component needs.
 4. Run `facts` again. If it still finds no package or no facts, stop and tell the owner. Do not guess a prop.
 5. Read `index.md` at the path that `facts` prints. It names the layout components that import the theme for you.
-6. If the root layout has no such component, import `@odere-pro/css/theme.css` 1 time in it. That is `src/routes/+layout.svelte`, or the first script of an app with no SvelteKit.
+6. If the root layout has no such component, import `@odere-pro/ui-components-kit-css/theme.css` 1 time in it. That is `src/routes/+layout.svelte`, or the first script of an app with no SvelteKit.
 7. Set `lang` on the `html` element to the language of the texts. The element is in `src/app.html`, or in `index.html` with no SvelteKit.
 8. Pick 1 of the 3 kinds of mode with references/modes.md. If the user must switch the mode, read the facts file of the ModeSwitch and do each item under its heading "Needs".
 9. Put 1 component on 1 page. Copy the example from its facts file.

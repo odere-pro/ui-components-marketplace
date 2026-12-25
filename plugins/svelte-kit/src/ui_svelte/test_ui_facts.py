@@ -13,11 +13,11 @@ from ui_svelte.conftest import Write, package
 pytestmark = pytest.mark.req("SS-01")
 
 Capture = pytest.CaptureFixture[str]
-PACKAGE = "node_modules/@odere-pro"
+PACKAGE = "node_modules/@odere-pro/ui-components-kit-"
 INDEX = "These files hold the facts of version {}. Read this index.\n"
-THEME = "import '@odere-pro/css/theme.css';"
-BUTTON = "import Button from '@odere-pro/svelte/Button.svelte';"
-SWITCH = "import ModeSwitch from '@odere-pro/svelte/ModeSwitch.svelte';"
+THEME = "import '@odere-pro/ui-components-kit-css/theme.css';"
+BUTTON = "import Button from '@odere-pro/ui-components-kit-svelte/Button.svelte';"
+SWITCH = "import ModeSwitch from '@odere-pro/ui-components-kit-svelte/ModeSwitch.svelte';"
 PRE_PAINT = "<svelte:head>{@html `<script>${mode.prePaint}</script>`}</svelte:head>"
 HTML = '<!doctype html>\n<html lang="en"><head>%sveltekit.head%</head><body>%sveltekit.body%</body></html>\n'
 
@@ -39,7 +39,7 @@ def test_a_clean_app_prints_its_facts_and_exits_zero(fixtures: Path, capsys: Cap
         "packages: core 0.0.0, css 0.0.0, icons 0.0.0, markdown 0.0.0, svelte 0.0.0, tokens 0.0.0",
         "framework: svelte 5.63.0, kit 3.7.0",
         "mismatch: none",
-        "facts: ../node_modules/@odere-pro/svelte/dist/facts/index.md",
+        "facts: ../node_modules/@odere-pro/ui-components-kit-svelte/dist/facts/index.md",
         "theme: 0 imports",
         "theme from a layout component: Frame in src/routes/+layout.svelte:24",
         'page: src/app.html:2 lang "en", data-mode none, pre-paint script yes',
@@ -61,27 +61,27 @@ def test_an_app_with_faults_exits_one_and_names_each_place(fixtures: Path, capsy
 def test_an_app_with_no_package_says_so_and_does_not_guess(bare: Write, capsys: Capture) -> None:
     code, rows, findings = _run(bare({"package.json": "{}"}), capsys)
     assert (code, rows["packages"], rows["facts"]) == (1, "none installed", "none")
-    assert findings == ["@odere-pro/svelte is not installed: install it, and guess no prop"]
+    assert findings == ["@odere-pro/ui-components-kit-svelte is not installed: install it, and guess no prop"]
 
 
 def test_a_package_with_no_facts_is_a_finding(bare: Write, capsys: Capture) -> None:
-    code, rows, findings = _run(bare({f"{PACKAGE}/svelte/package.json": package("1.2.0")}), capsys)
+    code, rows, findings = _run(bare({f"{PACKAGE}svelte/package.json": package("1.2.0")}), capsys)
     assert (code, rows["facts"]) == (1, "none")
-    assert findings == ["@odere-pro/svelte 1.2.0 has no facts: update it, and guess no prop"]
+    assert findings == ["@odere-pro/ui-components-kit-svelte 1.2.0 has no facts: update it, and guess no prop"]
 
 
 def test_facts_of_another_version_are_a_finding(bare: Write, capsys: Capture) -> None:
-    index = {f"{PACKAGE}/svelte/dist/facts/index.md": INDEX.format("1.1.0")}
-    code, _, findings = _run(bare({f"{PACKAGE}/svelte/package.json": package("1.2.0"), **index}), capsys)
+    index = {f"{PACKAGE}svelte/dist/facts/index.md": INDEX.format("1.1.0")}
+    code, _, findings = _run(bare({f"{PACKAGE}svelte/package.json": package("1.2.0"), **index}), capsys)
     assert code == 1
     assert findings == ["the facts are of version 1.1.0, and 1.2.0 is installed"]
 
 
 def _installed(svelte: dict[str, str], css: str) -> dict[str, str]:
     return {
-        f"{PACKAGE}/svelte/package.json": package("1.2.0", svelte),
-        f"{PACKAGE}/svelte/dist/facts/index.md": INDEX.format("1.2.0"),
-        f"{PACKAGE}/css/package.json": package(css),
+        f"{PACKAGE}svelte/package.json": package("1.2.0", svelte),
+        f"{PACKAGE}svelte/dist/facts/index.md": INDEX.format("1.2.0"),
+        f"{PACKAGE}css/package.json": package(css),
     }
 
 
@@ -102,43 +102,46 @@ def _installed(svelte: dict[str, str], css: str) -> dict[str, str]:
 def test_a_package_that_does_not_fit_is_a_mismatch(
     bare: Write, capsys: Capture, wanted: str, found: str, fits: bool
 ) -> None:
-    code, rows, findings = _run(bare(_installed({"@odere-pro/css": wanted}, found)), capsys)
-    text = f"@odere-pro/svelte 1.2.0 needs @odere-pro/css {wanted}, and it gets {found}"
+    code, rows, findings = _run(bare(_installed({"@odere-pro/ui-components-kit-css": wanted}, found)), capsys)
+    text = (
+        "@odere-pro/ui-components-kit-svelte 1.2.0 needs @odere-pro/ui-components-kit-css "
+        f"{wanted}, and it gets {found}"
+    )
     assert (code, rows["mismatch"], findings) == ((0, "none", []) if fits else (1, text, [text]))
 
 
 def test_the_app_and_the_framework_can_be_the_mismatch(bare: Write, capsys: Capture) -> None:
     files = _installed({"svelte": "^5.57.0"}, "1.0.0")
     own = {
-        "package.json": package("0.0.1", {"@odere-pro/css": "2.0.0"}),
+        "package.json": package("0.0.1", {"@odere-pro/ui-components-kit-css": "2.0.0"}),
         "node_modules/svelte/package.json": package("5.20.0"),
     }
     code, rows, _ = _run(bare({**files, **own}), capsys)
     assert code == 1
     assert rows["mismatch"] == (
-        "the app needs @odere-pro/css 2.0.0, and it gets 1.0.0; "
-        "@odere-pro/svelte 1.2.0 needs svelte ^5.57.0, and it gets 5.20.0"
+        "the app needs @odere-pro/ui-components-kit-css 2.0.0, and it gets 1.0.0; "
+        "@odere-pro/ui-components-kit-svelte 1.2.0 needs svelte ^5.57.0, and it gets 5.20.0"
     )
 
 
 def test_the_links_of_pnpm_and_the_parent_folders_are_followed(bare: Write, capsys: Capture) -> None:
-    store = "node_modules/.pnpm/svelte@1.2.0/node_modules/@odere-pro"
+    store = "node_modules/.pnpm/svelte@1.2.0/node_modules/@odere-pro/ui-components-kit-"
     root = bare(
         {
-            f"{store}/svelte/package.json": package("1.2.0", {"@odere-pro/css": "1.1.0"}),
-            f"{store}/svelte/dist/facts/index.md": INDEX.format("1.2.0"),
-            f"{store}/css/package.json": package("1.1.0"),
-            "apps/shop/package.json": package("0.0.1", {"@odere-pro/css": "^1.0.0"}),
-            "apps/shop/node_modules/@odere-pro/css/package.json": package("1.0.0"),
+            f"{store}svelte/package.json": package("1.2.0", {"@odere-pro/ui-components-kit-css": "1.1.0"}),
+            f"{store}svelte/dist/facts/index.md": INDEX.format("1.2.0"),
+            f"{store}css/package.json": package("1.1.0"),
+            "apps/shop/package.json": package("0.0.1", {"@odere-pro/ui-components-kit-css": "^1.0.0"}),
+            "apps/shop/node_modules/@odere-pro/ui-components-kit-css/package.json": package("1.0.0"),
         }
     )
-    link = root / "node_modules/@odere-pro/svelte"
+    link = root / "node_modules/@odere-pro/ui-components-kit-svelte"
     link.parent.mkdir(parents=True)
-    link.symlink_to(root / store / "svelte", target_is_directory=True)
+    link.symlink_to(root / f"{store}svelte", target_is_directory=True)
     code, rows, findings = _run(root / "apps/shop", capsys)
-    assert rows["facts"] == "../../node_modules/@odere-pro/svelte/dist/facts/index.md"
+    assert rows["facts"] == "../../node_modules/@odere-pro/ui-components-kit-svelte/dist/facts/index.md"
     assert rows["packages"] == "css 1.0.0, 1.1.0, svelte 1.2.0"
-    assert (code, findings) == (1, ["@odere-pro/css is installed 2 times: 1.0.0, 1.1.0"])
+    assert (code, findings) == (1, ["@odere-pro/ui-components-kit-css is installed 2 times: 1.0.0, 1.1.0"])
 
 
 @pytest.mark.parametrize(
@@ -149,12 +152,12 @@ def test_the_links_of_pnpm_and_the_parent_folders_are_followed(bare: Write, caps
         ({"src/a.svelte": "<p>x</p>"}, 0, 0),
         ({"src/a.svelte": _part(f"{BUTTON}\n{THEME}", "<Button label='x' />")}, 1, 0),
         ({"src/a.svelte": _part(f"{THEME}\n{THEME}")}, 2, 1),
-        ({"src/a.css": '@import "@odere-pro/css/theme.css";', "src/b.ts": THEME}, 2, 1),
+        ({"src/a.css": '@import "@odere-pro/ui-components-kit-css/theme.css";', "src/b.ts": THEME}, 2, 1),
         ({"r/(a)/+layout.svelte": _part(THEME), "r/(b)/+layout.svelte": _part(THEME)}, 2, 0),
         ({"r/+layout.svelte": _part(THEME), "r/(b)/+layout.svelte": _part(THEME)}, 2, 1),
         ({"r/(a)/+layout.svelte": _part(THEME), "r/+layout.ts": THEME}, 2, 1),
         ({"r/(a)/+layout.svelte": _part(THEME), "r/(b)/+page.svelte": _part(THEME)}, 2, 1),
-        ({"src/a.svelte": _part(THEME), "dist/b.css": '@import "@odere-pro/css/theme.css";'}, 1, 0),
+        ({"src/a.svelte": _part(THEME), "dist/b.css": '@import "@odere-pro/ui-components-kit-css/theme.css";'}, 1, 0),
         ({"src/a.svelte": _part(THEME), ".svelte-kit/b.js": THEME}, 1, 0),
     ],
 )
@@ -185,7 +188,7 @@ def test_the_language_of_a_page(app: Write, capsys: Capture, html: str, shown: s
     ("files", "wanted"),
     [
         ({}, ["no pre-paint script"]),
-        ({"b.svelte": _part("import { mode } from '@odere-pro/core';", PRE_PAINT)}, []),
+        ({"b.svelte": _part("import { mode } from '@odere-pro/ui-components-kit-core';", PRE_PAINT)}, []),
         ({"b.svelte": _part("const early = mode.prePaint;", "<svelte:head>{@html early}</svelte:head>")}, []),
         ({"b.svelte": _part("const early = mode.prePaint;", "<p>{@html early}</p>")}, ["no pre-paint script"]),
         ({"b.svelte": _part("// mode.prePaint", "<svelte:head>{@html x}</svelte:head>")}, ["no pre-paint script"]),

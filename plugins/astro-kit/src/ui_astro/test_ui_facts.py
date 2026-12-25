@@ -13,11 +13,11 @@ from ui_astro.conftest import Write, package
 pytestmark = pytest.mark.req("AS-01")
 
 Capture = pytest.CaptureFixture[str]
-PACKAGE = "node_modules/@odere-pro"
+PACKAGE = "node_modules/@odere-pro/ui-components-kit-"
 INDEX = "These files hold the facts of version {}. Read this index.\n"
-THEME = "import '@odere-pro/css/theme.css';"
-BUTTON = "import Button from '@odere-pro/astro/Button.astro';"
-SWITCH = "import ModeSwitch from '@odere-pro/astro/ModeSwitch.astro';"
+THEME = "import '@odere-pro/ui-components-kit-css/theme.css';"
+BUTTON = "import Button from '@odere-pro/ui-components-kit-astro/Button.astro';"
+SWITCH = "import ModeSwitch from '@odere-pro/ui-components-kit-astro/ModeSwitch.astro';"
 PRE_PAINT = "<head><script is:inline set:html={mode.prePaint} /></head>"
 
 
@@ -38,7 +38,7 @@ def test_a_clean_app_prints_its_facts_and_exits_zero(fixtures: Path, capsys: Cap
         "packages: astro 0.0.0, core 0.0.0, css 0.0.0, icons 0.0.0, markdown 0.0.0, tokens 0.0.0",
         "framework: astro 7.5.2",
         "mismatch: none",
-        "facts: ../node_modules/@odere-pro/astro/dist/facts/index.md",
+        "facts: ../node_modules/@odere-pro/ui-components-kit-astro/dist/facts/index.md",
         "theme: 0 imports",
         "theme from a layout component: Frame in src/layouts/App.astro:25",
         'page: src/layouts/App.astro:17 lang "en", data-mode none, pre-paint script yes',
@@ -60,27 +60,27 @@ def test_an_app_with_faults_exits_one_and_names_each_place(fixtures: Path, capsy
 def test_an_app_with_no_package_says_so_and_does_not_guess(bare: Write, capsys: Capture) -> None:
     code, rows, findings = _run(bare({"package.json": "{}"}), capsys)
     assert (code, rows["packages"], rows["facts"]) == (1, "none installed", "none")
-    assert findings == ["@odere-pro/astro is not installed: install it, and guess no prop"]
+    assert findings == ["@odere-pro/ui-components-kit-astro is not installed: install it, and guess no prop"]
 
 
 def test_a_package_with_no_facts_is_a_finding(bare: Write, capsys: Capture) -> None:
-    code, rows, findings = _run(bare({f"{PACKAGE}/astro/package.json": package("1.2.0")}), capsys)
+    code, rows, findings = _run(bare({f"{PACKAGE}astro/package.json": package("1.2.0")}), capsys)
     assert (code, rows["facts"]) == (1, "none")
-    assert findings == ["@odere-pro/astro 1.2.0 has no facts: update it, and guess no prop"]
+    assert findings == ["@odere-pro/ui-components-kit-astro 1.2.0 has no facts: update it, and guess no prop"]
 
 
 def test_facts_of_another_version_are_a_finding(bare: Write, capsys: Capture) -> None:
-    index = {f"{PACKAGE}/astro/dist/facts/index.md": INDEX.format("1.1.0")}
-    code, _, findings = _run(bare({f"{PACKAGE}/astro/package.json": package("1.2.0"), **index}), capsys)
+    index = {f"{PACKAGE}astro/dist/facts/index.md": INDEX.format("1.1.0")}
+    code, _, findings = _run(bare({f"{PACKAGE}astro/package.json": package("1.2.0"), **index}), capsys)
     assert code == 1
     assert findings == ["the facts are of version 1.1.0, and 1.2.0 is installed"]
 
 
 def _installed(astro: dict[str, str], css: str) -> dict[str, str]:
     return {
-        f"{PACKAGE}/astro/package.json": package("1.2.0", astro),
-        f"{PACKAGE}/astro/dist/facts/index.md": INDEX.format("1.2.0"),
-        f"{PACKAGE}/css/package.json": package(css),
+        f"{PACKAGE}astro/package.json": package("1.2.0", astro),
+        f"{PACKAGE}astro/dist/facts/index.md": INDEX.format("1.2.0"),
+        f"{PACKAGE}css/package.json": package(css),
     }
 
 
@@ -101,43 +101,45 @@ def _installed(astro: dict[str, str], css: str) -> dict[str, str]:
 def test_a_package_that_does_not_fit_is_a_mismatch(
     bare: Write, capsys: Capture, wanted: str, found: str, fits: bool
 ) -> None:
-    code, rows, findings = _run(bare(_installed({"@odere-pro/css": wanted}, found)), capsys)
-    text = f"@odere-pro/astro 1.2.0 needs @odere-pro/css {wanted}, and it gets {found}"
+    code, rows, findings = _run(bare(_installed({"@odere-pro/ui-components-kit-css": wanted}, found)), capsys)
+    text = (
+        f"@odere-pro/ui-components-kit-astro 1.2.0 needs @odere-pro/ui-components-kit-css {wanted}, and it gets {found}"
+    )
     assert (code, rows["mismatch"], findings) == ((0, "none", []) if fits else (1, text, [text]))
 
 
 def test_the_app_and_the_framework_can_be_the_mismatch(bare: Write, capsys: Capture) -> None:
     files = _installed({"astro": "^7.0.0"}, "1.0.0")
     own = {
-        "package.json": package("0.0.1", {"@odere-pro/css": "2.0.0"}),
+        "package.json": package("0.0.1", {"@odere-pro/ui-components-kit-css": "2.0.0"}),
         "node_modules/astro/package.json": package("6.4.0"),
     }
     code, rows, _ = _run(bare({**files, **own}), capsys)
     assert code == 1
     assert rows["mismatch"] == (
-        "the app needs @odere-pro/css 2.0.0, and it gets 1.0.0; "
-        "@odere-pro/astro 1.2.0 needs astro ^7.0.0, and it gets 6.4.0"
+        "the app needs @odere-pro/ui-components-kit-css 2.0.0, and it gets 1.0.0; "
+        "@odere-pro/ui-components-kit-astro 1.2.0 needs astro ^7.0.0, and it gets 6.4.0"
     )
 
 
 def test_the_links_of_pnpm_and_the_parent_folders_are_followed(bare: Write, capsys: Capture) -> None:
-    store = "node_modules/.pnpm/astro@1.2.0/node_modules/@odere-pro"
+    store = "node_modules/.pnpm/astro@1.2.0/node_modules/@odere-pro/ui-components-kit-"
     root = bare(
         {
-            f"{store}/astro/package.json": package("1.2.0", {"@odere-pro/css": "1.1.0"}),
-            f"{store}/astro/dist/facts/index.md": INDEX.format("1.2.0"),
-            f"{store}/css/package.json": package("1.1.0"),
-            "apps/shop/package.json": package("0.0.1", {"@odere-pro/css": "^1.0.0"}),
-            "apps/shop/node_modules/@odere-pro/css/package.json": package("1.0.0"),
+            f"{store}astro/package.json": package("1.2.0", {"@odere-pro/ui-components-kit-css": "1.1.0"}),
+            f"{store}astro/dist/facts/index.md": INDEX.format("1.2.0"),
+            f"{store}css/package.json": package("1.1.0"),
+            "apps/shop/package.json": package("0.0.1", {"@odere-pro/ui-components-kit-css": "^1.0.0"}),
+            "apps/shop/node_modules/@odere-pro/ui-components-kit-css/package.json": package("1.0.0"),
         }
     )
-    link = root / "node_modules/@odere-pro/astro"
+    link = root / "node_modules/@odere-pro/ui-components-kit-astro"
     link.parent.mkdir(parents=True)
-    link.symlink_to(root / store / "astro", target_is_directory=True)
+    link.symlink_to(root / f"{store}astro", target_is_directory=True)
     code, rows, findings = _run(root / "apps/shop", capsys)
-    assert rows["facts"] == "../../node_modules/@odere-pro/astro/dist/facts/index.md"
+    assert rows["facts"] == "../../node_modules/@odere-pro/ui-components-kit-astro/dist/facts/index.md"
     assert rows["packages"] == "astro 1.2.0, css 1.0.0, 1.1.0"
-    assert (code, findings) == (1, ["@odere-pro/css is installed 2 times: 1.0.0, 1.1.0"])
+    assert (code, findings) == (1, ["@odere-pro/ui-components-kit-css is installed 2 times: 1.0.0, 1.1.0"])
 
 
 @pytest.mark.parametrize(
@@ -148,9 +150,9 @@ def test_the_links_of_pnpm_and_the_parent_folders_are_followed(bare: Write, caps
         ({"src/a.astro": "<p>x</p>"}, 0, 0),
         ({"src/a.astro": f"---\n{BUTTON}\n{THEME}\n---\n<Button label='x' />"}, 1, 0),
         ({"src/a.astro": f"---\n{THEME}\n{THEME}\n---\n"}, 2, 1),
-        ({"src/a.css": '@import "@odere-pro/css/theme.css";', "src/b.ts": THEME}, 2, 1),
+        ({"src/a.css": '@import "@odere-pro/ui-components-kit-css/theme.css";', "src/b.ts": THEME}, 2, 1),
         ({"src/a.astro": _page(THEME), "src/b.astro": _page(THEME)}, 2, 0),
-        ({"src/a.astro": _page(THEME), "dist/b.css": '@import "@odere-pro/css/theme.css";'}, 1, 0),
+        ({"src/a.astro": _page(THEME), "dist/b.css": '@import "@odere-pro/ui-components-kit-css/theme.css";'}, 1, 0),
     ],
 )
 def test_the_theme_is_imported_once_for_each_document(

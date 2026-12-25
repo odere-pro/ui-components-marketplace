@@ -9,8 +9,8 @@ from ui_astro.scan import without_comments
 STATEMENT = re.compile(r"""^[^\S\n]*import\s+(?:(?P<names>[^'";]+?)\s+from\s+)?(["'])(?P<path>[^"'\n]+)\2""", re.M)
 DEFAULT = re.compile(r"(?!type\b)([A-Za-z_$][\w$]*)")
 AT_IMPORT = re.compile(r"""@import\s+(?:url\(\s*)?["']?(?P<path>[^"')\s;]+)""")
-COMPONENT = re.compile(r"@odere-pro/astro/(\w+)\.astro")
-THEME = "@odere-pro/css/theme.css"
+COMPONENT = re.compile(r"@odere-pro/ui-components-kit-astro/(\w+)\.astro")
+THEME = "@odere-pro/ui-components-kit-css/theme.css"
 
 
 @dataclass(frozen=True)

@@ -12,7 +12,7 @@ The setup of the same app. A test runs this command from the plugin folder and c
 packages: core 0.0.0, css 0.0.0, icons 0.0.0, markdown 0.0.0, svelte 0.0.0, tokens 0.0.0
 framework: svelte 5.63.0, kit 3.7.0
 mismatch: none
-facts: ../node_modules/@odere-pro/svelte/dist/facts/index.md
+facts: ../node_modules/@odere-pro/ui-components-kit-svelte/dist/facts/index.md
 theme: 2 imports (src/routes/+layout.svelte:2, src/routes/+page.svelte:2)
 theme from a layout component: none
 page: src/app.html:2 lang none, data-mode "dark", pre-paint script no

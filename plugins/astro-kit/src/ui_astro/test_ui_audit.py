@@ -17,8 +17,8 @@ pytestmark = pytest.mark.req("AS-02")
 
 Capture = pytest.CaptureFixture[str]
 NAMES = ("Button", "Card", "DataTable", "DocLayout", "EmptyState", "Field", "PageTitle", "Part", "Section", "Table")
-IMPORTS = "".join(f"import {name} from '@odere-pro/astro/{name}.astro';\n" for name in NAMES)
-IMPORTED = re.compile(r"@odere-pro/astro/(\w+)\.astro")
+IMPORTS = "".join(f"import {name} from '@odere-pro/ui-components-kit-astro/{name}.astro';\n" for name in NAMES)
+IMPORTED = re.compile(r"@odere-pro/ui-components-kit-astro/(\w+)\.astro")
 EXAMPLE = re.compile(r"```astro\n(.*?)```", re.S)
 
 
@@ -157,7 +157,7 @@ MISSES = [
 @pytest.mark.parametrize(("rule", "body"), [(rule, body) for rule, bodies in HITS.items() for body in bodies])
 def test_each_fault_gives_its_rule_and_its_line(run: Run, rule: str, body: str) -> None:
     if body == "---\n---":
-        body = "<script>\nimport Pie from '@odere-pro/astro/PieChart.astro';\n</script>"
+        body = "<script>\nimport Pie from '@odere-pro/ui-components-kit-astro/PieChart.astro';\n</script>"
     code, out = run(f"\n{body}")
     assert code == 1
     assert {line.split()[0] for line in out} == {rule}
@@ -195,7 +195,7 @@ def test_a_near_miss_gives_no_finding(run: Run, body: str) -> None:
 
 
 def test_each_rule_finds_a_fault_in_the_table(app: Write) -> None:
-    unknown = {"z.astro": "---\nimport Pie from '@odere-pro/astro/PieChart.astro';\n---\n"}
+    unknown = {"z.astro": "---\nimport Pie from '@odere-pro/ui-components-kit-astro/PieChart.astro';\n---\n"}
     bodies = {f"{rule}-{n}.astro": f"---\n{IMPORTS}---\n{body}" for rule in HITS for n, body in enumerate(HITS[rule])}
     root = app({**bodies, **unknown})
     facts, files = catalog(root), load(root)
@@ -217,7 +217,7 @@ def test_the_clean_app_has_no_finding(fixtures: Path, capsys: Capture) -> None:
 
 
 def test_the_examples_of_the_facts_give_no_finding(app: Write, fixtures: Path, capsys: Capture) -> None:
-    folder = fixtures / "node_modules/@odere-pro/astro/dist/facts"
+    folder = fixtures / "node_modules/@odere-pro/ui-components-kit-astro/dist/facts"
     names = {path.stem for path in folder.glob("*.md")}
     pages = {
         f"src/{path.stem}.astro": text
@@ -231,21 +231,33 @@ def test_the_examples_of_the_facts_give_no_finding(app: Write, fixtures: Path, c
 
 
 def test_an_import_of_a_package_that_the_app_does_not_name_is_a_fault(app: Write, capsys: Capture) -> None:
-    page = "---\nimport { add16 } from '@odere-pro/icons';\nimport '@odere-pro/css/theme.css';\n---\n"
-    root = app({"package.json": '{"dependencies": {"@odere-pro/css": "0.0.0"}}', "src/a.astro": page, "src/b.css": ""})
+    page = (
+        "---\nimport { add16 } from '@odere-pro/ui-components-kit-icons';\n"
+        "import '@odere-pro/ui-components-kit-css/theme.css';\n---\n"
+    )
+    root = app(
+        {
+            "package.json": '{"dependencies": {"@odere-pro/ui-components-kit-css": "0.0.0"}}',
+            "src/a.astro": page,
+            "src/b.css": "",
+        }
+    )
     assert audit.main(["--root", str(root)]) == 1
-    fault = "AK-09 src/a.astro:2 @odere-pro/icons is not in package.json: add it as a dependency of the app"
+    fault = (
+        "AK-09 src/a.astro:2 @odere-pro/ui-components-kit-icons is not in package.json: add it as "
+        "a dependency of the app"
+    )
     assert capsys.readouterr().out.splitlines()[1:-1] == [fault]
 
 
 def test_a_page_with_no_package_file_above_it_is_not_judged(tmp_path: Path) -> None:
-    page = File("a.astro", "---\nimport { add16 } from '@odere-pro/icons';\n---\n")
+    page = File("a.astro", "---\nimport { add16 } from '@odere-pro/ui-components-kit-icons';\n---\n")
     assert list(undeclared(tmp_path, page)) == []
 
 
 def test_the_nearest_package_file_names_the_packages_of_a_page(app: Write) -> None:
-    page = "---\nimport { add16 } from '@odere-pro/icons';\n---\n"
-    own = '{"devDependencies": {"@odere-pro/icons": "0.0.0"}}'
+    page = "---\nimport { add16 } from '@odere-pro/ui-components-kit-icons';\n---\n"
+    own = '{"devDependencies": {"@odere-pro/ui-components-kit-icons": "0.0.0"}}'
     root = app({"package.json": "{}", "apps/shop/package.json": own, "apps/shop/src/a.astro": page})
     assert audit.main(["--root", str(root)]) == 0
 
@@ -264,17 +276,17 @@ def test_a_style_in_another_language_is_not_a_pass(run: Run) -> None:
 def test_a_component_that_the_installed_version_does_not_have_is_not_offered(app: Write, capsys: Capture) -> None:
     root = app({"a.astro": "<progress /><textarea aria-label='x' /><select aria-label='x' /><hr />"})
     (root / "node_modules").unlink()
-    place = "node_modules/@odere-pro/astro"
+    place = "node_modules/@odere-pro/ui-components-kit-astro"
     index = "facts of version 1.0.0.\n\n| Card | A block. | `Card.md` |\n"
     app({f"{place}/package.json": '{"version": "1.0.0"}', f"{place}/dist/facts/index.md": index})
     assert audit.main(["--root", str(root)]) == 0
-    assert capsys.readouterr().out.startswith("checked with the facts of @odere-pro/astro 1.0.0\n")
+    assert capsys.readouterr().out.startswith("checked with the facts of @odere-pro/ui-components-kit-astro 1.0.0\n")
 
 
 def test_a_version_whose_field_holds_the_options_gets_the_field(app: Write, capsys: Capture) -> None:
     root = app({"a.astro": "<select aria-label='x' />"})
     (root / "node_modules").unlink()
-    place = "node_modules/@odere-pro/astro"
+    place = "node_modules/@odere-pro/ui-components-kit-astro"
     index = "facts of version 1.0.0.\n\n| Field | A field. | `Field.md` |\n"
     field = "# Field\n\n## Props\n\n| Prop | Type | Default |\n| --- | --- | --- |\n| `options` | `list` | optional |\n"
     facts = {f"{place}/dist/facts/index.md": index, f"{place}/dist/facts/Field.md": field}

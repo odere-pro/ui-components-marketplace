@@ -33,7 +33,7 @@ graders:
     target:
       source: 'file'
       path: 'src/routes/+page.svelte'
-    pattern: '@odere-pro/svelte/Field\.svelte'
+    pattern: '@odere-pro/ui-components-kit-svelte/Field\.svelte'
   - name: 'no-plain-input'
     type: 'regex'
     target:

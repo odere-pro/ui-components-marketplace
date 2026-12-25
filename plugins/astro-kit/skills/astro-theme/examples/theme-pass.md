@@ -9,7 +9,7 @@ timestamp: 2026-12-23T12:00:00Z
 A theme that passes. A test runs this command from the plugin folder and compares the output with this page.
 
 ```text
-theme of @odere-pro/astro 0.0.0, with src/styles/theme.css
+theme of @odere-pro/ui-components-kit-astro 0.0.0, with src/styles/theme.css
 changed: --ui-color-focus, --ui-color-seal
 need | system dark | system light | data-mode dark | data-mode light | pair
  4.5 |       16.44 |        17.65 |          16.44 |           17.65 | text on page

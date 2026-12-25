@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-SCOPE = "@odere-pro/"
+SCOPE = "@odere-pro/ui-components-kit-"
 ASTRO = f"{SCOPE}astro"
 FRAMEWORK = "astro"
 CORE_NAMES = ("astro", "core", "css", "icons", "markdown", "tokens")

@@ -20,7 +20,7 @@ The facts file `ModeSwitch.md` holds the props and the needs. The script stands 
 
 ```astro
 ---
-import { mode } from '@odere-pro/core';
+import { mode } from '@odere-pro/ui-components-kit-core';
 ---
 
 <script is:inline set:html={mode.prePaint} />
@@ -28,7 +28,7 @@ import { mode } from '@odere-pro/core';
 
 - The script sets the saved mode before the page shows. Without it, a page can flash in the wrong mode.
 - `is:inline` is necessary. A script that Astro bundles runs too late.
-- The app imports `@odere-pro/core`, so `package.json` of the app must name it.
+- The app imports `@odere-pro/ui-components-kit-core`, so `package.json` of the app must name it.
 
 ## Check the result
 

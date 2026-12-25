@@ -1,4 +1,4 @@
-import '@odere-pro/css/theme.css';
+import '@odere-pro/ui-components-kit-css/theme.css';
 import '../src/styles/theme.css';
 
 export default {

@@ -12,7 +12,7 @@ An app with 3 faults. A test runs this command from the plugin folder and compar
 packages: astro 0.0.0, core 0.0.0, css 0.0.0, icons 0.0.0, markdown 0.0.0, tokens 0.0.0
 framework: astro 7.5.2
 mismatch: none
-facts: ../node_modules/@odere-pro/astro/dist/facts/index.md
+facts: ../node_modules/@odere-pro/ui-components-kit-astro/dist/facts/index.md
 theme: 2 imports (src/layouts/App.astro:2, src/pages/index.astro:2)
 theme from a layout component: none
 page: src/layouts/App.astro:8 lang none, data-mode "dark", pre-paint script no

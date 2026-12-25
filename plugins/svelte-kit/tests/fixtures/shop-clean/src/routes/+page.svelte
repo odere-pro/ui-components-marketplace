@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { add16 } from '@odere-pro/icons';
-  import Button from '@odere-pro/svelte/Button.svelte';
-  import DataTable from '@odere-pro/svelte/DataTable.svelte';
-  import EmptyState from '@odere-pro/svelte/EmptyState.svelte';
-  import ErrorNote from '@odere-pro/svelte/ErrorNote.svelte';
+  import { add16 } from '@odere-pro/ui-components-kit-icons';
+  import Button from '@odere-pro/ui-components-kit-svelte/Button.svelte';
+  import DataTable from '@odere-pro/ui-components-kit-svelte/DataTable.svelte';
+  import EmptyState from '@odere-pro/ui-components-kit-svelte/EmptyState.svelte';
+  import ErrorNote from '@odere-pro/ui-components-kit-svelte/ErrorNote.svelte';
 
   let orders = $state([
     { order: 'order-1', result: 'Pass' },

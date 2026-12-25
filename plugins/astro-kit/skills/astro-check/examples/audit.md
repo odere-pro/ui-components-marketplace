@@ -9,7 +9,7 @@ timestamp: 2026-12-23T12:00:00Z
 The review of an app with 9 faults. A test runs this command from the plugin folder and compares the output with this page.
 
 ```text
-checked with the facts of @odere-pro/astro 0.0.0
+checked with the facts of @odere-pro/ui-components-kit-astro 0.0.0
 AK-05 src/pages/index.astro:11 <h3> gives an h3 after an h1
 AK-01 src/pages/index.astro:12 <table> is plain HTML: use Table or DataTable
 AK-01 src/pages/index.astro:14 <button> is plain HTML: use Button

@@ -11,12 +11,12 @@ An upgrade that stopped in the middle: 2 versions of 1 package. A test runs this
 ```text
 packages: astro 0.0.0, core 0.0.0, css 0.0.0, 0.1.0, icons 0.0.0, markdown 0.0.0, tokens 0.0.0
 framework: astro 7.5.2
-mismatch: @odere-pro/css is installed 2 times: 0.0.0, 0.1.0
-facts: ../node_modules/@odere-pro/astro/dist/facts/index.md
+mismatch: @odere-pro/ui-components-kit-css is installed 2 times: 0.0.0, 0.1.0
+facts: ../node_modules/@odere-pro/ui-components-kit-astro/dist/facts/index.md
 theme: 1 import (src/layouts/App.astro:2)
 theme from a layout component: none
 page: src/layouts/App.astro:6 lang "en", data-mode none, pre-paint script no
-finding: @odere-pro/css is installed 2 times: 0.0.0, 0.1.0
+finding: @odere-pro/ui-components-kit-css is installed 2 times: 0.0.0, 0.1.0
 facts: 1 finding
 ```
 

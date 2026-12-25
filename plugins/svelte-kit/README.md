@@ -17,7 +17,7 @@ claude plugin install svelte-kit@ui-components-marketplace --scope project
 
 The install also brings `design-principles` and `storybook-kit`, because the skills use both. A skill plans and reviews a screen with the first, and writes and tests stories with the second.
 
-The app needs Svelte 5.57 or newer, `@odere-pro/svelte` and `@odere-pro/css`. SvelteKit is not necessary. The commands need Python 3.11 or newer and no package. The `python3` of macOS is 3.9, so install a newer one.
+The app needs Svelte 5.57 or newer, `@odere-pro/ui-components-kit-svelte` and `@odere-pro/ui-components-kit-css`. SvelteKit is not necessary. The commands need Python 3.11 or newer and no package. The `python3` of macOS is 3.9, so install a newer one.
 
 ## Skills
 
@@ -52,7 +52,7 @@ Svelte drops a wrong snippet, an event in the old form and a `bind:` of a part w
 
 ## Where the facts come from
 
-A skill holds no list of props. It reads `node_modules/@odere-pro/svelte/dist/facts/` of the app: first `index.md`, then only the files that it needs. If the package is not installed or has no facts, the skill says so and does not guess.
+A skill holds no list of props. It reads `node_modules/@odere-pro/ui-components-kit-svelte/dist/facts/` of the app: first `index.md`, then only the files that it needs. If the package is not installed or has no facts, the skill says so and does not guess.
 
 ## Evals
 

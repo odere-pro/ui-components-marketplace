@@ -12,7 +12,7 @@ pytestmark = pytest.mark.req("SS-02")
 
 Capture = pytest.CaptureFixture[str]
 NAMES = ("DataTable", "FilterBar", "Table")
-IMPORTS = "".join(f"import {name} from '@odere-pro/svelte/{name}.svelte';\n" for name in NAMES)
+IMPORTS = "".join(f"import {name} from '@odere-pro/ui-components-kit-svelte/{name}.svelte';\n" for name in NAMES)
 FRONT = f"<script>\n{IMPORTS}</script>\n"
 FILTER = '<FilterBar table="orders" label="a" count={\'{caption}\'} filters={list} />'
 PAGE = "src/routes/+page.svelte"

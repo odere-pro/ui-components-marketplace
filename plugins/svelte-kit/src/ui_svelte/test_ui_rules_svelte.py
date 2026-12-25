@@ -12,7 +12,7 @@ pytestmark = pytest.mark.req("SS-07")
 
 Capture = pytest.CaptureFixture[str]
 NAMES = ("Button", "Card", "Dialog", "Field", "FilterBar", "Frame", "PageTitle", "WorkSummary")
-IMPORTS = "".join(f"  import {name} from '@odere-pro/svelte/{name}.svelte';\n" for name in NAMES)
+IMPORTS = "".join(f"  import {name} from '@odere-pro/ui-components-kit-svelte/{name}.svelte';\n" for name in NAMES)
 SCRIPT = f"<script>\n{IMPORTS}  const known = 1;\n</script>\n"
 DIALOG = '<Dialog id="a" title="b" confirmLabel="c" cancelLabel="d" '
 FILTER = '<FilterBar {table} label="a" {filters} count='
@@ -77,10 +77,13 @@ def test_each_rule_finds_a_fault_in_the_table(app: Write) -> None:
 
 
 def test_a_part_whose_facts_name_a_binding_takes_it(app: Write) -> None:
-    page = "<script>\nimport Field from '@odere-pro/svelte/Field.svelte';\n</script>\n<Field bind:value={a} />"
+    page = (
+        "<script>\nimport Field from '@odere-pro/ui-components-kit-svelte/Field.svelte';\n</script>\n"
+        "<Field bind:value={a} />"
+    )
     root = app({"a.svelte": page})
     (root / "node_modules").unlink()
-    place = "node_modules/@odere-pro/svelte"
+    place = "node_modules/@odere-pro/ui-components-kit-svelte"
     index = "facts of version 1.0.0.\n\n| Field | A field. | `Field.md` |\n"
     field = "# Field\n\n## Props\n\n| Prop | Type | Default | Help |\n| --- | --- | --- | --- |\n"
     field += "| `value` | `string` | No value | The value. It works with `bind:value` |\n"

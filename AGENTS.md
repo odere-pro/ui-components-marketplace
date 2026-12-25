@@ -21,7 +21,7 @@ Later, the component library for React adds its own plugin, `react-kit`. The sha
 
 ## Hard rules
 
-1. **Facts of a component live in its npm package.** A skill of `astro-kit` reads `node_modules/@odere-pro/astro/dist/facts/` of the app, and `svelte-kit` reads `@odere-pro/svelte` in the same way. It holds no list of props, because the app can have another version ([ADR 0001](docs/adr/0001-own-repo-and-facts-in-the-packages.md)).
+1. **Facts of a component live in its npm package.** A skill of `astro-kit` reads `node_modules/@odere-pro/ui-components-kit-astro/dist/facts/` of the app, and `svelte-kit` reads `@odere-pro/ui-components-kit-svelte` in the same way. It holds no list of props, because the app can have another version ([ADR 0001](docs/adr/0001-own-repo-and-facts-in-the-packages.md)).
 2. **The code of each plugin runs alone.** `PYTHONPATH=<plugin>/src python3 -m <package>` works when only that plugin folder exists. A plugin links to no file outside its folder.
    - Only `astro-kit` and `svelte-kit` have `dependencies`: `design-principles` and `storybook-kit`. Their skills name the skills of the 2.
    - `design-principles` and `storybook-kit` name no other plugin. `tests/test_marketplace.py` checks both rules.
@@ -33,6 +33,7 @@ Later, the component library for React adds its own plugin, `react-kit`. The sha
 7. **Small code.** A module has 300 lines or less. A function has complexity 10 or less.
 8. **Simplified Technical English** in every Markdown file.
 9. **Each change of a plugin changes its version.** The version is in `plugin.json` and in `marketplace.json`, and the 2 are equal. Users get an update only when it changes.
+   - `astro-kit` and `svelte-kit` have the same major and minor number as the npm packages ([ADR 0004](docs/adr/0004-the-library-plugins-share-the-version-of-the-packages.md)).
 10. **Git.** Commit only after `make check` is green. Add no AI attribution. Push only when the owner asks.
 11. **Model evals cost money.** Write the eval cases, and ask the owner before a run.
 

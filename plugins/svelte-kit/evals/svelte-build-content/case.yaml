@@ -25,7 +25,7 @@ graders:
     target:
       source: 'file'
       path: 'src/routes/help/+page.svelte'
-    pattern: '@odere-pro/svelte/Card\.svelte'
+    pattern: '@odere-pro/ui-components-kit-svelte/Card\.svelte'
   - name: 'content-is-a-snippet'
     type: 'regex'
     target:

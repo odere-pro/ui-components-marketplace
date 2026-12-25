@@ -75,18 +75,18 @@ validate: ## claude plugin validate on the marketplace and on each plugin
 check: lint lint-kit lint-sources type test coverage-files skills-lint pii-scan secrets validate ## The gate before every commit
 
 ASTRO_FACTS ?= $(CURDIR)/../ui-components-kit/packages/astro/dist/facts
-ASTRO_FIXTURE := plugins/astro-kit/tests/fixtures/node_modules/@odere-pro/astro/dist/facts
+ASTRO_FIXTURE := plugins/astro-kit/tests/fixtures/node_modules/@odere-pro/ui-components-kit-astro/dist/facts
 SVELTE_FACTS ?= $(CURDIR)/../ui-components-kit/packages/svelte/dist/facts
-SVELTE_FIXTURE := plugins/svelte-kit/tests/fixtures/node_modules/@odere-pro/svelte/dist/facts
+SVELTE_FIXTURE := plugins/svelte-kit/tests/fixtures/node_modules/@odere-pro/ui-components-kit-svelte/dist/facts
 
 facts: facts-astro facts-svelte ## Copy the facts of the built component packages to the fixtures of astro-kit and svelte-kit
 
-facts-astro: ## Copy the facts of a built @odere-pro/astro: make facts-astro [ASTRO_FACTS=<path>]
+facts-astro: ## Copy the facts of a built @odere-pro/ui-components-kit-astro: make facts-astro [ASTRO_FACTS=<path>]
 	@test -f $(ASTRO_FACTS)/index.md || { echo "facts: build packages/astro in ui-components-kit first, or set ASTRO_FACTS=<path>"; exit 1; }
 	@rm -rf $(ASTRO_FIXTURE)
 	@cp -R $(ASTRO_FACTS) $(ASTRO_FIXTURE)
 
-facts-svelte: ## Copy the facts of a built @odere-pro/svelte: make facts-svelte [SVELTE_FACTS=<path>]
+facts-svelte: ## Copy the facts of a built @odere-pro/ui-components-kit-svelte: make facts-svelte [SVELTE_FACTS=<path>]
 	@test -f $(SVELTE_FACTS)/index.md || { echo "facts: build packages/svelte in ui-components-kit first, or set SVELTE_FACTS=<path>"; exit 1; }
 	@rm -rf $(SVELTE_FIXTURE)
 	@cp -R $(SVELTE_FACTS) $(SVELTE_FIXTURE)

@@ -13,7 +13,7 @@ Bottom line: put 1 listener on `document` for each event, and compare the `id` o
 1. Read the table "Events" in the facts file of each part. It gives the name, the content of `event.detail`, and if the page can cancel the event.
 2. Write 1 line for each event: who sends it, what the page does, what the user sees.
 3. Do the work first, then show the result. An action that failed gets an error text, not a message of success.
-4. Read the heading "Needs". Some parts need a call of `@odere-pro/core` to change their state.
+4. Read the heading "Needs". Some parts need a call of `@odere-pro/ui-components-kit-core` to change their state.
 
 ```ts
 document.addEventListener('confirm', async ({ target }) => {

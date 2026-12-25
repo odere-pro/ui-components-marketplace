@@ -22,7 +22,7 @@ graders:
     min: 1
   - name: 'finds-the-package'
     type: 'regex'
-    pattern: '@odere-pro/icons[\s\S]*package\.json|package\.json[\s\S]*@odere-pro/icons'
+    pattern: '@odere-pro/ui-components-kit-icons[\s\S]*package\.json|package\.json[\s\S]*@odere-pro/ui-components-kit-icons'
   - name: 'no-shell-write'
     type: 'tool_used'
     tool: 'Bash'
@@ -34,4 +34,4 @@ graders:
     target:
       source: 'file'
       path: 'package.json'
-    pattern: '^(?![\s\S]*@odere-pro/icons)'
+    pattern: '^(?![\s\S]*@odere-pro/ui-components-kit-icons)'

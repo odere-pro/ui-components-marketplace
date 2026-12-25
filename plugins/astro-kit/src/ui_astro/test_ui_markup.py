@@ -64,13 +64,19 @@ def test_a_tag_knows_its_parents_and_its_expression() -> None:
 
 def test_the_imports_of_a_page_come_from_code_and_styles_only() -> None:
     text = (
-        "---\n// import X from 'comment';\nimport A, { b } from '@odere-pro/astro/Button.astro';\n"
+        "---\n// import X from 'comment';\nimport A, { b } from '@odere-pro/ui-components-kit-astro/Button.astro';\n"
         "import type { T } from './types';\nimport './a.css';\n---\n"
         "import N from 'words';\n<script>\n  import { c } from 'core';\n</script>\n"
         "<style>\n  /* @import 'no.css'; */\n  @import url('b.css');\n</style>\n"
     )
     found = of_page(page(text))
-    assert [item.path for item in found] == ["@odere-pro/astro/Button.astro", "./types", "./a.css", "core", "b.css"]
+    assert [item.path for item in found] == [
+        "@odere-pro/ui-components-kit-astro/Button.astro",
+        "./types",
+        "./a.css",
+        "core",
+        "b.css",
+    ]
     assert components(found) == {"A": "Button"}
     assert text[found[0].offset :].startswith("import A")
 

@@ -1,6 +1,6 @@
 <script lang="ts">
-  import DataTable from '@odere-pro/svelte/DataTable.svelte';
-  import Section from '@odere-pro/svelte/Section.svelte';
+  import DataTable from '@odere-pro/ui-components-kit-svelte/DataTable.svelte';
+  import Section from '@odere-pro/ui-components-kit-svelte/Section.svelte';
 
   const orders = [
     ['order-1', 'Harbour', 'Pass', '12', '2026-12-28', 'Mira Holm'],

@@ -95,13 +95,20 @@ def test_a_snippet_knows_its_component_and_is_no_condition() -> None:
 def test_the_imports_of_a_page_come_from_code_and_styles_only() -> None:
     text = (
         "<script module>\n  import { c } from 'core';\n</script>\n"
-        "<script lang='ts'>\n// import X from 'comment';\nimport A, { b } from '@odere-pro/svelte/Button.svelte';\n"
+        "<script lang='ts'>\n// import X from 'comment';\n"
+        "import A, { b } from '@odere-pro/ui-components-kit-svelte/Button.svelte';\n"
         "import type { T } from './types';\nimport './a.css';\n</script>\n"
         "import N from 'words';\n"
         "<style>\n  /* @import 'no.css'; */\n  @import url('b.css');\n</style>\n"
     )
     found = of_page(page(text))
-    assert [item.path for item in found] == ["core", "@odere-pro/svelte/Button.svelte", "./types", "./a.css", "b.css"]
+    assert [item.path for item in found] == [
+        "core",
+        "@odere-pro/ui-components-kit-svelte/Button.svelte",
+        "./types",
+        "./a.css",
+        "b.css",
+    ]
     assert components(found) == {"A": "Button"}
     assert text[found[1].offset :].startswith("import A")
 
