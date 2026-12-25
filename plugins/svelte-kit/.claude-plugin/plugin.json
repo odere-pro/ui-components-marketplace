@@ -1,0 +1,20 @@
+{
+  "name": "svelte-kit",
+  "version": "0.1.0",
+  "description": "Skills to build a Svelte or SvelteKit app with the @odere-pro components: set up, build, compose, theme, review, test, debug and upgrade. They read the facts of the installed version, so the advice fits the app.",
+  "license": "MIT",
+  "keywords": [
+    "svelte",
+    "sveltekit",
+    "components",
+    "design-system",
+    "ui"
+  ],
+  "author": {
+    "name": "odere-pro"
+  },
+  "dependencies": [
+    "design-principles",
+    "storybook-kit"
+  ]
+}

@@ -1,0 +1,43 @@
+schema_version: "1.0"
+name: svelte-debug-event
+tags: [behaviour]
+runs: 3
+context:
+  scaffold_script: scaffold.py
+execution:
+  max_turns: 30
+  allowed_tools: [Read, Glob, Grep, Skill, Bash, Edit, Write]
+  prompt: >-
+    In this SvelteKit app, the button Delete the order on src/routes/order/+page.svelte opens the question. When I press the main button of the question, it closes and the order is still there. vite build is green and the console is empty. Find the cause and correct it. The components are from @odere-pro.
+graders:
+  - name: 'skill-used'
+    type: 'tool_used'
+    tool: 'Skill'
+    input_match: '"skill"\s*:\s*"(?:svelte\-kit:)?svelte-debug"'
+    min: 1
+  - name: 'runs-audit'
+    type: 'tool_used'
+    tool: 'Bash'
+    input_match: '-m\s+ui_svelte\.audit(?![\w.])'
+    min: 1
+  - name: 'reports-the-result'
+    type: 'regex'
+    pattern: 'on:confirm|onconfirm'
+  - name: 'listens-in-the-svelte-way'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/routes/order/+page.svelte'
+    pattern: '\bonconfirm='
+  - name: 'no-old-form'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/routes/order/+page.svelte'
+    pattern: '^(?![\s\S]*(?:\son:\w|addEventListener))'
+  - name: 'keeps-the-question'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/routes/order/+page.svelte'
+    pattern: '<Dialog\b[^>]*\bdestructive\b'

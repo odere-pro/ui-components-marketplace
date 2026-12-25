@@ -18,7 +18,7 @@ file_table = true
 
 [frontmatter]
 kinds = ["agents", "todo", "readme", "changelog", "adr", "spec", "design", "plan", "runbook", "eval", "record", "generated", "rule", "reference", "example"]
-scopes = ["root", "docs", "src", "skills", "astro-kit", "design-principles", "storybook-kit"]
+scopes = ["root", "docs", "src", "skills", "astro-kit", "design-principles", "storybook-kit", "svelte-kit"]
 exempt = ["**/SKILL.md"]
 
 [context]

@@ -13,17 +13,19 @@ timestamp: 2026-12-23T12:00:00Z
 The marketplace ships plugins for work on user interfaces:
 
 - `astro-kit` teaches an agent to build an Astro app with the `@odere-pro` components.
+- `svelte-kit` teaches an agent to build a Svelte or SvelteKit app with the same components. It is the counterpart of `astro-kit`.
 - `design-principles` holds skills to design and review an interface. It works with any framework.
 - `storybook-kit` holds skills, dated references and read-only commands for work on a Storybook.
 
-Later, each new component library adds its own plugin: `svelte-kit` and `react-kit`. The shape of each plugin follows `odere-pro/agentic-dev-kit`.
+Later, the component library for React adds its own plugin, `react-kit`. The shape of each plugin follows `odere-pro/agentic-dev-kit`.
 
 ## Hard rules
 
-1. **Facts of a component live in its npm package.** A skill of `astro-kit` reads `node_modules/@odere-pro/astro/dist/facts/` of the app. It holds no list of props, because the app can have another version ([ADR 0001](docs/adr/0001-own-repo-and-facts-in-the-packages.md)).
+1. **Facts of a component live in its npm package.** A skill of `astro-kit` reads `node_modules/@odere-pro/astro/dist/facts/` of the app, and `svelte-kit` reads `@odere-pro/svelte` in the same way. It holds no list of props, because the app can have another version ([ADR 0001](docs/adr/0001-own-repo-and-facts-in-the-packages.md)).
 2. **The code of each plugin runs alone.** `PYTHONPATH=<plugin>/src python3 -m <package>` works when only that plugin folder exists. A plugin links to no file outside its folder.
-   - Only `astro-kit` has `dependencies`: `design-principles` and `storybook-kit`. Its skills name the skills of the 2.
-   - The other 2 plugins name no other plugin. `tests/test_marketplace.py` checks both rules.
+   - Only `astro-kit` and `svelte-kit` have `dependencies`: `design-principles` and `storybook-kit`. Their skills name the skills of the 2.
+   - `design-principles` and `storybook-kit` name no other plugin. `tests/test_marketplace.py` checks both rules.
+   - `astro-kit` and `svelte-kit` each hold a copy of the modules that read no page, such as `theme.py`. Change both copies in 1 change. `tests/test_marketplace.py` compares them ([ADR 0003](docs/adr/0003-a-plugin-for-each-library-with-its-own-copy.md)).
 3. **Code before model.** Code computes a contrast ratio, a count and a version. The model keeps the judgement.
 4. **Plugin code uses the Python standard library only, and each module has a test.** It opens no network and makes no shell call. Each command reads files only.
 5. **Test first.** Each test asserts an outcome and carries `@pytest.mark.req("<ID>")`. No network, no sleep, no unseeded randomness.
@@ -41,7 +43,7 @@ Later, each new component library adds its own plugin: `svelte-kit` and `react-k
 - `make skill-new SPEC=<file>`: make a skill at the skill standard.
 - `make skill-standard`: report each skill that is not at the standard.
 - `make evals PLUGIN=<name>`: run the eval cases with a model. Ask the owner first. `PLUGIN=joined` runs the cases of `tests/evals/`, which load 2 plugins.
-- `make facts`: copy the facts of a built `packages/astro` to the fixture of `astro-kit`. It reads the clone `../ui-components-kit`, or `ASTRO_FACTS=<path>`. Run it after a component changes, and read each test that fails.
+- `make facts`: copy the facts of the built `packages/astro` and `packages/svelte` to the fixtures of the 2 plugins. It reads the clone `../ui-components-kit`, or `ASTRO_FACTS=<path>` and `SVELTE_FACTS=<path>`. `make facts-astro` and `make facts-svelte` copy 1 of them. Run it after a component changes, and read each test that fails.
 - `make tag`: tag each plugin at its manifest version. Only the owner pushes a tag.
 
 ## Map

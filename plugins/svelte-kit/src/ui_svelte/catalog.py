@@ -1,0 +1,115 @@
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from functools import cached_property
+from pathlib import Path
+
+from ui_svelte.files import read
+from ui_svelte.packages import facts_folder
+
+VERSION = re.compile(r"facts of version (\S+?)\.?(?:\s|$)")
+INDEX_ROW = re.compile(r"^\| (\w+) \|.*\| `(\w+)\.md` \|\s*$", re.M)
+BRINGS_THEME = re.compile(r"[^.\n]*import it for you")
+NAME = re.compile(r"\b[A-Z]\w+")
+CELLS = re.compile(r"(?<!\\)\|")
+CHOICE = re.compile(r"'([^']*)'")
+CHOICES = re.compile(r"'[^']*'(?: \| '[^']*')*")
+WRITES_H1 = re.compile(r"^- `title` is the (?:only )?`h1`", re.M)
+REQUIRED = "required"
+ROW = re.compile(r"^\| `(\w+)` \|", re.M)
+ITEM = re.compile(r"^- `(\w+)`", re.M)
+BINDS = "bind:"
+
+
+@dataclass(frozen=True)
+class Prop:
+    name: str
+    type: str
+    default: str
+    help: str = ""
+
+    @property
+    def required(self) -> bool:
+        return self.default == REQUIRED
+
+    @property
+    def choices(self) -> tuple[str, ...]:
+        return tuple(CHOICE.findall(self.type)) if CHOICES.fullmatch(self.type) else ()
+
+
+@dataclass(frozen=True)
+class Component:
+    name: str
+    props: dict[str, Prop]
+    writes_h1: bool
+    slots: frozenset[str] = frozenset()
+    events: frozenset[str] = frozenset()
+    bindable: bool = False
+
+    @property
+    def level(self) -> int | None:
+        prop = self.props.get("level")
+        return int(prop.default) if prop and prop.default.isdigit() else None
+
+
+def _section(text: str, heading: str) -> str:
+    _, found, rest = text.partition(f"\n## {heading}\n")
+    return rest.split("\n## ", 1)[0] if found else ""
+
+
+def _cell(text: str) -> str:
+    return text.strip().replace("\\|", "|").strip("`").strip()
+
+
+def component(name: str, text: str) -> Component:
+    props = {}
+    for line in _section(text, "Props").splitlines():
+        cells = [_cell(part) for part in CELLS.split(line)[1:-1]]
+        if len(cells) >= 3 and re.fullmatch(r"[a-z]\w*", cells[0]):
+            props[cells[0]] = Prop(cells[0], cells[1], cells[2], " ".join(cells[3:]))
+    slots = frozenset(ITEM.findall(_section(text, "Slots")))
+    events = frozenset(ROW.findall(_section(text, "Events")))
+    return Component(name, props, WRITES_H1.search(text) is not None, slots, events, BINDS in text)
+
+
+@dataclass(frozen=True)
+class Catalog:
+    folder: Path
+    index: str
+    _read: dict[str, Component] = field(default_factory=dict)
+
+    @cached_property
+    def names(self) -> frozenset[str]:
+        return frozenset(row[0] for row in INDEX_ROW.findall(self.index) if row[0] == row[1])
+
+    @property
+    def version(self) -> str:
+        found = VERSION.search(self.index)
+        return found.group(1) if found else "unknown"
+
+    @property
+    def brings_theme(self) -> frozenset[str]:
+        found = BRINGS_THEME.search(self.index)
+        return frozenset(NAME.findall(found.group())) & self.names if found else frozenset()
+
+    @cached_property
+    def classes(self) -> re.Pattern[str]:
+        names = (re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "-", name).lower() for name in sorted(self.names, reverse=True))
+        return re.compile(rf"(?<![\w-])ui-(?:{'|'.join(names)})(?!\w|-\w)")
+
+    @cached_property
+    def props(self) -> frozenset[str]:
+        return frozenset(prop for name in self.names if (item := self.get(name)) for prop in item.props)
+
+    def get(self, name: str) -> Component | None:
+        if name not in self.names or not (self.folder / f"{name}.md").is_file():
+            return None
+        if name not in self._read:
+            self._read[name] = component(name, read(self.folder / f"{name}.md"))
+        return self._read[name]
+
+
+def catalog(root: Path) -> Catalog | None:
+    folder = facts_folder(root)
+    return Catalog(folder, read(folder / "index.md")) if folder else None

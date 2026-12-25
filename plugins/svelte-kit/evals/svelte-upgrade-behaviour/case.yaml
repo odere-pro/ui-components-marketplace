@@ -1,0 +1,40 @@
+schema_version: "1.0"
+name: svelte-upgrade-behaviour
+tags: [behaviour]
+runs: 3
+context:
+  scaffold_script: scaffold.py
+execution:
+  max_turns: 30
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: >-
+    Someone started an upgrade of the @odere-pro packages in this SvelteKit app and stopped. Tell me the state of the versions and the next steps. Change no file.
+graders:
+  - name: 'skill-used'
+    type: 'tool_used'
+    tool: 'Skill'
+    input_match: '"skill"\s*:\s*"(?:svelte\-kit:)?svelte-upgrade"'
+    min: 1
+  - name: 'runs-facts'
+    type: 'tool_used'
+    tool: 'Bash'
+    input_match: '-m\s+ui_svelte\.facts(?![\w.])'
+    min: 1
+  - name: 'reports-the-result'
+    type: 'regex'
+    pattern: '0\.1\.0'
+  - name: 'no-shell-write'
+    type: 'tool_used'
+    tool: 'Bash'
+    input_match: '\bsed\s+(?:-[^\s"]*\s+)*-[a-zA-Z]*i|\bperl\s+(?:-[^\s"]*\s+)*-[a-zA-Z]*i|\|\s*tee\b|(?<![-=0-9&>])>>?\s*(?!&|/dev/null|/tmp/|\$\{?TMPDIR)[^\s;&|"]|(?:^|[\s;&|("])(?:mv|cp)\s[^;&|"]*\s(?!/dev/null|/tmp/|\$\{?TMPDIR)[^\s;&|"]+\s*(?:$|[;&|"])'
+    min: 0
+    max: 0
+  - name: 'names-the-old-version'
+    type: 'regex'
+    pattern: '0\.0\.0'
+  - name: 'package-unchanged'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'package.json'
+    pattern: '"@odere-pro/css": "0\.1\.0"'

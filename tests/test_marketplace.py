@@ -41,13 +41,44 @@ def test_the_changelog_names_the_version(entry: dict[str, str]) -> None:
     assert f"### {entry['name']} {entry['version']}" in text
 
 
-def test_only_the_astro_plugin_needs_the_other_plugins() -> None:
+def test_only_a_plugin_of_a_component_library_needs_the_other_plugins() -> None:
     needs = {
         path.name: _json(path / ".claude-plugin" / "plugin.json").get("dependencies", [])
         for path in (ROOT / "plugins").iterdir()
         if path.is_dir()
     }
-    assert needs == {"astro-kit": ["design-principles", "storybook-kit"], "design-principles": [], "storybook-kit": []}
+    both = ["design-principles", "storybook-kit"]
+    assert needs == {"astro-kit": both, "design-principles": [], "storybook-kit": [], "svelte-kit": both}
+
+
+TWINS = [
+    "__init__",
+    "cascade",
+    "colour",
+    "colour_names",
+    "css",
+    "files",
+    "packages",
+    "rule",
+    "rules_package",
+    "scan",
+    "states",
+    "theme",
+    "theme_data",
+]
+
+
+def _shape(text: str) -> str:
+    for name, code in (("astro", "AK"), ("svelte", "SV")):
+        text = text.replace(name, "lib").replace(name.upper(), "LIB").replace(f'"{code}-', '"XX-')
+    return re.sub(r"\s+|,(?=\s*[\])}])", "", text)
+
+
+@pytest.mark.parametrize("name", TWINS)
+def test_the_twin_modules_of_the_2_libraries_are_equal(name: str) -> None:
+    astro = (ROOT / "plugins/astro-kit/src/ui_astro" / f"{name}.py").read_text(encoding="utf-8")
+    svelte = (ROOT / "plugins/svelte-kit/src/ui_svelte" / f"{name}.py").read_text(encoding="utf-8")
+    assert _shape(astro) == _shape(svelte)
 
 
 @pytest.mark.parametrize("name", ["design-principles", "storybook-kit"])
@@ -70,7 +101,7 @@ def _cases() -> list[Path]:
 
 
 @pytest.mark.parametrize("case", _cases(), ids=lambda case: case.name)
-def test_a_joined_case_loads_the_astro_plugin_and_one_that_it_needs(case: Path) -> None:
+def test_a_joined_case_loads_a_plugin_of_a_library_and_one_that_it_needs(case: Path) -> None:
     text = (case / "case.yaml").read_text(encoding="utf-8")
     assert "\ntags: [joined]\n" in text
     listed = re.search(r"^plugins: \[(.+)\]$", text, re.MULTILINE)
@@ -78,7 +109,7 @@ def test_a_joined_case_loads_the_astro_plugin_and_one_that_it_needs(case: Path) 
     launcher = "''''exec python3 -I \"$0\" \"$@\" # '''"
     assert (case / "scaffold.py").read_text(encoding="utf-8").splitlines()[0] == launcher
     names = [entry.strip().removeprefix("../../") for entry in listed.group(1).split(",")]
-    assert names[0] == "astro-kit"
+    assert names[0] == ("svelte-kit" if case.name.startswith("svelte-") else "astro-kit")
     assert set(names[1:]) < {"design-principles", "storybook-kit"}
     for name in names:
         started = name.replace("-", r"\-")

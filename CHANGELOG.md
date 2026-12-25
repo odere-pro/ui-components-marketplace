@@ -10,6 +10,17 @@ This file lists the changes of each plugin release. The owner sets the tags.
 
 ## Not released
 
+### svelte-kit 0.1.0: the components in a Svelte or SvelteKit app
+
+- 8 skills: `svelte-setup`, `svelte-build`, `svelte-compose`, `svelte-theme`, `svelte-review`, `svelte-test`, `svelte-debug` and `svelte-upgrade`. They read the facts of the installed `@odere-pro/svelte`.
+- `svelte-review` is the counterpart of `astro-check`. The name `svelte-check` belongs to the type check of the Svelte tools.
+- 3 commands: `facts`, `audit` and `theme`. The rules `SV-01` to `SV-11` are the counterparts of `AK-01` to `AK-11`.
+- 3 rules are new. They find what fails with a green build:
+  - `SV-12`: content that does not show.
+  - `SV-13`: a listener or a binding that never runs.
+  - `SV-14`: a place in a quoted text.
+- 32 eval cases and 3 joined cases. No case has run with a model yet.
+
 ### astro-kit 0.3.3: a filter with no table
 
 - `audit` has the new rule `AK-11`: a FilterBar whose `table` is the `id` of no element in the app. The filter then stays hidden, and the build is green.

@@ -1,0 +1,60 @@
+schema_version: "1.0"
+name: svelte-build-behaviour
+tags: [behaviour]
+runs: 3
+context:
+  scaffold_script: scaffold.py
+execution:
+  max_turns: 30
+  allowed_tools: [Read, Glob, Grep, Skill, Bash, Edit, Write]
+  prompt: >-
+    Add a form to src/routes/+page.svelte of this SvelteKit app, with the @odere-pro components: the name of the store, the number of pieces and a button that sends it to a form action. Show an error at the name when it is empty.
+graders:
+  - name: 'skill-used'
+    type: 'tool_used'
+    tool: 'Skill'
+    input_match: '"skill"\s*:\s*"(?:svelte\-kit:)?svelte-build"'
+    min: 1
+  - name: 'runs-facts'
+    type: 'tool_used'
+    tool: 'Bash'
+    input_match: '-m\s+ui_svelte\.facts(?![\w.])'
+    min: 1
+  - name: 'runs-audit'
+    type: 'tool_used'
+    tool: 'Bash'
+    input_match: '-m\s+ui_svelte\.audit(?![\w.])'
+    min: 1
+  - name: 'reports-the-result'
+    type: 'regex'
+    pattern: 'Field'
+  - name: 'uses-the-field'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/routes/+page.svelte'
+    pattern: '@odere-pro/svelte/Field\.svelte'
+  - name: 'no-plain-input'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/routes/+page.svelte'
+    pattern: '^(?![\s\S]*<(?:input|button(?![^>]*\shidden\b))[\s>](?! in a comment))'
+  - name: 'sends-the-form'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/routes/+page.svelte'
+    pattern: 'requestSubmit\('
+  - name: 'marks-the-field'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/routes/+page.svelte'
+    pattern: 'message=|\{message\}'
+  - name: 'shows-the-message'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/routes/+page.svelte'
+    pattern: 'message'

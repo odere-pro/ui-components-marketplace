@@ -1,0 +1,45 @@
+schema_version: "1.0"
+name: svelte-theme-behaviour
+tags: [behaviour]
+runs: 3
+context:
+  scaffold_script: scaffold.py
+execution:
+  max_turns: 30
+  allowed_tools: [Read, Glob, Grep, Skill, Bash, Edit, Write]
+  prompt: >-
+    Change the accent of this SvelteKit app to #7a5cff in the dark mode and #4b2bd6 in the light mode, in src/styles/theme.css. It uses the @odere-pro components. Tell me the contrast ratios.
+graders:
+  - name: 'skill-used'
+    type: 'tool_used'
+    tool: 'Skill'
+    input_match: '"skill"\s*:\s*"(?:svelte\-kit:)?svelte-theme"'
+    min: 1
+  - name: 'runs-theme'
+    type: 'tool_used'
+    tool: 'Bash'
+    input_match: '-m\s+ui_svelte\.theme(?![\w.])'
+    min: 1
+  - name: 'reports-the-result'
+    type: 'regex'
+    pattern: '4\.44'
+  - name: 'has-the-dark-accent'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/styles/theme.css'
+    pattern: '#7a5cff'
+    flags: 'i'
+  - name: 'has-the-light-accent'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/styles/theme.css'
+    pattern: 'data-mode=.light.\][\s\S]*#4b2bd6'
+    flags: 'i'
+  - name: 'no-style-for-a-library-class'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/styles/theme.css'
+    pattern: '^(?![\s\S]*\.ui-)'
