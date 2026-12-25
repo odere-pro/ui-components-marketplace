@@ -38,7 +38,7 @@ PYTHONPATH=src python3 -m ui_astro.audit --root tests/fixtures/shop-clean
 ## References and examples
 
 - [references/events.md](references/events.md): how to join the events of the parts.
-- [references/gaps.md](references/gaps.md): what to do when the facts do not cover the need, and the widths of a grid.
+- [references/gaps.md](references/gaps.md): what to do when the facts do not cover the need, the widths of a grid, and the columns of a table on a phone.
 - [examples/screen.md](examples/screen.md): a screen with a filter, a question and an undo.
 - [examples/audit.md](examples/audit.md): the check of the app of that screen.
 

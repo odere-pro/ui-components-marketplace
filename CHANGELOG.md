@@ -10,6 +10,14 @@ This file lists the changes of each plugin release. The owner sets the tags.
 
 ## Not released
 
+### astro-kit 0.4.1: the columns of a table on a phone
+
+- `astro-compose` puts the main columns of a table first, and checks at 390 px that they are in view. In a test, the page kept its width, but the status column was not in view. No model has run the new text yet.
+
+### svelte-kit 0.4.1: the columns of a table on a phone
+
+- The same change in `svelte-compose`.
+
 ### astro-kit 0.4.0: the new names of the packages
 
 - The packages have new names: `@odere-pro/ui-components-kit-astro`, and the same form for `css`, `core`, `icons`, `markdown` and `tokens`. The skills, the commands and the eval cases use them.

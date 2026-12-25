@@ -67,10 +67,10 @@ secrets: ## gitleaks over the working tree
 	@command -v gitleaks >/dev/null || { echo "secrets: gitleaks not installed, skipped"; exit 0; }; \
 	gitleaks dir . --no-banner --redact
 
-validate: ## claude plugin validate on the marketplace and on each plugin
+validate: ## claude plugin validate --strict on the marketplace and on each plugin
 	@command -v claude >/dev/null || { echo "validate: claude CLI missing"; exit 1; }
-	claude plugin validate .
-	@for p in plugins/*/; do claude plugin validate "$$p" || exit 1; done
+	claude plugin validate --strict .
+	@for p in plugins/*/; do claude plugin validate --strict "$$p" || exit 1; done
 
 check: lint lint-kit lint-sources type test coverage-files skills-lint pii-scan secrets validate ## The gate before every commit
 
