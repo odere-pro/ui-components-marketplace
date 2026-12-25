@@ -41,9 +41,9 @@ def test_a_line_starts_after_its_newline() -> None:
 
 
 def test_the_nearest_package_wins(bare: Write) -> None:
-    place = "node_modules/@odere-pro/css/package.json"
+    place = "node_modules/@odere-pro/ui-components-kit-css/package.json"
     root = bare({place: package("1.0.0"), f"apps/shop/{place}": package("2.0.0"), "apps/docs/a.astro": ""})
-    found = {name: find("@odere-pro/css", root / "apps" / name) for name in ("shop", "docs")}
+    found = {name: find("@odere-pro/ui-components-kit-css", root / "apps" / name) for name in ("shop", "docs")}
     assert {name: item.version for name, item in found.items() if item} == {"shop": "2.0.0", "docs": "1.0.0"}
 
 
@@ -109,13 +109,13 @@ def test_the_catalog_reads_the_installed_facts(app: Write) -> None:
     button, title = facts.get("Button"), facts.get("PageTitle")
     assert button is not None
     assert title is not None
-    assert (facts.version, sorted(facts.brings_theme)) == ("0.0.0", ["DocLayout", "Frame"])
+    assert (facts.version, sorted(facts.brings_theme)) == ("0.4.0", ["DocLayout", "Frame"])
     assert (button.props["label"].required, button.props["variant"].choices) == (True, ("plain", "chip"))
     assert (title.writes_h1, button.writes_h1, facts.get("Pie")) == (True, False, None)
 
 
 def test_each_file_of_an_app_gives_its_imports_with_a_place(app: Write) -> None:
-    theme = "@odere-pro/css/theme.css"
+    theme = "@odere-pro/ui-components-kit-css/theme.css"
     root = app(
         {"a.css": f'\n@import "{theme}";', "b.ts": f"import '{theme}';", "c.astro": f"---\nimport '{theme}';\n---"}
     )

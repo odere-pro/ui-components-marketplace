@@ -1,6 +1,6 @@
 <script>
-  import Button from '@odere-pro/svelte/Button.svelte';
-  import Dialog from '@odere-pro/svelte/Dialog.svelte';
+  import Button from '@odere-pro/ui-components-kit-svelte/Button.svelte';
+  import Dialog from '@odere-pro/ui-components-kit-svelte/Dialog.svelte';
 
   let order = $state('order-1');
   const remove = () => {

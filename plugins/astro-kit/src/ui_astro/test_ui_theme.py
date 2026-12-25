@@ -14,7 +14,8 @@ pytestmark = pytest.mark.req("AS-03")
 
 SEAL, ON = "--ui-color-seal", "--ui-color-on-seal"
 PAIR = "on-seal on seal"
-PACKAGE = "node_modules/@odere-pro/astro"
+PACKAGE = "node_modules/@odere-pro/ui-components-kit-astro"
+TOKENS = "node_modules/@odere-pro/ui-components-kit-tokens/dist"
 Capture = pytest.CaptureFixture[str]
 
 
@@ -134,7 +135,10 @@ def test_a_wrong_name_is_a_finding(run: Run) -> None:
 
 
 def test_an_import_is_followed_with_its_layer(run: Run) -> None:
-    css = "@import '@odere-pro/css/theme.css';\n@import url('data:text/css,a');\n@import './in.css' layer(tokens);"
+    css = (
+        "@import '@odere-pro/ui-components-kit-css/theme.css';\n@import url('data:text/css,a');\n"
+        "@import './in.css' layer(tokens);"
+    )
     code, out = run(css, {"in.css": f"@import './app.css';\n:root {{ {ON}: #fff }}"})
     assert _ratios(out) == ["5.44", "4.97", "3.56", "4.97"]
     assert code == 1
@@ -152,9 +156,9 @@ def test_an_import_that_is_gone_is_a_finding(run: Run) -> None:
 
 
 def test_the_second_theme_of_the_package_is_found_by_its_export(bare: Write, fixtures: Path, capsys: Capture) -> None:
-    root = bare({"app.css": "@import '@odere-pro/tokens/classic.css' layer(tokens);"})
+    root = bare({"app.css": "@import '@odere-pro/ui-components-kit-tokens/classic.css' layer(tokens);"})
     shutil.copytree(fixtures / "node_modules", root / "node_modules")
-    bare({"node_modules/@odere-pro/tokens/dist/classic.css": f":root:not([data-mode]) {{ {ON}: #fff }}"})
+    bare({f"{TOKENS}/classic.css": f":root:not([data-mode]) {{ {ON}: #fff }}"})
     assert theme.main(["--root", str(root), "--css", "app.css"]) == 1
     assert _ratios(capsys.readouterr().out.splitlines())[0] == "3.56"
 

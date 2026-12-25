@@ -19,7 +19,7 @@ A Claude Code marketplace with 4 plugins for work on user interfaces. Add the ma
 
 ## Status
 
-The 4 plugins are ready. The components are not on npm yet, so `astro-kit` and `svelte-kit` have no package to read until their first release.
+The 4 plugins are ready. The component packages are on npm since version 0.4.0, and `astro-kit` and `svelte-kit` read the facts of the installed version.
 
 ## Install
 
@@ -53,7 +53,7 @@ Updates are off by default for a marketplace that you add. Run `claude plugin ma
 
 ## The components
 
-The components come from npm, for example `@odere-pro/astro` or `@odere-pro/svelte`. Their source and their Storybook are in the repo `odere-pro/ui-components-kit`. Each package holds the facts of its components, and the plugin of the library reads the facts of the version that your app has.
+The components come from npm, for example `@odere-pro/ui-components-kit-astro` or `@odere-pro/ui-components-kit-svelte`. Their source and their Storybook are in the repo `odere-pro/ui-components-kit`. Each package holds the facts of its components, and the plugin of the library reads the facts of the version that your app has.
 
 ## Develop
 

@@ -17,8 +17,8 @@ pytestmark = pytest.mark.req("SS-02")
 
 Capture = pytest.CaptureFixture[str]
 NAMES = ("Button", "Card", "DataTable", "DocLayout", "EmptyState", "Field", "PageTitle", "Part", "Section", "Table")
-IMPORTS = "".join(f"import {name} from '@odere-pro/svelte/{name}.svelte';\n" for name in NAMES)
-IMPORTED = re.compile(r"@odere-pro/svelte/(\w+)\.svelte")
+IMPORTS = "".join(f"import {name} from '@odere-pro/ui-components-kit-svelte/{name}.svelte';\n" for name in NAMES)
+IMPORTED = re.compile(r"@odere-pro/ui-components-kit-svelte/(\w+)\.svelte")
 EXAMPLE = re.compile(r"```svelte\n(.*?)```", re.S)
 
 
@@ -112,8 +112,8 @@ HITS = {
     ],
 }
 SCRIPTS = {
-    "IMPORT": "<script module>\nimport Pie from '@odere-pro/svelte/PieChart.svelte';\n</script>",
-    "NAMED": "<script module>\nimport { Button as B } from '@odere-pro/svelte';\n</script>",
+    "IMPORT": "<script module>\nimport Pie from '@odere-pro/ui-components-kit-svelte/PieChart.svelte';\n</script>",
+    "NAMED": "<script module>\nimport { Button as B } from '@odere-pro/ui-components-kit-svelte';\n</script>",
 }
 MISSES = [
     _grid("<Table {...t} />", ""),
@@ -228,7 +228,7 @@ def test_the_clean_app_has_no_finding(fixtures: Path, capsys: Capture) -> None:
 
 
 def test_the_examples_of_the_facts_give_no_finding(app: Write, fixtures: Path, capsys: Capture) -> None:
-    folder = fixtures / "node_modules/@odere-pro/svelte/dist/facts"
+    folder = fixtures / "node_modules/@odere-pro/ui-components-kit-svelte/dist/facts"
     names = {path.stem for path in folder.glob("*.md")}
     pages = {
         f"src/{path.stem}.svelte": text
@@ -242,21 +242,33 @@ def test_the_examples_of_the_facts_give_no_finding(app: Write, fixtures: Path, c
 
 
 def test_an_import_of_a_package_that_the_app_does_not_name_is_a_fault(app: Write, capsys: Capture) -> None:
-    page = "<script>\nimport { add16 } from '@odere-pro/icons';\nimport '@odere-pro/css/theme.css';\n</script>\n"
-    root = app({"package.json": '{"dependencies": {"@odere-pro/css": "0.0.0"}}', "src/a.svelte": page, "src/b.css": ""})
+    page = (
+        "<script>\nimport { add16 } from '@odere-pro/ui-components-kit-icons';\n"
+        "import '@odere-pro/ui-components-kit-css/theme.css';\n</script>\n"
+    )
+    root = app(
+        {
+            "package.json": '{"dependencies": {"@odere-pro/ui-components-kit-css": "0.4.0"}}',
+            "src/a.svelte": page,
+            "src/b.css": "",
+        }
+    )
     assert audit.main(["--root", str(root)]) == 1
-    fault = "SV-09 src/a.svelte:2 @odere-pro/icons is not in package.json: add it as a dependency of the app"
+    fault = (
+        "SV-09 src/a.svelte:2 @odere-pro/ui-components-kit-icons is not in package.json: add it as "
+        "a dependency of the app"
+    )
     assert capsys.readouterr().out.splitlines()[1:-1] == [fault]
 
 
 def test_a_page_with_no_package_file_above_it_is_not_judged(tmp_path: Path) -> None:
-    page = File("a.svelte", "<script>\nimport { add16 } from '@odere-pro/icons';\n</script>\n")
+    page = File("a.svelte", "<script>\nimport { add16 } from '@odere-pro/ui-components-kit-icons';\n</script>\n")
     assert list(undeclared(tmp_path, page)) == []
 
 
 def test_the_nearest_package_file_names_the_packages_of_a_page(app: Write) -> None:
-    page = "<script>\nimport { add16 } from '@odere-pro/icons';\n</script>\n"
-    own = '{"devDependencies": {"@odere-pro/icons": "0.0.0"}}'
+    page = "<script>\nimport { add16 } from '@odere-pro/ui-components-kit-icons';\n</script>\n"
+    own = '{"devDependencies": {"@odere-pro/ui-components-kit-icons": "0.4.0"}}'
     root = app({"package.json": "{}", "apps/shop/package.json": own, "apps/shop/src/a.svelte": page})
     assert audit.main(["--root", str(root)]) == 0
 
@@ -275,17 +287,17 @@ def test_a_style_in_another_language_is_not_a_pass(run: Run) -> None:
 def test_a_component_that_the_installed_version_does_not_have_is_not_offered(app: Write, capsys: Capture) -> None:
     root = app({"a.svelte": "<progress /><textarea aria-label='x' /><select aria-label='x' /><hr />"})
     (root / "node_modules").unlink()
-    place = "node_modules/@odere-pro/svelte"
+    place = "node_modules/@odere-pro/ui-components-kit-svelte"
     index = "facts of version 1.0.0.\n\n| Card | A block. | `Card.md` |\n"
     app({f"{place}/package.json": '{"version": "1.0.0"}', f"{place}/dist/facts/index.md": index})
     assert audit.main(["--root", str(root)]) == 0
-    assert capsys.readouterr().out.startswith("checked with the facts of @odere-pro/svelte 1.0.0\n")
+    assert capsys.readouterr().out.startswith("checked with the facts of @odere-pro/ui-components-kit-svelte 1.0.0\n")
 
 
 def test_a_version_whose_field_holds_the_options_gets_the_field(app: Write, capsys: Capture) -> None:
     root = app({"a.svelte": "<select aria-label='x' />"})
     (root / "node_modules").unlink()
-    place = "node_modules/@odere-pro/svelte"
+    place = "node_modules/@odere-pro/ui-components-kit-svelte"
     index = "facts of version 1.0.0.\n\n| Field | A field. | `Field.md` |\n"
     field = "# Field\n\n## Props\n\n| Prop | Type | Default |\n| --- | --- | --- |\n| `options` | `list` | optional |\n"
     facts = {f"{place}/dist/facts/index.md": index, f"{place}/dist/facts/Field.md": field}

@@ -27,8 +27,8 @@ Give the error to the props `message` and `invalidLabel` of the part. The text s
 ```svelte
 <script lang="ts">
   import { enhance } from '$app/forms';
-  import Button from '@odere-pro/svelte/Button.svelte';
-  import Field from '@odere-pro/svelte/Field.svelte';
+  import Button from '@odere-pro/ui-components-kit-svelte/Button.svelte';
+  import Field from '@odere-pro/ui-components-kit-svelte/Field.svelte';
   import type { PageProps } from './$types';
 
   const { form }: PageProps = $props();

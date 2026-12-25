@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-SCOPE = "@odere-pro/"
+SCOPE = "@odere-pro/ui-components-kit-"
 SVELTE = f"{SCOPE}svelte"
 FRAMEWORK = "svelte"
 CORE_NAMES = ("svelte", "core", "css", "icons", "markdown", "tokens")

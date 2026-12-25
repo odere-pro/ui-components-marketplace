@@ -12,7 +12,7 @@ pytestmark = pytest.mark.req("AS-02")
 
 Capture = pytest.CaptureFixture[str]
 NAMES = ("DataTable", "FilterBar", "Table")
-IMPORTS = "".join(f"import {name} from '@odere-pro/astro/{name}.astro';\n" for name in NAMES)
+IMPORTS = "".join(f"import {name} from '@odere-pro/ui-components-kit-astro/{name}.astro';\n" for name in NAMES)
 FRONT = f"---\n{IMPORTS}---\n"
 FILTER = '<FilterBar table="orders" label="a" count="{caption}" filters={list} />'
 PAGE = "src/pages/a.astro"

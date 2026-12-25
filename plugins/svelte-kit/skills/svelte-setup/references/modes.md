@@ -20,7 +20,7 @@ The facts file `ModeSwitch.md` holds the props and the needs. The root layout wr
 
 ```svelte
 <script lang="ts">
-  import { mode } from '@odere-pro/core';
+  import { mode } from '@odere-pro/ui-components-kit-core';
 
   const prePaint = `<script>${mode.prePaint}</${'script'}>`;
 </script>
@@ -30,7 +30,7 @@ The facts file `ModeSwitch.md` holds the props and the needs. The root layout wr
 
 - The script sets the saved mode before the page shows. Without it, a page can flash in the wrong mode.
 - Write the end tag in 2 parts, as above. Svelte ends its own script at the first full end tag.
-- The app imports `@odere-pro/core`, so `package.json` of the app must name it.
+- The app imports `@odere-pro/ui-components-kit-core`, so `package.json` of the app must name it.
 
 ## A page that the server does not render
 
@@ -38,7 +38,7 @@ With `ssr = false`, the browser adds the content of `<svelte:head>` later, and a
 
 ```ts
 import type { Handle } from '@sveltejs/kit/hooks';
-import { mode } from '@odere-pro/core';
+import { mode } from '@odere-pro/ui-components-kit-core';
 
 const prePaint = `<script>${mode.prePaint}</script>`;
 

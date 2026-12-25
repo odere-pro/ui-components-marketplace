@@ -51,6 +51,12 @@ def test_only_a_plugin_of_a_component_library_needs_the_other_plugins() -> None:
     assert needs == {"astro-kit": both, "design-principles": [], "storybook-kit": [], "svelte-kit": both}
 
 
+def test_the_plugins_of_the_libraries_share_the_major_and_minor_version() -> None:
+    versions = {entry["name"]: entry["version"] for entry in ENTRIES}
+    astro, svelte = (versions[name].rsplit(".", 1)[0] for name in ("astro-kit", "svelte-kit"))
+    assert astro == svelte
+
+
 TWINS = [
     "__init__",
     "cascade",

@@ -10,11 +10,11 @@ This is `tests/fixtures/shop-clean/src/pages/index.astro` of the plugin. A test 
 
 ```astro
 ---
-import { add16 } from '@odere-pro/icons';
-import Button from '@odere-pro/astro/Button.astro';
-import DataTable from '@odere-pro/astro/DataTable.astro';
-import EmptyState from '@odere-pro/astro/EmptyState.astro';
-import ErrorNote from '@odere-pro/astro/ErrorNote.astro';
+import { add16 } from '@odere-pro/ui-components-kit-icons';
+import Button from '@odere-pro/ui-components-kit-astro/Button.astro';
+import DataTable from '@odere-pro/ui-components-kit-astro/DataTable.astro';
+import EmptyState from '@odere-pro/ui-components-kit-astro/EmptyState.astro';
+import ErrorNote from '@odere-pro/ui-components-kit-astro/ErrorNote.astro';
 import App from '../layouts/App.astro';
 
 const orders = [

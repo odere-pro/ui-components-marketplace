@@ -60,7 +60,7 @@ CASES: dict[str, tuple[str, list[str]]] = {
 def test_the_value_is_the_value_that_chromium_computes(name: str, fixtures: Path) -> None:
     css, wanted = CASES[name]
     styles = Styles(fixtures)
-    theme = load(fixtures / "node_modules/@odere-pro/astro/dist/facts/theme.json")
+    theme = load(fixtures / "node_modules/@odere-pro/ui-components-kit-astro/dist/facts/theme.json")
     styles.add(theme.css(), "theme.json")
     styles.add(css, "app.css")
     cascade = Cascade(styles, [ON])

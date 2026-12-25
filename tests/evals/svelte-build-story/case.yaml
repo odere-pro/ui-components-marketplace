@@ -31,7 +31,7 @@ graders:
     target:
       source: 'file'
       path: 'src/lib/StoreLine.svelte'
-    pattern: '@odere-pro/svelte/Badge\.svelte'
+    pattern: '@odere-pro/ui-components-kit-svelte/Badge\.svelte'
   - name: 'story-names-the-component'
     type: 'regex'
     target:

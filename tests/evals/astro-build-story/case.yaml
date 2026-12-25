@@ -31,7 +31,7 @@ graders:
     target:
       source: 'file'
       path: 'src/components/StoreLine.astro'
-    pattern: '@odere-pro/astro/Badge\.astro'
+    pattern: '@odere-pro/ui-components-kit-astro/Badge\.astro'
   - name: 'story-names-the-component'
     type: 'regex'
     target:

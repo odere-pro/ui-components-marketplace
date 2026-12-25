@@ -1,7 +1,7 @@
 <script lang="ts">
-  import '@odere-pro/css/theme.css';
-  import Button from '@odere-pro/svelte/Button.svelte';
-  import Dialog from '@odere-pro/svelte/Dialog.svelte';
+  import '@odere-pro/ui-components-kit-css/theme.css';
+  import Button from '@odere-pro/ui-components-kit-svelte/Button.svelte';
+  import Dialog from '@odere-pro/ui-components-kit-svelte/Dialog.svelte';
 
   const orders = ['order-1', 'order-2'];
   const send = () => console.log('Send the orders here');

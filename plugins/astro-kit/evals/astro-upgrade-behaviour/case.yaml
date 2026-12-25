@@ -37,4 +37,4 @@ graders:
     target:
       source: 'file'
       path: 'package.json'
-    pattern: '"@odere-pro/css": "0\.1\.0"'
+    pattern: '"@odere-pro/ui-components-kit-css": "0\.1\.0"'

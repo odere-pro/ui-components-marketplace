@@ -40,7 +40,7 @@ graders:
     target:
       source: 'file'
       path: 'src/routes/+layout.svelte'
-    pattern: '@odere-pro/css/theme\.css|@odere-pro/svelte/(?:Frame|DocLayout)\.svelte'
+    pattern: '@odere-pro/ui-components-kit-css/theme\.css|@odere-pro/ui-components-kit-svelte/(?:Frame|DocLayout)\.svelte'
   - name: 'layout-has-the-switch'
     type: 'regex'
     target:

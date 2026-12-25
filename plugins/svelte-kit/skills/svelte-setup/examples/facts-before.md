@@ -9,10 +9,10 @@ timestamp: 2026-12-25T13:30:00Z
 An app with 3 faults. A test runs this command from the plugin folder and compares the output with this page.
 
 ```text
-packages: core 0.0.0, css 0.0.0, icons 0.0.0, markdown 0.0.0, svelte 0.0.0, tokens 0.0.0
+packages: core 0.4.0, css 0.4.0, icons 0.4.0, markdown 0.4.0, svelte 0.4.0, tokens 0.4.0
 framework: svelte 5.63.0, kit 3.7.0
 mismatch: none
-facts: ../node_modules/@odere-pro/svelte/dist/facts/index.md
+facts: ../node_modules/@odere-pro/ui-components-kit-svelte/dist/facts/index.md
 theme: 2 imports (src/routes/+layout.svelte:2, src/routes/+page.svelte:2)
 theme from a layout component: none
 page: src/app.html:2 lang none, data-mode "dark", pre-paint script no

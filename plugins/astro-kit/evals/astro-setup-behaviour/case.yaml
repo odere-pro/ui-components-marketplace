@@ -40,7 +40,7 @@ graders:
     target:
       source: 'file'
       path: 'src/layouts/App.astro'
-    pattern: '@odere-pro/css/theme\.css|@odere-pro/astro/(?:Frame|DocLayout)\.astro'
+    pattern: '@odere-pro/ui-components-kit-css/theme\.css|@odere-pro/ui-components-kit-astro/(?:Frame|DocLayout)\.astro'
   - name: 'layout-has-the-switch'
     type: 'regex'
     target:

@@ -23,7 +23,7 @@ An agent that builds a page does not know the props of the components. It guesse
 Option 3.
 
 - This repo holds the marketplace `ui-components-kit` and its plugins. It has one gate, `make check`.
-- The build of `@odere-pro/astro` writes `dist/facts/`: an index, a file for each component, a file for each pattern, and the theme. A skill of `astro-kit` reads them from the installed package.
+- The build of `@odere-pro/ui-components-kit-astro` writes `dist/facts/`: an index, a file for each component, a file for each pattern, and the theme. A skill of `astro-kit` reads them from the installed package.
 - `design-principles` and `storybook-kit` do not need the components.
 - `storybook-kit` moves here from `agentic-dev-kit`, because it is work on a user interface.
 - The lints of `agentic-dev-kit` check this repo from a clone next to it. This repo holds no copy of them.

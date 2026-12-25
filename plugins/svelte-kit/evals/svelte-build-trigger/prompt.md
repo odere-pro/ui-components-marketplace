@@ -5,4 +5,4 @@ tags: [trigger]
 runs: 1
 ---
 
-Which @odere-pro/svelte component do I use to ask the user before a delete, and with which props?
+Which @odere-pro/ui-components-kit-svelte component do I use to ask the user before a delete, and with which props?

@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { arrowUndo16 } from '@odere-pro/icons';
-  import Button from '@odere-pro/svelte/Button.svelte';
-  import DataTable from '@odere-pro/svelte/DataTable.svelte';
-  import Dialog from '@odere-pro/svelte/Dialog.svelte';
-  import FilterBar from '@odere-pro/svelte/FilterBar.svelte';
-  import Toast from '@odere-pro/svelte/Toast.svelte';
+  import { arrowUndo16 } from '@odere-pro/ui-components-kit-icons';
+  import Button from '@odere-pro/ui-components-kit-svelte/Button.svelte';
+  import DataTable from '@odere-pro/ui-components-kit-svelte/DataTable.svelte';
+  import Dialog from '@odere-pro/ui-components-kit-svelte/Dialog.svelte';
+  import FilterBar from '@odere-pro/ui-components-kit-svelte/FilterBar.svelte';
+  import Toast from '@odere-pro/ui-components-kit-svelte/Toast.svelte';
 
   const stores = `store,result
 Harbour,Open

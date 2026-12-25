@@ -2,11 +2,11 @@
   import '../styles/theme.css';
   import { resolve } from '$app/paths';
   import { page } from '$app/state';
-  import { mode } from '@odere-pro/core';
-  import AppNav from '@odere-pro/svelte/AppNav.svelte';
-  import Frame from '@odere-pro/svelte/Frame.svelte';
-  import ModeSwitch from '@odere-pro/svelte/ModeSwitch.svelte';
-  import PageTitle from '@odere-pro/svelte/PageTitle.svelte';
+  import { mode } from '@odere-pro/ui-components-kit-core';
+  import AppNav from '@odere-pro/ui-components-kit-svelte/AppNav.svelte';
+  import Frame from '@odere-pro/ui-components-kit-svelte/Frame.svelte';
+  import ModeSwitch from '@odere-pro/ui-components-kit-svelte/ModeSwitch.svelte';
+  import PageTitle from '@odere-pro/ui-components-kit-svelte/PageTitle.svelte';
 
   const { children } = $props();
   const prePaint = `<script>${mode.prePaint}</${'script'}>`;

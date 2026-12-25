@@ -37,5 +37,5 @@ Bottom line: an event changes `$state`, and the props of the other parts follow 
 - To keep a part open after a wrong value, call `event.preventDefault()`. The table "Events" says which events allow it. Call it before the first `await`.
 - An event bubbles. If 1 element holds 20 cards, put 1 listener on each card and give it the order: `onopen={() => open(order)}`.
 - A text of a user or an agent goes into the page as `{text}`, never with `{@html}`.
-- A script that must open a part calls the function of `@odere-pro/core` that the heading "Needs" names. Get the element with `{@attach}`.
+- A script that must open a part calls the function of `@odere-pro/ui-components-kit-core` that the heading "Needs" names. Get the element with `{@attach}`.
 - Keep the state of 1 user in the component. A `$state` in a `.svelte.ts` module lives on the server too, and all users share it there.

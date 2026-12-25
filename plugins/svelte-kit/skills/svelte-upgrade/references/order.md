@@ -12,9 +12,9 @@ Bottom line: the difference of the 2 facts folders is the proof of what changed.
 
 | Source | How to read it | What it gives |
 |---|---|---|
-| The registry | `npm view @odere-pro/svelte versions` | The versions that exist |
+| The registry | `npm view @odere-pro/ui-components-kit-svelte versions` | The versions that exist |
 | The changelog | `CHANGELOG.md` in the package folder, if the package holds it | The reason for each change |
-| The repository | `npm view @odere-pro/svelte repository` gives its place | The changelog, when the package does not hold it |
+| The repository | `npm view @odere-pro/ui-components-kit-svelte repository` gives its place | The changelog, when the package does not hold it |
 | The facts | `diff -r <old facts> <new facts>` | Each changed prop, snippet, event and variable |
 
 If you find no changelog, say so. Then use the difference of the facts.

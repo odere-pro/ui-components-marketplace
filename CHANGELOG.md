@@ -10,6 +10,17 @@ This file lists the changes of each plugin release. The owner sets the tags.
 
 ## Not released
 
+### astro-kit 0.4.0: the new names of the packages
+
+- The packages have new names: `@odere-pro/ui-components-kit-astro`, and the same form for `css`, `core`, `icons`, `markdown` and `tokens`. The skills, the commands and the eval cases use them.
+- An app with the old names must change its imports and its `package.json`. The commands do not find the old packages.
+- The major and minor number is now the number of the packages.
+- The test apps and the examples use the facts of version 0.4.0, the first version on npm. The eval cases have the new version number too, and no model has run them since.
+
+### svelte-kit 0.4.0: the new names of the packages
+
+- The same change for `@odere-pro/ui-components-kit-svelte`.
+
 ### svelte-kit 0.1.1: the first eval run with a model
 
 - `plugins/svelte-kit/docs/svelte-evals.md` has the results, the cost and the limits. No skill changed.
@@ -17,7 +28,7 @@ This file lists the changes of each plugin release. The owner sets the tags.
 
 ### svelte-kit 0.1.0: the components in a Svelte or SvelteKit app
 
-- 8 skills: `svelte-setup`, `svelte-build`, `svelte-compose`, `svelte-theme`, `svelte-review`, `svelte-test`, `svelte-debug` and `svelte-upgrade`. They read the facts of the installed `@odere-pro/svelte`.
+- 8 skills: `svelte-setup`, `svelte-build`, `svelte-compose`, `svelte-theme`, `svelte-review`, `svelte-test`, `svelte-debug` and `svelte-upgrade`. They read the facts of the installed `@odere-pro/ui-components-kit-svelte`.
 - `svelte-review` is the counterpart of `astro-check`. The name `svelte-check` belongs to the type check of the Svelte tools.
 - 3 commands: `facts`, `audit` and `theme`. The rules `SV-01` to `SV-11` are the counterparts of `AK-01` to `AK-11`.
 - 3 rules are new. They find what fails with a green build:

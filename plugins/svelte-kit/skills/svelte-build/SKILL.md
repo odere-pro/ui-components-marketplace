@@ -1,6 +1,6 @@
 ---
 name: svelte-build
-description: "Pick the @odere-pro/svelte component for 1 need on a page and write it with its real props, snippets and events, with the empty, error, loading and long-text states. Use when asked to add or change 1 part of a page in a Svelte or SvelteKit app that uses @odere-pro, such as a button, a form, a select, a file upload, a menu, a table or a dialog, or when asked which @odere-pro component or prop to use. For a whole screen, use svelte-compose."
+description: "Pick the @odere-pro/ui-components-kit-svelte component for 1 need on a page and write it with its real props, snippets and events, with the empty, error, loading and long-text states. Use when asked to add or change 1 part of a page in a Svelte or SvelteKit app that uses @odere-pro, such as a button, a form, a select, a file upload, a menu, a table or a dialog, or when asked which @odere-pro component or prop to use. For a whole screen, use svelte-compose."
 allowed-tools: Read, Glob, Grep, Edit, Write, Bash(PYTHONPATH=* python3 -m ui_svelte.facts*), Bash(PYTHONPATH=* python3 -m ui_svelte.audit*)
 ---
 

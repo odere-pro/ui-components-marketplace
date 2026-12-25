@@ -1,10 +1,10 @@
 ---
-import { arrowUndo16 } from '@odere-pro/icons';
-import Button from '@odere-pro/astro/Button.astro';
-import DataTable from '@odere-pro/astro/DataTable.astro';
-import Dialog from '@odere-pro/astro/Dialog.astro';
-import FilterBar from '@odere-pro/astro/FilterBar.astro';
-import Toast from '@odere-pro/astro/Toast.astro';
+import { arrowUndo16 } from '@odere-pro/ui-components-kit-icons';
+import Button from '@odere-pro/ui-components-kit-astro/Button.astro';
+import DataTable from '@odere-pro/ui-components-kit-astro/DataTable.astro';
+import Dialog from '@odere-pro/ui-components-kit-astro/Dialog.astro';
+import FilterBar from '@odere-pro/ui-components-kit-astro/FilterBar.astro';
+import Toast from '@odere-pro/ui-components-kit-astro/Toast.astro';
 import App from '../layouts/App.astro';
 
 const stores = `store,result
@@ -50,7 +50,7 @@ const filters = [
 </style>
 
 <script>
-  import { toastMessages } from '@odere-pro/core';
+  import { toastMessages } from '@odere-pro/ui-components-kit-core';
 
   const send = async (archived: boolean) => {
     console.log('Send the new state to the server here', archived);

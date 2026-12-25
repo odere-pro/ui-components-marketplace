@@ -202,8 +202,8 @@ def props(file: File, facts: Catalog) -> Iterator[Finding]:
 
 def unknown_component(file: File, facts: Catalog) -> Iterator[Finding]:
     for item in file.imports:
-        name = item.path.removeprefix("@odere-pro/svelte/").removesuffix(".svelte")
-        if item.path == f"@odere-pro/svelte/{name}.svelte" and name not in facts.names:
+        name = item.path.removeprefix("@odere-pro/ui-components-kit-svelte/").removesuffix(".svelte")
+        if item.path == f"@odere-pro/ui-components-kit-svelte/{name}.svelte" and name not in facts.names:
             yield at("SV-08", file, item.offset, f"{name} is not a component of the installed version")
         for word in WORD.findall(item.names) if item.path == SVELTE else ():
             if word in facts.names:
