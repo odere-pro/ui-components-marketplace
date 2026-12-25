@@ -60,5 +60,5 @@ The cases are in `evals/`. [docs/svelte-evals.md](docs/svelte-evals.md) says wha
 
 ## Limits
 
-- The packages are not on npm yet. The plugin was tested with a packed build of version 0.0.0.
+- The plugin needs version 0.4.0 or newer of the packages. The tests use the facts of version 0.4.0 from npm.
 - `audit` reads text. It does not open a page.

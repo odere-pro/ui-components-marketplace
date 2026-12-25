@@ -19,7 +19,7 @@ A Claude Code marketplace with 4 plugins for work on user interfaces. Add the ma
 
 ## Status
 
-The 4 plugins are ready. The components are not on npm yet, so `astro-kit` and `svelte-kit` have no package to read until their first release.
+The 4 plugins are ready. The component packages are on npm since version 0.4.0, and `astro-kit` and `svelte-kit` read the facts of the installed version.
 
 ## Install
 

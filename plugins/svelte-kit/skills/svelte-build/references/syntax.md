@@ -21,7 +21,7 @@ Bottom line: the build and the browser show no error for a wrong snippet, event 
 | A text with a place, such as `{total}` | `count={'{shown} of {total}'}` | `count="{shown} of {total}"`: the page answers with error 500 |
 | An icon from `@odere-pro/ui-components-kit-icons` | `{@html add16}` in the snippet | A text: the user sees the code of the icon |
 
-A browser gave each result of the last column, with Svelte 5.63.0 and version 0.0.0 of the library.
+A browser gave each result of the last column, with Svelte 5.63.0 and version 0.4.0 of the library.
 
 ## The style of a class
 

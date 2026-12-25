@@ -248,7 +248,7 @@ def test_an_import_of_a_package_that_the_app_does_not_name_is_a_fault(app: Write
     )
     root = app(
         {
-            "package.json": '{"dependencies": {"@odere-pro/ui-components-kit-css": "0.0.0"}}',
+            "package.json": '{"dependencies": {"@odere-pro/ui-components-kit-css": "0.4.0"}}',
             "src/a.svelte": page,
             "src/b.css": "",
         }
@@ -268,7 +268,7 @@ def test_a_page_with_no_package_file_above_it_is_not_judged(tmp_path: Path) -> N
 
 def test_the_nearest_package_file_names_the_packages_of_a_page(app: Write) -> None:
     page = "<script>\nimport { add16 } from '@odere-pro/ui-components-kit-icons';\n</script>\n"
-    own = '{"devDependencies": {"@odere-pro/ui-components-kit-icons": "0.0.0"}}'
+    own = '{"devDependencies": {"@odere-pro/ui-components-kit-icons": "0.4.0"}}'
     root = app({"package.json": "{}", "apps/shop/package.json": own, "apps/shop/src/a.svelte": page})
     assert audit.main(["--root", str(root)]) == 0
 

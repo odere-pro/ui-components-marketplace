@@ -16,6 +16,6 @@ timestamp: 2026-12-25T13:30:00Z
 | `audit` counts the `h1` and the `seal` in 1 file, not in the layout and the page together | It must follow each layout. The skill asks the model until then | owner |
 | `theme` does not judge `prefers-contrast` and `min-width` | It reports them as `TH-03`. Each one doubles the states of the table | owner |
 | No rule finds a form with no `{#key}` in a route with a parameter | An old value in a field can be the intent. The skill asks the model until then | owner |
-| No gate builds `shop-clean` with the real packages | The packages are not on npm yet. A build in the gate also needs Node.js | owner |
-| The fixture facts are of version 0.0.0 | Run `make facts` after the first release, and read each test that changes | owner |
+| No gate builds `shop-clean` with the real packages | The packages are on npm since version 0.4.0, but a build in the gate needs Node.js and the network | owner |
+| The fixture facts are of version 0.4.0 | Run `make facts` after the first release, and read each test that changes | owner |
 | No eval case has run with a model | A run costs money, so the owner says yes first | owner |

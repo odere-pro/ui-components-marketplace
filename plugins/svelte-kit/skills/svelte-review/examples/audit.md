@@ -9,7 +9,7 @@ timestamp: 2026-12-25T13:30:00Z
 The review of an app with 11 faults. A test runs this command from the plugin folder and compares the output with this page.
 
 ```text
-checked with the facts of @odere-pro/ui-components-kit-svelte 0.0.0
+checked with the facts of @odere-pro/ui-components-kit-svelte 0.4.0
 SV-05 src/routes/+page.svelte:11 <h3> gives an h3 after an h1
 SV-01 src/routes/+page.svelte:12 <table> is plain HTML: use Table or DataTable
 SV-01 src/routes/+page.svelte:15 <button> is plain HTML: use Button

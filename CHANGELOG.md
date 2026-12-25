@@ -15,6 +15,7 @@ This file lists the changes of each plugin release. The owner sets the tags.
 - The packages have new names: `@odere-pro/ui-components-kit-astro`, and the same form for `css`, `core`, `icons`, `markdown` and `tokens`. The skills, the commands and the eval cases use them.
 - An app with the old names must change its imports and its `package.json`. The commands do not find the old packages.
 - The major and minor number is now the number of the packages.
+- The test apps and the examples use the facts of version 0.4.0, the first version on npm. The eval cases have the new version number too, and no model has run them since.
 
 ### svelte-kit 0.4.0: the new names of the packages
 

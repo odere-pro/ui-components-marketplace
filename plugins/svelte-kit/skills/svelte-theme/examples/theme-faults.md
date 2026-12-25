@@ -9,7 +9,7 @@ timestamp: 2026-12-25T13:30:00Z
 A theme with 4 faults. A test runs this command from the plugin folder and compares the output with this page.
 
 ```text
-theme of @odere-pro/ui-components-kit-svelte 0.0.0, with src/styles/theme.css
+theme of @odere-pro/ui-components-kit-svelte 0.4.0, with src/styles/theme.css
 changed: --ui-color-muted, --ui-color-on-seal, --ui-color-seal
 need | system dark | system light | data-mode dark | data-mode light | pair
  4.5 |       16.44 |        17.65 |          16.44 |           17.65 | text on page

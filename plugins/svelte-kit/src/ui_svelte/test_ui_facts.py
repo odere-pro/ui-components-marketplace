@@ -36,7 +36,7 @@ def _part(imports: str, body: str = "") -> str:
 def test_a_clean_app_prints_its_facts_and_exits_zero(fixtures: Path, capsys: Capture) -> None:
     assert facts.main([str(fixtures / "shop-clean")]) == 0
     assert capsys.readouterr().out.splitlines() == [
-        "packages: core 0.0.0, css 0.0.0, icons 0.0.0, markdown 0.0.0, svelte 0.0.0, tokens 0.0.0",
+        "packages: core 0.4.0, css 0.4.0, icons 0.4.0, markdown 0.4.0, svelte 0.4.0, tokens 0.4.0",
         "framework: svelte 5.63.0, kit 3.7.0",
         "mismatch: none",
         "facts: ../node_modules/@odere-pro/ui-components-kit-svelte/dist/facts/index.md",
