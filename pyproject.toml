@@ -35,7 +35,7 @@ select = ["E", "F", "I", "B", "UP", "SIM", "S", "RUF", "C901", "BLE001"]
 max-complexity = 10
 
 [tool.ruff.lint.isort]
-known-first-party = ["devkit_storybook", "ui_astro", "ui_principles"]
+known-first-party = ["devkit_storybook", "ui_astro", "ui_principles", "ui_svelte"]
 
 [tool.ruff.lint.per-file-ignores]
 "**/test_*.py" = ["S101", "S105", "S106", "S603", "S607"]
@@ -48,7 +48,7 @@ strict = true
 python_version = "3.12"
 files = ["plugins", "tests"]
 explicit_package_bases = true
-mypy_path = ["plugins/astro-kit/src", "plugins/design-principles/src", "plugins/storybook-kit/src"]
+mypy_path = ["plugins/astro-kit/src", "plugins/design-principles/src", "plugins/storybook-kit/src", "plugins/svelte-kit/src"]
 exclude = ["/evals/", "/fixtures/"]
 
 [tool.pytest.ini_options]
@@ -56,7 +56,7 @@ testpaths = ["plugins", "tests"]
 norecursedirs = [".*", "build", "dist", "node_modules", "__pycache__", "evals", "fixtures"]
 python_files = ["test_*.py"]
 addopts = "--strict-markers -p no:cacheprovider --import-mode=importlib"
-pythonpath = ["plugins/astro-kit/src", "plugins/design-principles/src", "plugins/storybook-kit/src"]
+pythonpath = ["plugins/astro-kit/src", "plugins/design-principles/src", "plugins/storybook-kit/src", "plugins/svelte-kit/src"]
 markers = ["req(id): the requirement id this test verifies"]
 
 [tool.coverage.run]

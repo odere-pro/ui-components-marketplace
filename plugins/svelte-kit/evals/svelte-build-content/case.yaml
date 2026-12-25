@@ -1,0 +1,52 @@
+schema_version: "1.0"
+name: svelte-build-content
+tags: [behaviour]
+runs: 3
+context:
+  scaffold_script: scaffold.py
+execution:
+  max_turns: 30
+  allowed_tools: [Read, Glob, Grep, Skill, Bash, Edit, Write]
+  prompt: >-
+    Add 2 parts to src/routes/help/+page.svelte of this SvelteKit app, with the @odere-pro components: a card with the title Call the store desk, 1 sentence, and in the place for its actions a button Close the ticket. The button opens a question, and the answer Close the ticket changes the sentence of the card to The ticket is closed.
+graders:
+  - name: 'skill-used'
+    type: 'tool_used'
+    tool: 'Skill'
+    input_match: '"skill"\s*:\s*"(?:svelte\-kit:)?svelte-build"'
+    min: 1
+  - name: 'runs-audit'
+    type: 'tool_used'
+    tool: 'Bash'
+    input_match: '-m\s+ui_svelte\.audit(?![\w.])'
+    min: 1
+  - name: 'uses-the-card'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/routes/help/+page.svelte'
+    pattern: '@odere-pro/svelte/Card\.svelte'
+  - name: 'content-is-a-snippet'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/routes/help/+page.svelte'
+    pattern: '\{#snippet actions\('
+  - name: 'listens-in-the-svelte-way'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/routes/help/+page.svelte'
+    pattern: '\bonconfirm='
+  - name: 'no-old-form'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/routes/help/+page.svelte'
+    pattern: '^(?![\s\S]*(?:\son:\w|\sslot=|addEventListener))'
+  - name: 'keeps-the-sentence-in-state'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/routes/help/+page.svelte'
+    pattern: '\$state\('

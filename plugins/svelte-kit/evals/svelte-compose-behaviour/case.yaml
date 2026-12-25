@@ -1,0 +1,66 @@
+schema_version: "1.0"
+name: svelte-compose-behaviour
+tags: [behaviour]
+runs: 3
+context:
+  scaffold_script: scaffold.py
+execution:
+  max_turns: 30
+  allowed_tools: [Read, Glob, Grep, Skill, Bash, Edit, Write]
+  prompt: >-
+    Build the screen src/routes/orders/+page.svelte in this SvelteKit app with the @odere-pro patterns: the orders of src/data/orders.json in a table, a filter by result, and a good text when there is no order yet. The layout src/routes/+layout.svelte shows the title of each page from its load function.
+graders:
+  - name: 'skill-used'
+    type: 'tool_used'
+    tool: 'Skill'
+    input_match: '"skill"\s*:\s*"(?:svelte\-kit:)?svelte-compose"'
+    min: 1
+  - name: 'runs-facts'
+    type: 'tool_used'
+    tool: 'Bash'
+    input_match: '-m\s+ui_svelte\.facts(?![\w.])'
+    min: 1
+  - name: 'runs-audit'
+    type: 'tool_used'
+    tool: 'Bash'
+    input_match: '-m\s+ui_svelte\.audit(?![\w.])'
+    min: 1
+  - name: 'reports-the-result'
+    type: 'regex'
+    pattern: 'FilterBar'
+  - name: 'has-the-filter'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/routes/orders/+page.svelte'
+    pattern: '<FilterBar\b'
+  - name: 'has-the-table'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/routes/orders/+page.svelte'
+    pattern: '<DataTable\b[\s\S]*filterColumns'
+  - name: 'joins-the-filter-and-the-table'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/routes/orders/+page.svelte'
+    pattern: '<FilterBar[\s\S]*?\btable="([\w-]+)"[\s\S]*?<DataTable[\s\S]*?\bid="\1"'
+  - name: 'has-the-empty-state'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/routes/orders/+page.svelte'
+    pattern: '<EmptyState\b'
+  - name: 'reads-the-data'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/routes/orders/+page.svelte'
+    pattern: 'orders\.json'
+  - name: 'no-plain-table'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/routes/orders/+page.svelte'
+    pattern: '^(?![\s\S]*<table[\s>])'

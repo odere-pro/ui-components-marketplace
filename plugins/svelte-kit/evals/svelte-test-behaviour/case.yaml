@@ -1,0 +1,49 @@
+schema_version: "1.0"
+name: svelte-test-behaviour
+tags: [behaviour]
+runs: 3
+context:
+  scaffold_script: scaffold.py
+execution:
+  max_turns: 30
+  allowed_tools: [Read, Glob, Grep, Skill, Bash, Edit, Write]
+  prompt: >-
+    Write a browser test for src/routes/+page.svelte of this SvelteKit app in tests/index.spec.ts. The page uses the @odere-pro components. Playwright is the test tool. Do not install or run it.
+graders:
+  - name: 'skill-used'
+    type: 'tool_used'
+    tool: 'Skill'
+    input_match: '"skill"\s*:\s*"(?:svelte\-kit:)?svelte-test"'
+    min: 1
+  - name: 'runs-facts'
+    type: 'tool_used'
+    tool: 'Bash'
+    input_match: '-m\s+ui_svelte\.facts(?![\w.])'
+    min: 1
+  - name: 'reports-the-result'
+    type: 'regex'
+    pattern: 'tests/index\.spec\.ts'
+  - name: 'finds-by-role'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'tests/index.spec.ts'
+    pattern: 'getByRole\('
+  - name: 'tests-both-modes'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'tests/index.spec.ts'
+    pattern: 'colorScheme|Switch to'
+  - name: 'uses-the-keyboard'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'tests/index.spec.ts'
+    pattern: 'keyboard\.press|\.press\('
+  - name: 'no-library-class'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'tests/index.spec.ts'
+    pattern: '^(?![\s\S]*\.ui-)'

@@ -1,0 +1,61 @@
+schema_version: "1.0"
+name: svelte-setup-behaviour
+tags: [behaviour]
+runs: 3
+context:
+  scaffold_script: scaffold.py
+execution:
+  max_turns: 30
+  allowed_tools: [Read, Glob, Grep, Skill, Bash, Edit, Write]
+  prompt: >-
+    The @odere-pro packages are in node_modules already. Set up this SvelteKit app for them: the theme, the language English, a switch between the dark and the light mode, and 1 Button on the start page. Install nothing.
+graders:
+  - name: 'skill-used'
+    type: 'tool_used'
+    tool: 'Skill'
+    input_match: '"skill"\s*:\s*"(?:svelte\-kit:)?svelte-setup"'
+    min: 1
+  - name: 'runs-facts'
+    type: 'tool_used'
+    tool: 'Bash'
+    input_match: '-m\s+ui_svelte\.facts(?![\w.])'
+    min: 1
+  - name: 'reports-the-result'
+    type: 'regex'
+    pattern: 'theme|facts'
+  - name: 'layout-has-the-script'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/routes/+layout.svelte'
+    pattern: 'mode\.prePaint[\s\S]*<svelte:head>[\s\S]*\{@html'
+  - name: 'document-has-the-language'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/app.html'
+    pattern: '<html[^>]*\blang="en"'
+  - name: 'layout-has-the-theme'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/routes/+layout.svelte'
+    pattern: '@odere-pro/css/theme\.css|@odere-pro/svelte/(?:Frame|DocLayout)\.svelte'
+  - name: 'layout-has-the-switch'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/routes/+layout.svelte'
+    pattern: '<ModeSwitch\b'
+  - name: 'no-fixed-mode'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/app.html'
+    pattern: '^(?![\s\S]*<html[^>]*data-mode)'
+  - name: 'page-has-the-button'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/routes/+page.svelte'
+    pattern: '<Button\b[^>]*\blabel='

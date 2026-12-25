@@ -1,0 +1,15 @@
+:root {
+  --brand: #6f8cff;
+  --ui-color-seal: var(--brand);
+  --ui-color-focus: var(--brand);
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-mode]) {
+    --brand: #2b46c8;
+  }
+}
+
+[data-mode='light'] {
+  --brand: #2b46c8;
+}

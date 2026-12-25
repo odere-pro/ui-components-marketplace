@@ -1,0 +1,5 @@
+[
+  { "order": "order-1", "result": "Pass", "minutes": 12 },
+  { "order": "order-2", "result": "Fail", "minutes": 31 },
+  { "order": "order-3", "result": "Pass", "minutes": 9 }
+]

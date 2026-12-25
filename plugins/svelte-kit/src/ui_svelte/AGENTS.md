@@ -1,0 +1,66 @@
+---
+description: "Checks of a Svelte or SvelteKit app that uses the @odere-pro components: the commands facts, audit and theme."
+tags: [agents, ui_svelte]
+timestamp: 2026-12-25T13:30:00Z
+---
+
+# ui_svelte
+
+**Bottom line:** This package has three commands: `facts`, `audit` and `theme`. Each one reads files only, prints plain text and exits 0 on pass, 1 on a finding and 2 on bad input.
+
+## Why
+
+The facts of a component live in its npm package, because each app can have another version. The code holds no list of props. It reads them from the installed facts and compares the app with them.
+
+## How
+
+| File | What it holds |
+|---|---|
+| `files.py` | `tree`: the files of the app without build folders and packages. `read`, `Lines`, `Place`, and `BadInput` for exit 2 |
+| `packages.py` | `find`, `copies`, `mismatches` and `facts_folder`: the packages as Node.js resolves them, from the app folder up, and through the links of pnpm |
+| `scan.py` | `close` and `blank`: the end of a string, a template, a comment or a bracket in script code |
+| `markup.py` | `page`: the tags, the snippets and the code of a `.svelte` or `.html` file. Each tag has its attributes, classes, parents and block |
+| `imports.py` | The imports of a script, a style and a page, and the local name of each component |
+| `css.py` | `sheet`: the declarations of a CSS text, each with its selectors, conditions and layer |
+| `colour_names.py` | The 148 colour names of CSS |
+| `colour.py` | `parse`, `over`, `contrast` and `shown`. `shown` cuts to 2 decimals, so 4.499 does not show as 4.50 |
+| `states.py` | The 6 states of a page: the system in dark or light, and `data-mode` under each one. A rule gives yes, no or not known |
+| `cascade.py` | `Styles` and `Cascade`: the value of a variable in 1 state, by importance, layer, weight and order |
+| `theme_data.py` | `load`: the variables, the pairs and the needed ratios of `theme.json` |
+| `theme.py` | The command `theme`, with the codes `TH-01` to `TH-06` |
+| `catalog.py` | `catalog`: the components of the installed facts, with their props, values, snippets, events and heading level |
+| `app.py` | `load` and `pages`: the files of the app with their imports, the document of the app, and the script of the mode |
+| `facts.py` | The command `facts` |
+| `rule.py` | `Finding` and `at` |
+| `rules_markup.py` | The rules `SV-01` and `SV-04` to `SV-08` for the markup |
+| `rules_style.py` | The rules `SV-02`, `SV-03`, `SV-04` and `SV-10` for the styles |
+| `rules_svelte.py` | The rules `SV-12`, `SV-13` and `SV-14`: what Svelte drops with no error, or stops at only when the page runs |
+| `rules_app.py` | The rule `SV-11`: a FilterBar whose table is not in the app. It reads each page, also with `--file`. A table whose `id` comes from code can be any table, so the rule then finds nothing |
+| `rules_package.py` | The rule `SV-09`: an import of a package that the nearest `package.json` does not name |
+| `audit.py` | The command `audit` |
+
+- **Requirements:** `SS-01` facts, `SS-02` audit, `SS-03` theme, `SS-04` text readers, `SS-05` colours, `SS-06` cascade, `SS-07` the rules for Svelte, `SS-10` the examples of the skills.
+- **Twin modules:** 13 modules are the same as in the Astro plugin, except for the names. The list `TWINS` in `tests/test_marketplace.py` names them, and a test compares them. Change both copies in 1 change.
+- **No facts:** the commands `audit` and `facts` exit 1. Nothing was checked, so it is not a pass.
+- **Not read:** a `<style lang="scss">` block gets a line `not read` and exit 1.
+- **Not known is not a pass:** `theme` prints `?` for a ratio that it cannot compute, and a finding with the reason.
+- **Two light modes:** the table of `theme` has 4 columns. `TH-05` compares all 6 states.
+- **The document:** `src/app.html` of SvelteKit or `index.html` of Vite. A `data-mode` with a place such as `%mode%` is not fixed, because a hook writes it.
+- **The theme and the layouts:** 2 root layouts can each import the theme, because a page has only 1 of them. A second import below a layout with the theme is a finding.
+- **The script of the mode:** it counts in `<svelte:head>`, in a hook with `transformPageChunk`, and as a script of the document.
+- **A snippet is no condition:** `{#if}`, `{#each}`, `{#key}` and `{#await}` give a tag a block, and `{#snippet}` does not. So 2 seals in 2 snippets are a finding.
+- **A binding that the library allows:** `SV-13` finds a `bind:` only when the facts file of the part does not name `bind:`.
+- **A quoted place:** `SV-14` finds `{word}` when the facts of the prop name that place, or when the file does not name the word.
+- **Plain HTML that is not a finding:** a `ul` or an `ol`, because it can hold links or cards. A `fieldset`, because an Option needs one. A `button` with `hidden`, because Enter sends a form of 2 or more text fields only when the form has a submit button.
+- **Older facts:** a rule offers only a component that the installed facts name. If the Field has the prop `options`, a plain `select` gets the Field.
+- **A prop in lower case:** `SV-08` reports it when a different component has the prop. `NATIVE` in `rules_markup.py` holds the HTML attributes that are always correct.
+- **The fixture facts:** `make facts` copies them from the built `packages/svelte`. Do not change them by hand.
+- **Examples of the facts:** `audit` gives no finding for the example of each component and each pattern. A test runs all of them.
+- **Browser proof:** on 2026-12-25, a built SvelteKit app with 18 pages in Chromium gave each result behind `SV-08`, `SV-10`, `SV-12`, `SV-13` and `SV-14`.
+- **Grid proof:** the same app at 390 px was 522 px wide with no column, 522 px with `1fr` and 379 px with `minmax(0, 1fr)`.
+
+### Add an audit rule
+
+1. Add a function to a `rules_*.py` module, and add it to `RULES`.
+2. Add a hit and a near miss to the tables in `test_ui_audit.py` or `test_ui_rules_svelte.py`.
+3. Add the code to `skills/svelte-review/references/questions.md`.

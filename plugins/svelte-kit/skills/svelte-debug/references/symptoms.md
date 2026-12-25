@@ -1,0 +1,106 @@
+---
+description: "From each symptom to its causes, for the skill svelte-debug."
+tags: [reference, svelte-kit]
+timestamp: 2026-12-25T13:30:00Z
+---
+
+# From the symptom to the cause
+
+Bottom line: find the symptom, do the checks from top to bottom, and stop at the first one that is true.
+
+## A part does not show
+
+| Check | Fix |
+|---|---|
+| `audit` prints `SV-12` | Use `{#snippet name()}`, with a name of the table "Slots" |
+| `audit` prints `SV-11` | Give the table the `id` that the prop `table` of the FilterBar names |
+| The facts file of the part has the word "hidden" under "Mistakes" | Do what that line says. The part hides itself, and no error shows |
+| The part gets an empty list | Correct the data, or show the empty state |
+| The part is a layer, such as a Dialog or a Popover | Read its heading "Needs". A control must open it |
+| The console of the browser has an error of a script | Correct that error first. A part can wait for its script |
+
+## A component has no style
+
+| Check | Fix |
+|---|---|
+| `facts` prints `theme: 0 imports` and `theme from a layout component: none` | Import the theme 1 time in the root layout |
+| The page is in a group with another root layout, such as `(print)/+layout.svelte` | Import the theme in that root layout too |
+| A class of the page style is on the component | Read "The style of a class" in references/syntax.md of the skill `svelte-build` |
+| `facts` prints a mismatch | Install all `@odere-pro` packages again in 1 command |
+| A style of the app with no layer changes the same element | Remove it, or change a `--ui-` variable |
+
+## The mode is wrong
+
+| Check | Fix |
+|---|---|
+| The `html` element has a fixed `data-mode` and the app has a switch | Remove the `data-mode` |
+| The browser holds a saved mode from an earlier test | Remove the value from the storage of the page, and load it again |
+| Only some parts are wrong: a style has a fixed colour | Run `audit`, and correct each `SV-02` |
+| The light colours are in 1 of the 2 light blocks only | Run the skill `svelte-theme` |
+
+## The page flashes in the wrong mode
+
+| Check | Fix |
+|---|---|
+| `facts` prints `pre-paint script no` | Add the script of `ModeSwitch.md` to the `head` |
+| The page has `ssr = false`, and the script is in `<svelte:head>` | Write it in `src/hooks.server.ts`. The skill `svelte-setup` has the code |
+| The script is in the `body` or after a style sheet that loads slowly | Move it to the `head` |
+
+## The page answers with error 500, or the build stops at a page
+
+| Check | Fix |
+|---|---|
+| The log has a `ReferenceError`, and the name stands in braces in a quoted text | `audit` prints `SV-14`. Write the text as `{'…'}` |
+| The message names a prop with an empty or a wrong value | Read the table "Props" and the heading "Mistakes" of that component |
+| The value comes from data | Correct the data, or show the empty state |
+| The prop is from another version | Run `facts`, and use the props of the installed version |
+| The build is green, and the page still fails | The build does not check a prop. Run `svelte-check` |
+
+## A component ignores a prop
+
+| Check | Fix |
+|---|---|
+| `audit` prints `SV-08` for the prop | The installed version has no such prop. Search the facts for the component that has it now |
+| The prop is a native attribute, and the root of the component is not the control | Read the heading "Mistakes" of that component |
+
+## The page scrolls sideways on a phone
+
+| Check | Fix |
+|---|---|
+| `audit` prints `SV-10` | Set `grid-template-columns: minmax(0, 1fr)` on that grid |
+| A grid of the layout holds `{@render children()}` with the table | Set the same column on the grid of the layout |
+| An element is wider than the page: compare each `getBoundingClientRect().right` with `innerWidth` | Remove its fixed width, or let the text wrap |
+
+## The build does not find a package
+
+| Check | Fix |
+|---|---|
+| `audit` prints `SV-09` | Add the package to `package.json`. A strict package manager hides a package that only a component needs |
+| The package is in `package.json`, but not in `node_modules` | Run the install command of the package manager |
+
+## An event does not arrive
+
+| Check | Fix |
+|---|---|
+| `audit` prints `SV-13` | Write `on` and the exact name of the table "Events", such as `onconfirm` |
+| The name is not in the table "Events" of the facts file | Use the name of the table |
+| The Dialog closes before the check of the server ends | Call `event.preventDefault()` before the first `await` |
+| Another listener stops the event | Search the app for `stopPropagation` |
+| A button must send a form | Read the heading "Needs" of the field component |
+| Enter does not send a form of 2 or more text fields | Add `<button type="submit" hidden>Save</button>` to the form, with the text of the Button |
+| The server gets the name of a file and no content | Read the heading "Needs" of the file component |
+
+## A variable does not follow a field
+
+| Check | Fix |
+|---|---|
+| `audit` prints `SV-13` for a `bind:` | Read the value with `new FormData(form)`, or in `oninput` |
+
+## A part shows the data of the last page
+
+| Check | Fix |
+|---|---|
+| A `$state(…)` reads `params` or `data` | Use `$derived`. SvelteKit keeps the component when only the parameter of the route changes |
+| A form part keeps the text of the last record | Put the form in `{#key}` with the `id` of the record |
+| `onMount` does the work of 1 record | Use `$effect`, or do it in the `load` function |
+| The page is right, and a page with that part alone shows the fault too | It is a fault of the library. Report the version and the page |

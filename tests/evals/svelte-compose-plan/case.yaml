@@ -1,0 +1,64 @@
+schema_version: '1.0'
+name: svelte-compose-plan
+tags: [joined]
+runs: 3
+plugins: [../../svelte-kit, ../../design-principles]
+context:
+  scaffold_script: scaffold.py
+execution:
+  max_turns: 45
+  allowed_tools: [Read, Glob, Grep, Skill, Bash, Edit, Write]
+  prompt: >-
+    We need a new screen in this SvelteKit app where the staff of the shop see the orders of src/data/orders.json and find the failed ones. Nobody has designed it yet. Build it in src/routes/orders/+page.svelte with the @odere-pro components and the layout src/routes/+layout.svelte. Write the plan of the screen to docs/orders.md.
+graders:
+  - name: 'skill-used'
+    type: 'tool_used'
+    tool: 'Skill'
+    input_match: '"skill"\s*:\s*"(?:svelte\-kit:)?svelte-compose"'
+    min: 1
+  - name: 'plans-the-screen'
+    type: 'tool_used'
+    tool: 'Skill'
+    input_match: '"skill"\s*:\s*"(?:design\-principles:)?design-screen"'
+    min: 1
+  - name: 'runs-audit'
+    type: 'tool_used'
+    tool: 'Bash'
+    input_match: '-m\s+ui_svelte\.audit(?![\w.])'
+    min: 1
+  - name: 'plan-main-action'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'docs/orders.md'
+    pattern: '\*\*Main action:\*\*'
+  - name: 'plan-states'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'docs/orders.md'
+    pattern: '\| (?:Empty|No data)[^|\n]*\|\s*[^|\s]'
+  - name: 'plan-phone'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'docs/orders.md'
+    pattern: '320'
+  - name: 'has-the-empty-state'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/routes/orders/+page.svelte'
+    pattern: '<EmptyState\b'
+  - name: 'reads-the-data'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/routes/orders/+page.svelte'
+    pattern: 'orders\.json'
+  - name: 'has-the-filter'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/routes/orders/+page.svelte'
+    pattern: '<FilterBar\b'

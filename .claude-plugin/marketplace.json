@@ -3,7 +3,7 @@
   "owner": {
     "name": "odere-pro"
   },
-  "description": "Plugins to design, build, test and debug user interfaces: the @odere-pro Astro components, Storybook work and design principles.",
+  "description": "Plugins to design, build, test and debug user interfaces: the @odere-pro Astro and Svelte components, Storybook work and design principles.",
   "plugins": [
     {
       "name": "astro-kit",
@@ -22,6 +22,12 @@
       "source": "./plugins/storybook-kit",
       "description": "Skills to set up, design, write, test, debug, audit, upgrade and extend a Storybook. They use the instructions of the installed Storybook first, then dated references. Four commands give the facts of the project, a ranked audit, the prop values with no story and a source check.",
       "version": "0.3.3"
+    },
+    {
+      "name": "svelte-kit",
+      "source": "./plugins/svelte-kit",
+      "description": "Skills to build a Svelte or SvelteKit app with the @odere-pro components: set up, build, compose, theme, review, test, debug and upgrade. They read the facts of the installed version, so the advice fits the app.",
+      "version": "0.1.0"
     }
   ]
 }

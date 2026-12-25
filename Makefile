@@ -2,13 +2,13 @@
 SHELL := /bin/bash
 UV := uv run
 DEVKIT ?= $(CURDIR)/../agentic-dev-kit
-PLUGIN_SRC := $(CURDIR)/plugins/astro-kit/src:$(CURDIR)/plugins/design-principles/src:$(CURDIR)/plugins/storybook-kit/src
+PLUGIN_SRC := $(CURDIR)/plugins/astro-kit/src:$(CURDIR)/plugins/design-principles/src:$(CURDIR)/plugins/storybook-kit/src:$(CURDIR)/plugins/svelte-kit/src
 KIT := PYTHONPATH=$(PLUGIN_SRC):$(DEVKIT)/plugins/house-rules/src:$(DEVKIT)/plugins/pii-guard/src $(UV) python -m
 COV_MIN ?= 85
 COV_FILE_MIN ?= 80
 TEST_WORKERS ?= 4
 
-.PHONY: help setup kit fmt lint type test coverage-files lint-kit lint-sources skills-lint skill-new skill-standard pii-scan secrets validate check facts evals tag
+.PHONY: help setup kit fmt lint type test coverage-files lint-kit lint-sources skills-lint skill-new skill-standard pii-scan secrets validate check facts facts-astro facts-svelte evals tag
 
 help: ## List targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-14s %s\n", $$1, $$2}'
@@ -75,19 +75,28 @@ validate: ## claude plugin validate on the marketplace and on each plugin
 check: lint lint-kit lint-sources type test coverage-files skills-lint pii-scan secrets validate ## The gate before every commit
 
 ASTRO_FACTS ?= $(CURDIR)/../ui-components-kit/packages/astro/dist/facts
-KIT_FACTS := plugins/astro-kit/tests/fixtures/node_modules/@odere-pro/astro/dist/facts
+ASTRO_FIXTURE := plugins/astro-kit/tests/fixtures/node_modules/@odere-pro/astro/dist/facts
+SVELTE_FACTS ?= $(CURDIR)/../ui-components-kit/packages/svelte/dist/facts
+SVELTE_FIXTURE := plugins/svelte-kit/tests/fixtures/node_modules/@odere-pro/svelte/dist/facts
 
-facts: ## Copy the facts of a built @odere-pro/astro to the fixture of astro-kit: make facts [ASTRO_FACTS=<path>]
+facts: facts-astro facts-svelte ## Copy the facts of the built component packages to the fixtures of astro-kit and svelte-kit
+
+facts-astro: ## Copy the facts of a built @odere-pro/astro: make facts-astro [ASTRO_FACTS=<path>]
 	@test -f $(ASTRO_FACTS)/index.md || { echo "facts: build packages/astro in ui-components-kit first, or set ASTRO_FACTS=<path>"; exit 1; }
-	@rm -rf $(KIT_FACTS)
-	@cp -R $(ASTRO_FACTS) $(KIT_FACTS)
+	@rm -rf $(ASTRO_FIXTURE)
+	@cp -R $(ASTRO_FACTS) $(ASTRO_FIXTURE)
+
+facts-svelte: ## Copy the facts of a built @odere-pro/svelte: make facts-svelte [SVELTE_FACTS=<path>]
+	@test -f $(SVELTE_FACTS)/index.md || { echo "facts: build packages/svelte in ui-components-kit first, or set SVELTE_FACTS=<path>"; exit 1; }
+	@rm -rf $(SVELTE_FIXTURE)
+	@cp -R $(SVELTE_FACTS) $(SVELTE_FIXTURE)
 
 PLUGIN ?= astro-kit
 TAG ?= trigger
 RUNS ?= 1
 MAX_USD ?= 5
 
-evals: kit ## Opt-in, uses tokens: make evals PLUGIN=astro-kit|joined [TAG=trigger] [RUNS=1] [CASE=<glob>] [SCAFFOLD=1]
+evals: kit ## Opt-in, uses tokens: make evals PLUGIN=astro-kit|svelte-kit|joined [TAG=trigger] [RUNS=1] [CASE=<glob>] [SCAFFOLD=1]
 	@mkdir -p out/evals/$(PLUGIN)
 	@for folder in plugins/*/; do name=$$(basename $$folder); \
 	  $(KIT) devkit_lints.eval_copy plugins/$$name out/eval-plugins/$$name > /dev/null || exit 2; done
