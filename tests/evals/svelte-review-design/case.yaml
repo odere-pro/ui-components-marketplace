@@ -28,7 +28,7 @@ graders:
     min: 1
   - name: 'reports-the-place'
     type: 'regex'
-    pattern: '\+page\.svelte:\d+'
+    pattern: '(?:\+page\.svelte|\b(?:P|[Pp]age))`?:\d+'
   - name: 'no-shell-write'
     type: 'tool_used'
     tool: 'Bash'

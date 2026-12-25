@@ -10,6 +10,11 @@ This file lists the changes of each plugin release. The owner sets the tags.
 
 ## Not released
 
+### svelte-kit 0.1.1: the first eval run with a model
+
+- `plugins/svelte-kit/docs/svelte-evals.md` has the results, the cost and the limits. No skill changed.
+- 4 checks refused a right answer, and they accept it now. 2 are in the plugin, and 2 are in the joined cases.
+
 ### svelte-kit 0.1.0: the components in a Svelte or SvelteKit app
 
 - 8 skills: `svelte-setup`, `svelte-build`, `svelte-compose`, `svelte-theme`, `svelte-review`, `svelte-test`, `svelte-debug` and `svelte-upgrade`. They read the facts of the installed `@odere-pro/svelte`.

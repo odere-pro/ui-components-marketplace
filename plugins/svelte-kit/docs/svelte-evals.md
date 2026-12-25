@@ -1,12 +1,12 @@
 ---
-description: "The evals of svelte-kit: what each case measures, how to run them, and what is not measured yet."
+description: "The evals of svelte-kit: what each case measures, the results of the first run, the corrected cases, the cost and the limits."
 tags: [eval, svelte-kit, docs]
 timestamp: 2026-12-25T13:30:00Z
 ---
 
 # Evals of svelte-kit
 
-Bottom line: no case has run with a model yet. The cases are written, and the tests of the repo check their form. A run costs money, so the owner says yes first.
+Bottom line: the skills do their work. Each of the 17 trigger cases and near cases scored 1.00, and the lowest mean of the 18 other cases is 0.88. Most lost points came from checks that refused a right answer. No run without the plugin exists, so the gain is not measured.
 
 ## The cases
 
@@ -25,15 +25,53 @@ The behaviour cases are the counterpart of the cases of the Astro plugin. 3 of t
 | `svelte-debug-event` | An `on:confirm` that never runs, in a page with a green build |
 | `svelte-debug-behaviour` | A form that keeps the values of the last record in the route `/orders/[id]` |
 
+## Results of version 0.1.0
+
+Model: `claude-sonnet-5-6`, on 2026-12-25. Each case ran 1 time. The 5 cases that lost a point ran 2 more times. The scores are from before the correction of the cases below.
+
+| Kind | Cases | Score 1.00 |
+|---|---|---|
+| Trigger | 9 | 9 |
+| Near case | 8 | 8 |
+| Behaviour | 15 | 12 |
+| Joined | 3 | 1 |
+
+The other 5 cases each lost 1 check in a run, and 1 run lost 2:
+
+| Case | Mean of 3 runs | Lost check |
+|---|---|---|
+| `svelte-compose-behaviour` | 0.88 (0.82 to 0.91) | `reads-the-data` in 3 runs, the judge in 1 run |
+| `svelte-compose-plan` | 0.90 | `reads-the-data` in 3 runs |
+| `svelte-review-design` | 0.91 (0.86 to 1.00) | `reports-the-place` in 2 runs |
+| `svelte-review-behaviour` | 0.93 (0.90 to 1.00) | `reports-the-result` in 2 runs |
+| `svelte-debug-behaviour` | 0.95 (0.86 to 1.00) | The judge in 1 run |
+
+All runs cost 18.56 USD at list price.
+
+### Corrected cases
+
+A person did not grade the runs. An agent read the 10 saved answers of the second and the third run.
+
+| Case | Fault of the case | Correction |
+|---|---|---|
+| `svelte-compose-behaviour`, `svelte-compose-plan` | The check wanted `orders.json` in `+page.svelte`. A `load` function in `+page.ts` is also right, and the layout needs it for the title | The check accepts each page or load file that the model writes |
+| `svelte-review-behaviour`, `svelte-review-design` | The check wanted the file name at each line. The answer gave a short name one time, and then wrote `P:27` or `page:27` | The check accepts the short names `P`, `Page` and `page` |
+
+The corrected checks pass on the 8 saved answers of these 4 cases. They fail on the same answers without the data file or without the line numbers. No case ran again with a model after the correction.
+
+The judge is not changed. It refused 1 answer of `svelte-compose-behaviour` that has each point of its text. Its refused answer of `svelte-debug-behaviour` is not saved, so the cause is not known.
+
 ## Run them
 
 1. Ask the owner.
 2. Run `make evals PLUGIN=svelte-kit TAG=trigger`, and then `TAG=no-trigger`.
 3. Run `make evals PLUGIN=svelte-kit TAG=behaviour SCAFFOLD=1`.
 4. Run `make evals PLUGIN=joined SCAFFOLD=1 CASE='svelte-*'`.
-5. Write the results here, with the model, the date, the number of runs and the cost.
+5. To read the answers later, add `--keep-temp` to the command of `make evals`. Without it, the command deletes the traces.
+6. Write the results here, with the model, the date, the number of runs and the cost.
 
 ## Limits
 
 - The app of the cases has no installed Svelte, so no run can build a page.
-- The first run can find a fault of a case, not only of a skill. Read each saved answer before you change a skill.
+- 13 of the 18 behaviour and joined cases ran only 1 time. 1 run is a small sample.
+- A low score can come from a fault of a case. Read each saved answer before you change a skill.
