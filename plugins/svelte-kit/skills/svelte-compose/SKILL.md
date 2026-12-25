@@ -23,7 +23,7 @@ Build the screen from the pattern of the installed version, then join its parts 
 11. If a route has a parameter, such as `[id]`, do references/page-changes.md. SvelteKit keeps the components of the last page.
 12. Give the `seal` to 1 button: the main action. Count the layout and the page together.
 13. Run `audit` on the app and correct each finding. Then run the type check and the build.
-14. Open the page at 390 px. `scrollWidth` of the document must not be more than `clientWidth`.
+14. Open the page at 390 px. `scrollWidth` of the document must not be more than `clientWidth`. Each column of the main task must be in view (references/gaps.md).
 15. Do the whole task on the page with the keyboard only and in both modes. Say which check of steps 14 and 15 you did not do.
 16. Report who made the plan of step 3, the components of the page by name, the main action, the states and the gaps. Then list the checks that did not run.
 
@@ -39,7 +39,7 @@ Build the screen from the pattern of the installed version, then join its parts 
 
 - [references/events.md](references/events.md): how to join the parts with state and events.
 - [references/page-changes.md](references/page-changes.md): what SvelteKit keeps when the page changes.
-- [references/gaps.md](references/gaps.md): what to do when the facts do not cover the need, and the widths of a grid.
+- [references/gaps.md](references/gaps.md): what to do when the facts do not cover the need, the widths of a grid, and the columns of a table on a phone.
 - [examples/screen.md](examples/screen.md): a screen with a filter, a question and an undo.
 - [examples/audit.md](examples/audit.md): the check of the app of that screen.
 

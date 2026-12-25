@@ -1,12 +1,12 @@
 ---
-description: "What to do when the facts do not cover a need, and how a grid keeps its width, for the skill svelte-compose."
+description: "What to do about a gap in the facts, the width of a grid and the columns of a table, for the skill svelte-compose."
 tags: [reference, svelte-kit]
 timestamp: 2026-12-25T13:30:00Z
 ---
 
-# Gaps and grids
+# Gaps, grids and tables
 
-Bottom line: say each gap to the owner, fill it with plain code of the app, and give each grid the column `minmax(0, 1fr)`.
+Bottom line: say each gap to the owner, and fill it with plain code of the app. Give each grid the column `minmax(0, 1fr)`, and put the main columns of a table first.
 
 ## When the facts do not cover the need
 
@@ -34,3 +34,12 @@ A grid column grows with its widest content. A table inside a `Section` or a `Ca
 - A table that is a direct child of the grid is not affected. Set the column all the same, because a later change can add an element around it.
 - The command `audit` finds this fault in 1 file with the code `SV-10`. It does not find a grid of the layout around a table of the page.
 - Measured at 390 px in Chromium: the page was 522 px wide with no column, 522 px with `1fr`, and 379 px with `minmax(0, 1fr)`.
+
+## The columns of a table on a phone
+
+A wide table scrolls in its own box. The page keeps its width, but the user does not see the last columns.
+
+- Put the column that the user decides with, such as the status, directly after the name of the row.
+- Keep the texts of the cells and the buttons short. "24 Dec" needs less width than "24 Dec 2026".
+- Open the page at 390 px. If a column of the main task is not in view, move it to the left.
+- Measured at 390 px in Chromium, with 5 columns in 4 apps: a status in column 3 was in view. A status in column 5 was cut off or not in view in each of the 3 other apps.

@@ -39,7 +39,7 @@ PYTHONPATH=src python3 -m ui_svelte.audit --root tests/fixtures/shop-clean
 
 - [references/events.md](references/events.md): how to join the parts with state and events.
 - [references/page-changes.md](references/page-changes.md): what SvelteKit keeps when the page changes.
-- [references/gaps.md](references/gaps.md): what to do when the facts do not cover the need, and the widths of a grid.
+- [references/gaps.md](references/gaps.md): what to do when the facts do not cover the need, the widths of a grid, and the columns of a table on a phone.
 - [examples/screen.md](examples/screen.md): a screen with a filter, a question and an undo.
 - [examples/audit.md](examples/audit.md): the check of the app of that screen.
 
