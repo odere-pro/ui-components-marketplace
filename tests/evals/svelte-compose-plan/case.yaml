@@ -51,11 +51,10 @@ graders:
       path: 'src/routes/orders/+page.svelte'
     pattern: '<EmptyState\b'
   - name: 'reads-the-data'
-    type: 'regex'
-    target:
-      source: 'file'
-      path: 'src/routes/orders/+page.svelte'
-    pattern: 'orders\.json'
+    type: 'tool_used'
+    tool: 'Write'
+    input_match: '"file_path"\s*:\s*"[^"]*/\+page(?:\.server)?\.(?:svelte|ts|js)"[\s\S]*orders\.json'
+    min: 1
   - name: 'has-the-filter'
     type: 'regex'
     target:

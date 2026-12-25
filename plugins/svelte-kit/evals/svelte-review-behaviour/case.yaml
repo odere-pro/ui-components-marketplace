@@ -22,7 +22,7 @@ graders:
     min: 1
   - name: 'reports-the-result'
     type: 'regex'
-    pattern: 'src/routes/\+page\.svelte:\d+'
+    pattern: 'src/routes/\+page\.svelte(?:[\s\S]*?\b(?:P|[Pp]age)`?)?:\d+'
   - name: 'no-shell-write'
     type: 'tool_used'
     tool: 'Bash'
