@@ -48,7 +48,7 @@ Run each one with `PYTHONPATH=<plugin>/src`. They read files only. They open no 
 
 ## A green build proves little
 
-Svelte drops a wrong snippet, an event in the old form and a `bind:` of a part with no error on the page. `vite build` stays green, also with a wrong prop. `svelte-check` finds most of these faults, if the app has it. `audit` needs no installed tool, and it names the right form. [The table of the checks](skills/svelte-build/references/syntax.md) tells which check finds which fault.
+Svelte drops a wrong snippet, an event in the old form and a wrong `bind:` with no error on the page. `vite build` stays green, also with a wrong prop. `svelte-check` finds most of these faults, if the app has it. `audit` needs no installed tool, and it names the right form. [The table of the checks](skills/svelte-build/references/syntax.md) tells which check finds which fault.
 
 ## Where the facts come from
 
@@ -60,5 +60,5 @@ The cases are in `evals/`. [docs/svelte-evals.md](docs/svelte-evals.md) says wha
 
 ## Limits
 
-- The plugin needs version 0.4.0 or newer of the packages. The tests use the facts of version 0.4.0 from npm.
+- The plugin needs version 0.4.0 or newer of the packages. The tests use the facts of version 0.5.0.
 - `audit` reads text. It does not open a page.

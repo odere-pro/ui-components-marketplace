@@ -11,7 +11,7 @@ from ui_svelte.rules_svelte import RULES
 pytestmark = pytest.mark.req("SS-07")
 
 Capture = pytest.CaptureFixture[str]
-NAMES = ("Button", "Card", "Dialog", "Field", "FilterBar", "Frame", "PageTitle", "WorkSummary")
+NAMES = ("Button", "Card", "CheckboxGroup", "Dialog", "Field", "FilterBar", "Frame", "PageTitle", "WorkSummary")
 IMPORTS = "".join(f"  import {name} from '@odere-pro/ui-components-kit-svelte/{name}.svelte';\n" for name in NAMES)
 SCRIPT = f"<script>\n{IMPORTS}  const known = 1;\n</script>\n"
 DIALOG = '<Dialog id="a" title="b" confirmLabel="c" cancelLabel="d" '
@@ -27,7 +27,9 @@ HITS = [
     ("SV-13", '<Button label="a" onClick={go} />', "write onclick"),
     ("SV-13", "<WorkSummary {...work} onsummarytoggle={go} />", "write onsummaryToggle"),
     ("SV-13", "<WorkSummary {...work} on:summaryToggle={go} />", "write onsummaryToggle"),
-    ("SV-13", '<Field label="a" name="b" bind:value={name} />', "read it from the form or an event"),
+    ("SV-13", "<Button bind:label={name} />", "read it from the form or an event"),
+    ("SV-13", '<Field name="b" bind:label={name} />', "write bind:value"),
+    ("SV-13", "<CheckboxGroup {...group} bind:label={name} />", "write bind:values"),
     ("SV-14", FILTER + '"{shown} of {total} rows in {caption}" />', "write count={'…'}"),
     ("SV-14", '<Button label="Delete {order}" />', "write label={'…'}"),
 ]
@@ -39,6 +41,8 @@ MISSES = [
     DIALOG + "onconfirm={go} ondismiss={go} onclick={go} bind:this={dialog} />",
     "<WorkSummary {...work} onsummaryToggle={go} />",
     "<Own on:go={go} onGo={go} bind:value={name} title='{gone}' />",
+    '<Field label="a" name="b" bind:value={name} />',
+    "<CheckboxGroup {...group} bind:values={names} />",
     "<button hidden on:click={go}>x</button>",
     FILTER + "{'{shown} of {total} rows in {caption}'} />",
     '{#each orders as order}<Button label="Delete {order}" />{/each}',

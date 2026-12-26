@@ -4,7 +4,7 @@ import re
 from collections.abc import Iterator
 
 from ui_svelte.app import File
-from ui_svelte.catalog import Catalog, Component
+from ui_svelte.catalog import BINDS, Catalog, Component
 from ui_svelte.markup import Attribute
 from ui_svelte.rule import Finding, at
 
@@ -53,9 +53,12 @@ def silent_listeners(file: File, facts: Catalog) -> Iterator[Finding]:
 def silent_bindings(file: File, facts: Catalog) -> Iterator[Finding]:
     for tag, name in file.used():
         known = facts.get(name)
-        for item in tag.attributes if known and not known.bindable else ():
-            if item.name.startswith("bind:") and item.name != THIS:
-                message = f"<{tag.name}> has {item.name}, and no value comes back: read it from the form or an event"
+        ways = ", ".join(f"{BINDS}{prop}" for prop in sorted(known.binds)) if known else ""
+        advice = f"write {ways}" if ways else "read it from the form or an event"
+        allowed = {THIS} | {f"{BINDS}{prop}" for prop in known.binds} if known else set()
+        for item in tag.attributes if known else ():
+            if item.name.startswith(BINDS) and item.name not in allowed:
+                message = f"<{tag.name}> has {item.name}, and no value comes back: {advice}"
                 yield at("SV-13", file, tag.offset, message)
 
 

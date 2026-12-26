@@ -15,7 +15,7 @@ Bottom line: the build and the browser show no error for a wrong snippet, event 
 | An event | `onconfirm={remove}`, with `on` and the exact name of the table "Events" | `on:confirm` or `onConfirm`: nothing occurs |
 | An event with a capital in its name | `onsummaryToggle={open}`, with the same capital | `onsummarytoggle`: nothing occurs |
 | Stop the reaction of a part | `event.preventDefault()` before the first `await` | After an `await`: the part has already closed |
-| The value of a field | `new FormData(form)`, or `event.target` in `oninput` | `bind:value`: the variable never changes |
+| The value of a form part | `bind:value={name}`, if the facts file names that `bind:` for the prop. If it does not, `new FormData(form)`, or `event.target` in `oninput` | A `bind:` that the facts file does not name: the variable never changes |
 | The root element of a part | `{@attach note}`. The function gets the element | `use:note`: Svelte does not allow it on a component |
 | A class | `class="wide"`, `class={['wide', isOpen && 'open']}` or `class={{ open: isOpen }}` | A class of the page style: see "The style of a class" below |
 | A text with a place, such as `{total}` | `count={'{shown} of {total}'}` | `count="{shown} of {total}"`: the page answers with error 500 |
@@ -49,7 +49,7 @@ Svelte limits a `<style>` to the elements of its own file. A class that goes to 
 | `on:confirm` or `onConfirm` | Yes | Yes | No |
 | `slot="…"` on a child | Yes | Yes | A warning only |
 | A snippet that the part does not have | Yes | Yes | No |
-| `bind:value` | Yes | Yes | No |
+| A `bind:` that the part does not have | Yes | Yes | No |
 | `"{total}"` in quotes, with no such variable | Yes | Yes | No |
 | Content in a part with no `children` | No | No | No |
 | An empty label that comes from data | No | No | Only for a page that the build renders |

@@ -9,7 +9,7 @@ timestamp: 2026-12-25T13:30:00Z
 The setup before the tests. A test runs this command from the plugin folder and compares the output with this page.
 
 ```text
-packages: core 0.4.0, css 0.4.0, icons 0.4.0, markdown 0.4.0, svelte 0.4.0, tokens 0.4.0
+packages: core 0.5.0, css 0.5.0, icons 0.5.0, markdown 0.5.0, svelte 0.5.0, tokens 0.5.0
 framework: svelte 5.63.0, kit 3.7.0
 mismatch: none
 facts: ../node_modules/@odere-pro/ui-components-kit-svelte/dist/facts/index.md

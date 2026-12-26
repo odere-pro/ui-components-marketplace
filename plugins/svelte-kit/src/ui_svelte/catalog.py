@@ -45,7 +45,10 @@ class Component:
     writes_h1: bool
     slots: frozenset[str] = frozenset()
     events: frozenset[str] = frozenset()
-    bindable: bool = False
+
+    @property
+    def binds(self) -> frozenset[str]:
+        return frozenset(prop.name for prop in self.props.values() if f"{BINDS}{prop.name}" in prop.help)
 
     @property
     def level(self) -> int | None:
@@ -70,7 +73,7 @@ def component(name: str, text: str) -> Component:
             props[cells[0]] = Prop(cells[0], cells[1], cells[2], " ".join(cells[3:]))
     slots = frozenset(ITEM.findall(_section(text, "Slots")))
     events = frozenset(ROW.findall(_section(text, "Events")))
-    return Component(name, props, WRITES_H1.search(text) is not None, slots, events, BINDS in text)
+    return Component(name, props, WRITES_H1.search(text) is not None, slots, events)
 
 
 @dataclass(frozen=True)
