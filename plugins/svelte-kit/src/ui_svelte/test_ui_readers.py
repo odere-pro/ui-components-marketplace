@@ -116,7 +116,7 @@ def test_the_catalog_reads_the_installed_facts(app: Write) -> None:
     button, title = facts.get("Button"), facts.get("PageTitle")
     assert button is not None
     assert title is not None
-    assert (facts.version, sorted(facts.brings_theme)) == ("0.4.0", ["DocLayout", "Frame"])
+    assert (facts.version, sorted(facts.brings_theme)) == ("0.5.0", ["DocLayout", "Frame"])
     assert (button.props["label"].required, button.props["variant"].choices) == (True, ("plain", "chip"))
     assert (title.writes_h1, button.writes_h1, facts.get("Pie")) == (True, False, None)
 

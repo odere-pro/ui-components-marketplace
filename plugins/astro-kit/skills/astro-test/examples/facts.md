@@ -9,7 +9,7 @@ timestamp: 2026-12-23T12:00:00Z
 The setup before the tests. A test runs this command from the plugin folder and compares the output with this page.
 
 ```text
-packages: astro 0.4.0, core 0.4.0, css 0.4.0, icons 0.4.0, markdown 0.4.0, tokens 0.4.0
+packages: astro 0.5.0, core 0.5.0, css 0.5.0, icons 0.5.0, markdown 0.5.0, tokens 0.5.0
 framework: astro 7.5.2
 mismatch: none
 facts: ../node_modules/@odere-pro/ui-components-kit-astro/dist/facts/index.md

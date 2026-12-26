@@ -10,6 +10,17 @@ This file lists the changes of each plugin release. The owner sets the tags.
 
 ## Not released
 
+### astro-kit 0.5.0: the facts of version 0.5.0
+
+- The test apps and the examples use the facts of version 0.5.0 of the packages. The eval cases have the new version number too, and no model has run them since.
+- The packages have 9 more icons, 74 in total. The examples of the facts have a space between 2 parts on 1 line, and the Button of the Tooltip shows its icon.
+
+### svelte-kit 0.5.0: `bind:` for the form controls
+
+- From version 0.5.0 of the packages, a form control gives its value back with `bind:value`, `bind:values` or `bind:checked`. `svelte-build` and `svelte-debug` tell when to use it. An app with version 0.4.0 still reads the form or an event.
+- `SV-13` reads the facts of each prop. It finds a `bind:` on the wrong prop of a form control, and it names the right one.
+- The same facts, icons and examples as in `astro-kit` 0.5.0.
+
 ### astro-kit 0.4.1: the columns of a table on a phone
 
 - `astro-compose` puts the main columns of a table first, and checks at 390 px that they are in view. In a test, the page kept its width, but the status column was not in view. No model has run the new text yet.

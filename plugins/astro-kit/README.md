@@ -54,5 +54,5 @@ The cases are in `evals/`. [docs/astro-evals.md](docs/astro-evals.md) holds the 
 
 ## Limits
 
-- The plugin needs version 0.4.0 or newer of the packages. The tests use the facts of version 0.4.0 from npm.
+- The plugin needs version 0.4.0 or newer of the packages. The tests use the facts of version 0.5.0.
 - `audit` reads text. It does not open a page.

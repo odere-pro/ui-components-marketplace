@@ -49,7 +49,7 @@ The facts of a component live in its npm package, because each app can have anot
 - **The theme and the layouts:** 2 root layouts can each import the theme, because a page has only 1 of them. A second import below a layout with the theme is a finding.
 - **The script of the mode:** it counts in `<svelte:head>`, in a hook with `transformPageChunk`, and as a script of the document.
 - **A snippet is no condition:** `{#if}`, `{#each}`, `{#key}` and `{#await}` give a tag a block, and `{#snippet}` does not. So 2 seals in 2 snippets are a finding.
-- **A binding that the library allows:** `SV-13` finds a `bind:` only when the facts file of the part does not name `bind:`.
+- **A binding that the library allows:** `SV-13` finds a `bind:` only when the facts of that prop do not name it. If another prop of the part takes a `bind:`, the finding names it.
 - **A quoted place:** `SV-14` finds `{word}` when the facts of the prop name that place, or when the file does not name the word.
 - **Plain HTML that is not a finding:** a `ul` or an `ol`, because it can hold links or cards. A `fieldset`, because an Option needs one. A `button` with `hidden`, because Enter sends a form of 2 or more text fields only when the form has a submit button.
 - **Older facts:** a rule offers only a component that the installed facts name. If the Field has the prop `options`, a plain `select` gets the Field.

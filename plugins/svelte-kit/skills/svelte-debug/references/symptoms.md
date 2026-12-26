@@ -94,7 +94,8 @@ Bottom line: find the symptom, do the checks from top to bottom, and stop at the
 
 | Check | Fix |
 |---|---|
-| `audit` prints `SV-13` for a `bind:` | Read the value with `new FormData(form)`, or in `oninput` |
+| The part has a prop with no `bind:`, such as `value={name}` | Write `bind:value={name}`, if the facts file names it. With no `bind:`, the prop is only the first value |
+| `audit` prints `SV-13` for a `bind:` | Write the `bind:` that the finding names. If it names none, read the value with `new FormData(form)`, or in `oninput` |
 
 ## A part shows the data of the last page
 

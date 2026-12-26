@@ -35,7 +35,7 @@ def _page(imports: str, html: str = '<html lang="en">', body: str = "", head: st
 def test_a_clean_app_prints_its_facts_and_exits_zero(fixtures: Path, capsys: Capture) -> None:
     assert facts.main([str(fixtures / "shop-clean")]) == 0
     assert capsys.readouterr().out.splitlines() == [
-        "packages: astro 0.4.0, core 0.4.0, css 0.4.0, icons 0.4.0, markdown 0.4.0, tokens 0.4.0",
+        "packages: astro 0.5.0, core 0.5.0, css 0.5.0, icons 0.5.0, markdown 0.5.0, tokens 0.5.0",
         "framework: astro 7.5.2",
         "mismatch: none",
         "facts: ../node_modules/@odere-pro/ui-components-kit-astro/dist/facts/index.md",
