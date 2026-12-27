@@ -10,6 +10,11 @@ This file lists the changes of each plugin release. The owner sets the tags.
 
 ## Not released
 
+### design-principles 0.3.0: `contrast` reads `hsl()` and `oklch()`
+
+- The command `contrast` reads `hsl()` and `oklch()`, also with `none`, an angle unit and an alpha.
+- An `oklch()` colour outside sRGB gives no ratio, and the message says why. Each screen shows such a colour differently.
+
 ### storybook-kit 0.3.4: a monthly check of the sources
 
 - A job of this repo checks each month how old each Storybook source is, and if its page still answers. The job is outside the plugin, so the plugin still opens no network. No skill and no command changed.

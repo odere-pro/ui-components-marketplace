@@ -18,6 +18,7 @@ A model estimates a contrast ratio and gets it wrong near the limit. Code comput
 |---|---|
 | `inputs.py` | `BadInput`, the error for exit 2. `read` and `plural` |
 | `colour.py` | `Colour`, `parse`, `blend`, `ratio` and `hex_text`: the reader of a colour and the formula of the Web Content Accessibility Guidelines (WCAG) 2.2 |
+| `oklch.py` | `srgb`: the sRGB channels of an `oklch()` colour, or `None` when the colour is outside sRGB |
 | `pairs.py` | `Pair` and `Result`, `measure` for one pair, `measure_all` for the lines of a file, `need` for the needed ratio and `line` for the output |
 | `contrast.py` | The command `contrast` |
 | `principles.py` | `principles`: the rows of a reference table. `cites`: the IDs in a text |
@@ -27,6 +28,8 @@ A model estimates a contrast ratio and gets it wrong near the limit. Code comput
 - **Bad input stops the run:** if one line of a file is bad, the command prints no result at all.
 - **See-through colours:** a front is mixed with its ground. A see-through ground needs `--over`, because its true colour depends on the page below it. The mix is not rounded to 8 bits.
 - **Strict colours:** CSS cuts `rgb(300, 0, 0)` to 255. Here it is bad input, because it is probably a typing error.
+- **Outside sRGB:** an `oklch()` colour can be one that sRGB does not have. Each screen shows it differently, so it is bad input and not a cut colour. A miss of less than half an 8-bit step is rounding, and it passes.
+- **The constants of `oklch.py`:** they are the matrices of CSS Color 4 with 7 decimals. The error is far below 1 step of an 8-bit colour.
 - **Hex with no `#`:** it is accepted, because a shell removes an open `#777`.
 - **The formula:** the luminance uses the limit 0.04045 of WCAG 2.2. The weights are integers over 10000, so white is exactly 1 and the highest ratio is exactly 21.
 

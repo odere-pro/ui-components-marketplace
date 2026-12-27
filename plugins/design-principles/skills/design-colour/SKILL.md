@@ -37,7 +37,8 @@ Give each colour a role, then let code compute the ratio of each pair in each mo
 
 ## Limits
 
-- The command reads hex with 3, 4, 6 or 8 digits, `rgb()` and `rgba()`. A colour name, `hsl()` or `oklch()` is bad input with exit code 2. Convert it with a tool, not from memory.
+- The command reads hex with 3, 4, 6 or 8 digits, `rgb()`, `hsl()` and `oklch()`. A colour name, `lab()` or `color-mix()` is bad input with exit code 2. Convert it with a tool, not from memory.
+- An `oklch()` colour outside sRGB is also bad input, because each screen shows it differently. Lower its chroma, and run the command again.
 - Text on a picture or on a gradient has no single ratio. Check the worst point, or put a solid ground below the text.
 - A pass is the lowest limit. It does not say that the colours look good together.
 - The skill gives values. It writes them to a file only when the user asks for that.
