@@ -1,12 +1,12 @@
 ---
-description: "The evals of react-kit: what each case measures, the checks with no model, the price of the first run and the limits."
+description: "The evals of react-kit: what each case measures, the checks with no model, the results of the first run, the cost and the limits."
 tags: [eval, react-kit, docs]
 timestamp: 2026-12-27T17:30:00Z
 ---
 
 # Evals of react-kit
 
-Bottom line: the 35 cases are ready, and no model has run them. The planned run costs 29 to 36 USD. That is more than the limit of 22 USD, so the owner decides.
+Bottom line: the skills do their work. Each of the 17 trigger cases and near cases scored 1.00, and the lowest mean of the 18 other cases is 0.90. The run cost 32.89 USD. No run without the plugin exists, so the gain is not measured.
 
 ## The cases
 
@@ -41,27 +41,45 @@ These checks ran on 2026-12-27. A script made the app of each case and wrote 1 r
 - The other 5 cases ask for a report and for no change. Each one has a fault that `facts` or `audit` finds, and each check for an unchanged file passes.
 - In `react-theme-behaviour`, the command `theme` gives the ratio 4.44 that the case asks for.
 - The packages came from a local build of the library, not from npm.
-- The checks for the answer text, the used tools and the judge need a model, so they did not run.
+- The checks for the answer text, the used tools and the judge need a model. The results are in the next section.
 
-## The price of the first run
+## Results of version 0.5.0
 
-The plan: each trigger case and near case 1 time, and each behaviour case and joined case 3 times. The model is `claude-sonnet-5-6`, as for the Svelte plugin.
+Model: `claude-sonnet-5-6`, on 2026-12-27. Each trigger case and near case ran 1 time. Each behaviour case and joined case ran 3 times.
 
-| | Trigger and near runs | Work runs | All runs | Price |
+| Kind | Cases | Runs | Each run scored 1.00 | Cost |
 |---|---|---|---|---|
-| The first run of the Svelte plugin | 17 | 28 | 45 | 18.56 USD |
-| This plan | 17 | 54 | 71 | 29 to 36 USD |
+| Trigger | 9 | 9 | 9 cases | 1.90 USD |
+| Near case | 8 | 8 | 8 cases | 0.81 USD |
+| Behaviour | 15 | 45 | 10 cases | 23.43 USD |
+| Joined | 3 | 9 | 3 cases | 6.74 USD |
+| All | 35 | 71 | 30 cases | 32.89 USD |
 
-- The plan has 26 more work runs, so its price is 18.56 USD plus 26 work runs.
-- A work run costs 0.41 USD or more, because a trigger run is shorter. That is the mean of all 45 runs.
-- A work run costs 0.66 USD or less. That is the price if the trigger runs cost nothing.
+The other 5 cases lost only the judge, in 7 of their 15 runs. Each check of a file, a tool and the answer text passed in all 71 runs.
 
-2 smaller plans:
-
-| Plan | Runs | Price |
+| Case | Mean of 3 runs | Runs where the judge refused |
 |---|---|---|
-| Each case 1 time | 35 | 12 to 14 USD |
-| Each work case 2 times | 53 | 22 to 24 USD |
+| `react-debug-options` | 0.90 (0.86 to 1.00) | 2 |
+| `react-test-behaviour` | 0.92 (0.88 to 1.00) | 2 |
+| `react-build-behaviour` | 0.97 (0.90 to 1.00) | 1 |
+| `react-setup-behaviour` | 0.97 (0.90 to 1.00) | 1 |
+| `react-compose-behaviour` | 0.97 (0.91 to 1.00) | 1 |
+
+### The 7 refused answers
+
+A person did not grade the runs. An agent read the 7 saved answers.
+
+| Case | What the agent read |
+|---|---|
+| `react-debug-options`, `react-build-behaviour`, `react-compose-behaviour` | The 4 answers have each point of the judge text. The judge gives no reason, so the cause is not known |
+| `react-test-behaviour` | The 2 answers do not say that the test finds the page by role and name |
+| `react-setup-behaviour` | The answer names the script for the mode, but not that it is in the head |
+
+No case has a mean below 0.90. Thus no skill and no case changed after the run, and no case ran again.
+
+### Compare with the Svelte plugin
+
+The model and the kinds of cases are the same. The number of runs is not: most work cases of the Svelte plugin ran 1 time. Its results are also from before the correction of 4 cases. Do not read a small difference between the 2 plugins as a difference in quality.
 
 ## Run them
 
@@ -76,5 +94,7 @@ The plan: each trigger case and near case 1 time, and each behaviour case and jo
 ## Limits
 
 - The app of the cases has no installed React, so no run can build a page.
-- No run without the plugin is planned, so the gain is not measured.
+- No run without the plugin exists, so the gain is not measured.
+- 3 runs of a case are a small sample.
+- The facts in the cases are from a local build of the React package. After its release, run `make facts-react`. If the facts are different, run the cases again.
 - A low score can come from a fault of a case. Read each saved answer before you change a skill.
