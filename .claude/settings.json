@@ -3,6 +3,24 @@
     "pii-guard@agentic-dev-kit": true,
     "house-rules@agentic-dev-kit": true,
     "gateway-guard@agentic-dev-kit": true,
-    "team-build@agentic-dev-kit": true
+    "team-build@agentic-dev-kit": true,
+    "design-principles@ui-components-marketplace": true,
+    "storybook-kit@ui-components-marketplace": true,
+    "astro-kit@ui-components-marketplace": true,
+    "svelte-kit@ui-components-marketplace": true
+  },
+  "extraKnownMarketplaces": {
+    "agentic-dev-kit": {
+      "source": {
+        "source": "github",
+        "repo": "odere-pro/agentic-dev-kit"
+      }
+    },
+    "ui-components-marketplace": {
+      "source": {
+        "source": "github",
+        "repo": "odere-pro/ui-components-marketplace"
+      }
+    }
   }
 }
