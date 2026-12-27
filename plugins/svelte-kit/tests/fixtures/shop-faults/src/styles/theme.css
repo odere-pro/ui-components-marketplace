@@ -1,7 +1,7 @@
 :root {
   --ui-color-seal: #7a5cff;
   --ui-color-on-seal: #ffffff;
-  --ui-color-muted: oklch(0.7 0 0);
+  --ui-color-muted: lab(70% 0 0);
   --ui-color-acent: #7a5cff;
 }
 

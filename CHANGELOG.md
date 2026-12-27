@@ -10,6 +10,14 @@ This file lists the changes of each plugin release. The owner sets the tags.
 
 ## Not released
 
+### astro-kit 0.5.2: `theme` reads `oklch()`
+
+- The command `theme` computes the ratio of an `oklch()` colour. A colour outside sRGB still gives `TH-02` and no ratio, because each screen shows it differently.
+
+### svelte-kit 0.5.2: `theme` reads `oklch()`
+
+- The same change in the command `theme` and in `svelte-theme`.
+
 ### design-principles 0.3.0: `contrast` reads `hsl()` and `oklch()`
 
 - The command `contrast` reads `hsl()` and `oklch()`, also with `none`, an angle unit and an alpha.

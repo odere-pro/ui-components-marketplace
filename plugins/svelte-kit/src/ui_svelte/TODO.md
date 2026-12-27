@@ -11,7 +11,7 @@ timestamp: 2026-12-25T13:30:00Z
 | Item | Why it is open | Who decides |
 |---|---|---|
 | `SV-10` reads 1 file and a selector of 1 class | The grid can be in the layout and the table in the page. It must follow each `{@render}` | owner |
-| `theme` does not compute `oklch()`, `lab()` and `color-mix()` | It reports them as `TH-02`. The conversion needs its own test values | owner |
+| `theme` does not compute `lab()` and `color-mix()` | It reports them as `TH-02`. The conversion needs its own test values | owner |
 | `audit` does not read a style with `lang`, such as SCSS | A parser for each language needs a package, and plugin code uses the standard library only | owner |
 | `audit` counts the `h1` and the `seal` in 1 file, not in the layout and the page together | It must follow each layout. The skill asks the model until then | owner |
 | `theme` does not judge `prefers-contrast` and `min-width` | It reports them as `TH-03`. Each one doubles the states of the table | owner |
