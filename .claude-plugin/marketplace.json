@@ -3,7 +3,7 @@
   "owner": {
     "name": "odere-pro"
   },
-  "description": "Plugins to design, build, test and debug user interfaces: the @odere-pro Astro and Svelte components, Storybook work and design principles.",
+  "description": "Plugins to design, build, test and debug user interfaces: the @odere-pro Astro, Svelte and React components, Storybook work and design principles.",
   "plugins": [
     {
       "name": "astro-kit",
@@ -16,6 +16,12 @@
       "source": "./plugins/design-principles",
       "description": "Skills to design and review an interface: a screen, its states and words, its contrast, and an interface for an agent. Each principle has a primary source. They work with any framework.",
       "version": "0.2.2"
+    },
+    {
+      "name": "react-kit",
+      "source": "./plugins/react-kit",
+      "description": "Skills to build a React app with the @odere-pro components: set up, build, compose, theme, review, test, debug and upgrade. They read the facts of the installed version, so the advice fits the app.",
+      "version": "0.5.0"
     },
     {
       "name": "storybook-kit",

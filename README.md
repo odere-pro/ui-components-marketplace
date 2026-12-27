@@ -6,7 +6,7 @@ timestamp: 2026-12-23T12:00:00Z
 
 # ui-components-marketplace
 
-A Claude Code marketplace with 4 plugins for work on user interfaces. Add the marketplace, then install the plugins that you need.
+A Claude Code marketplace with 5 plugins for work on user interfaces. Add the marketplace, then install the plugins that you need.
 
 ## Plugins
 
@@ -14,12 +14,15 @@ A Claude Code marketplace with 4 plugins for work on user interfaces. Add the ma
 |---|---|
 | `astro-kit` | Skills to build an Astro app with the `@odere-pro` components: set up, build, compose, theme, check, test, debug and upgrade. It brings `design-principles` and `storybook-kit` |
 | `svelte-kit` | The same for a Svelte or SvelteKit app: set up, build, compose, theme, review, test, debug and upgrade. It brings `design-principles` and `storybook-kit` |
+| `react-kit` | The same for a React app: set up, build, compose, theme, review, test, debug and upgrade. It brings `design-principles` and `storybook-kit`. It waits for the first release of the React package |
 | `design-principles` | Skills to design and review an interface, with a source for each principle. For any framework |
 | `storybook-kit` | Skills to set up, design, write, test, debug, audit, upgrade and extend a Storybook |
 
 ## Status
 
-The 4 plugins are ready. The component packages are on npm since version 0.4.0, and `astro-kit` and `svelte-kit` read the facts of the installed version.
+4 plugins are ready. The Astro and Svelte packages are on npm since version 0.4.0, and `astro-kit` and `svelte-kit` read the facts of the installed version.
+
+`react-kit` is written and tested with a local build of the React package. That package is not on npm yet, so an app cannot use the plugin before its first release.
 
 ## Install
 
@@ -34,7 +37,13 @@ For a Svelte or SvelteKit app, use `svelte-kit`:
 claude plugin install svelte-kit@ui-components-marketplace --scope project
 ```
 
-Each of the 2 needs `design-principles` and `storybook-kit`, and the command installs all 3. `design-principles` and `storybook-kit` work alone and with any framework. To install only one of them, use its name:
+For a React app, use `react-kit` after the React package has its first release:
+
+```bash
+claude plugin install react-kit@ui-components-marketplace --scope project
+```
+
+Each of the 3 needs `design-principles` and `storybook-kit`, and the command installs all 3. `design-principles` and `storybook-kit` work alone and with any framework. To install only one of them, use its name:
 
 ```bash
 claude plugin install design-principles@ui-components-marketplace --scope project
@@ -60,7 +69,7 @@ Updates are off by default for a marketplace that you add. Run `claude plugin ma
 
 ## The components
 
-The components come from npm, for example `@odere-pro/ui-components-kit-astro` or `@odere-pro/ui-components-kit-svelte`. Their source and their Storybook are in the repo `odere-pro/ui-components-kit`. Each package holds the facts of its components, and the plugin of the library reads the facts of the version that your app has.
+The components come from npm, for example `@odere-pro/ui-components-kit-astro` or `@odere-pro/ui-components-kit-svelte`. The React package is not there yet. Their source and their Storybook are in the repo `odere-pro/ui-components-kit`. Each package holds the facts of its components, and the plugin of the library reads the facts of the version that your app has.
 
 ## Develop
 

@@ -1,0 +1,24 @@
+{
+  "name": "store-desk",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "vite build && vite build --ssr src/server.tsx --outDir dist/server",
+    "start": "node dist/server/server.js"
+  },
+  "dependencies": {
+    "@odere-pro/ui-components-kit-core": "0.5.0",
+    "@odere-pro/ui-components-kit-css": "0.5.0",
+    "@odere-pro/ui-components-kit-react": "0.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.4"
+  }
+}

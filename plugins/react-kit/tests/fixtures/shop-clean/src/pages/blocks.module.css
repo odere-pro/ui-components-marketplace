@@ -1,0 +1,12 @@
+.blocks {
+  display: grid;
+  grid-template-columns: minmax(min(100%, 340px), 1fr);
+  gap: var(--ui-space-7);
+  border: 1px solid var(--ui-color-line);
+}
+
+@media print {
+  .blocks {
+    color: black;
+  }
+}

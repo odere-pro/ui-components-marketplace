@@ -1,0 +1,4 @@
+.blocks {
+  display: grid;
+  gap: var(--ui-space-7);
+}

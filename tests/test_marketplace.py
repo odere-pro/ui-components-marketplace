@@ -17,6 +17,7 @@ def _json(path: Path) -> dict[str, Any]:
     return loaded
 
 
+LIBRARIES = {"astro-kit": "AK", "react-kit": "RK", "svelte-kit": "SV"}
 ENTRIES = _json(ROOT / ".claude-plugin" / "marketplace.json")["plugins"]
 
 
@@ -48,13 +49,12 @@ def test_only_a_plugin_of_a_component_library_needs_the_other_plugins() -> None:
         if path.is_dir()
     }
     both = ["design-principles", "storybook-kit"]
-    assert needs == {"astro-kit": both, "design-principles": [], "storybook-kit": [], "svelte-kit": both}
+    assert needs == {**dict.fromkeys(LIBRARIES, both), "design-principles": [], "storybook-kit": []}
 
 
 def test_the_plugins_of_the_libraries_share_the_major_and_minor_version() -> None:
     versions = {entry["name"]: entry["version"] for entry in ENTRIES}
-    astro, svelte = (versions[name].rsplit(".", 1)[0] for name in ("astro-kit", "svelte-kit"))
-    assert astro == svelte
+    assert len({versions[name].rsplit(".", 1)[0] for name in LIBRARIES}) == 1
 
 
 TWINS = [
@@ -75,16 +75,22 @@ TWINS = [
 
 
 def _shape(text: str) -> str:
-    for name, code in (("astro", "AK"), ("svelte", "SV")):
+    for plugin, code in LIBRARIES.items():
+        name = plugin.removesuffix("-kit")
         text = text.replace(name, "lib").replace(name.upper(), "LIB").replace(f'"{code}-', '"XX-')
+    text = text.replace('".tsx"', '".lib"')
     return re.sub(r"\s+|,(?=\s*[\])}])", "", text)
 
 
+def _module(plugin: str, name: str) -> str:
+    package = f"ui_{plugin.removesuffix('-kit')}"
+    return (ROOT / "plugins" / plugin / "src" / package / f"{name}.py").read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize("plugin", ["react-kit", "svelte-kit"])
 @pytest.mark.parametrize("name", TWINS)
-def test_the_twin_modules_of_the_2_libraries_are_equal(name: str) -> None:
-    astro = (ROOT / "plugins/astro-kit/src/ui_astro" / f"{name}.py").read_text(encoding="utf-8")
-    svelte = (ROOT / "plugins/svelte-kit/src/ui_svelte" / f"{name}.py").read_text(encoding="utf-8")
-    assert _shape(astro) == _shape(svelte)
+def test_the_twin_modules_of_the_libraries_are_equal(name: str, plugin: str) -> None:
+    assert _shape(_module("astro-kit", name)) == _shape(_module(plugin, name))
 
 
 @pytest.mark.parametrize("name", ["design-principles", "storybook-kit"])
@@ -115,7 +121,8 @@ def test_a_joined_case_loads_a_plugin_of_a_library_and_one_that_it_needs(case: P
     launcher = "''''exec python3 -I \"$0\" \"$@\" # '''"
     assert (case / "scaffold.py").read_text(encoding="utf-8").splitlines()[0] == launcher
     names = [entry.strip().removeprefix("../../") for entry in listed.group(1).split(",")]
-    assert names[0] == ("svelte-kit" if case.name.startswith("svelte-") else "astro-kit")
+    assert names[0] == f"{case.name.split('-')[0]}-kit"
+    assert names[0] in LIBRARIES
     assert set(names[1:]) < {"design-principles", "storybook-kit"}
     for name in names:
         started = name.replace("-", r"\-")

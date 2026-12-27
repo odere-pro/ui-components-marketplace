@@ -10,6 +10,12 @@ This file lists the changes of each plugin release. The owner sets the tags.
 
 ## Not released
 
+### react-kit 0.5.0: the first version
+
+- 8 skills to build a React app with the `@odere-pro` components: set up, build, compose, theme, review, test, debug and upgrade. It is the counterpart of `astro-kit` and `svelte-kit`.
+- 3 commands: `facts`, `audit` and `theme`. The codes `RK-12`, `RK-13` and `RK-14` find what React drops with no error on the page.
+- The React package is not on npm yet. The tests use the facts of a local build of version 0.5.0. No model has run the eval cases yet.
+
 ### astro-kit 0.5.0: the facts of version 0.5.0
 
 - The test apps and the examples use the facts of version 0.5.0 of the packages. The eval cases have the new version number too, and no model has run them since.

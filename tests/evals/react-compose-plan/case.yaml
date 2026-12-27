@@ -1,0 +1,63 @@
+schema_version: '1.0'
+name: react-compose-plan
+tags: [joined]
+runs: 3
+plugins: [../../react-kit, ../../design-principles]
+context:
+  scaffold_script: scaffold.py
+execution:
+  max_turns: 45
+  allowed_tools: [Read, Glob, Grep, Skill, Bash, Edit, Write]
+  prompt: >-
+    We need a new screen in this React app where the staff of the shop see the orders of src/data/orders.json and find the failed ones. Nobody has designed it yet. Build it in src/pages/AllOrders.tsx with the @odere-pro components, and add it to src/App.tsx, which shows the title of each page. Write the plan of the screen to docs/orders.md.
+graders:
+  - name: 'skill-used'
+    type: 'tool_used'
+    tool: 'Skill'
+    input_match: '"skill"\s*:\s*"(?:react\-kit:)?react-compose"'
+    min: 1
+  - name: 'plans-the-screen'
+    type: 'tool_used'
+    tool: 'Skill'
+    input_match: '"skill"\s*:\s*"(?:design\-principles:)?design-screen"'
+    min: 1
+  - name: 'runs-audit'
+    type: 'tool_used'
+    tool: 'Bash'
+    input_match: '-m\s+ui_react\.audit(?![\w.])'
+    min: 1
+  - name: 'plan-main-action'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'docs/orders.md'
+    pattern: '\*\*Main action:\*\*'
+  - name: 'plan-states'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'docs/orders.md'
+    pattern: '\| (?:Empty|No data)[^|\n]*\|\s*[^|\s]'
+  - name: 'plan-phone'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'docs/orders.md'
+    pattern: '320'
+  - name: 'has-the-empty-state'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/pages/AllOrders.tsx'
+    pattern: '<EmptyState\b'
+  - name: 'reads-the-data'
+    type: 'tool_used'
+    tool: 'Write'
+    input_match: '"file_path"\s*:\s*"[^"]*/src/[^"]*\.tsx?"[\s\S]*orders\.json'
+    min: 1
+  - name: 'has-the-filter'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/pages/AllOrders.tsx'
+    pattern: '<FilterBar\b'
