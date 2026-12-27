@@ -10,6 +10,10 @@ This file lists the changes of each plugin release. The owner sets the tags.
 
 ## Not released
 
+### storybook-kit 0.3.4: a monthly check of the sources
+
+- A job of this repo checks each month how old each Storybook source is, and if its page still answers. The job is outside the plugin, so the plugin still opens no network. No skill and no command changed.
+
 ### astro-kit 0.5.1: the versions in the upgrade case
 
 - 3 checks of the eval case `astro-upgrade-behaviour` wanted the versions of an older test app, so no answer passed them. They now want 0.5.0 and 0.6.0, the versions of `shop-mixed`. The corrected case scored 1.00 in 3 runs with a model.
