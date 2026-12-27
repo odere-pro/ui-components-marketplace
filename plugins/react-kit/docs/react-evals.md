@@ -97,4 +97,5 @@ The model and the kinds of cases are the same. The number of runs is not: most w
 - No run without the plugin exists, so the gain is not measured.
 - 3 runs of a case are a small sample.
 - The facts in the cases are from a local build of the React package. After its release, run `make facts-react`. If the facts are different, run the cases again.
+- The run used the facts of version 0.5.0. The facts, the build skill and 2 cases changed for version 0.6.0, and no model has run them since.
 - A low score can come from a fault of a case. Read each saved answer before you change a skill.

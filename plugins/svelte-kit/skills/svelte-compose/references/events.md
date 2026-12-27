@@ -13,7 +13,7 @@ Bottom line: an event changes `$state`, and the props of the other parts follow 
 1. Read the table "Events" in the facts file of each part. It gives the name, the content of `event.detail`, and if the page can cancel the event.
 2. Write 1 line for each event: who sends it, what the page does, what the user sees.
 3. Do the work first, then show the result. An action that failed gets an error text, not a message of success.
-4. Read the heading "Needs". Some parts need a prop or an attribute that names another part, such as `table` of the FilterBar.
+4. Read the heading "Needs". Some parts need a prop or an attribute that names another part, such as `table` or `list` of the FilterBar.
 
 ```svelte
 <script lang="ts">

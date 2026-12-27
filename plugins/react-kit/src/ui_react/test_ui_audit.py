@@ -253,7 +253,7 @@ def test_the_examples_of_the_facts_give_no_finding(app: Write, fixtures: Path, c
 def test_an_import_of_a_package_that_the_app_does_not_name_is_a_fault(app: Write, capsys: Capture) -> None:
     root = app(
         {
-            "package.json": '{"dependencies": {"@odere-pro/ui-components-kit-css": "0.5.0"}}',
+            "package.json": '{"dependencies": {"@odere-pro/ui-components-kit-css": "0.6.0"}}',
             "src/a.tsx": f"{ICONS}import '@odere-pro/ui-components-kit-css/theme.css';\n",
             "src/b.css": "",
         }
@@ -270,7 +270,7 @@ def test_a_page_with_no_package_file_above_it_is_not_judged(tmp_path: Path) -> N
 
 
 def test_the_nearest_package_file_names_the_packages_of_a_page(app: Write) -> None:
-    own = '{"devDependencies": {"@odere-pro/ui-components-kit-icons": "0.5.0"}}'
+    own = '{"devDependencies": {"@odere-pro/ui-components-kit-icons": "0.6.0"}}'
     root = app({"package.json": "{}", "apps/shop/package.json": own, "apps/shop/src/a.tsx": ICONS})
     assert audit.main(["--root", str(root)]) == 0
 

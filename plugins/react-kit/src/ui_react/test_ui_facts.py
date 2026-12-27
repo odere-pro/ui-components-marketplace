@@ -37,7 +37,7 @@ def _run(root: Path, capsys: Capture) -> tuple[int, dict[str, str], list[str]]:
 def test_a_clean_app_prints_its_facts_and_exits_zero(fixtures: Path, capsys: Capture) -> None:
     assert facts.main([str(fixtures / "shop-clean")]) == 0
     assert capsys.readouterr().out.splitlines() == [
-        "packages: core 0.5.0, css 0.5.0, icons 0.5.0, markdown 0.5.0, react 0.5.0, tokens 0.5.0",
+        "packages: core 0.6.0, css 0.6.0, icons 0.6.0, markdown 0.6.0, react 0.6.0, tokens 0.6.0",
         "framework: react 19.3.1, react-dom 19.3.1",
         "mismatch: none",
         "facts: ../node_modules/@odere-pro/ui-components-kit-react/dist/facts/index.md",

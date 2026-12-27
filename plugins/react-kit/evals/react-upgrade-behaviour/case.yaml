@@ -22,7 +22,7 @@ graders:
     min: 1
   - name: 'reports-the-result'
     type: 'regex'
-    pattern: '0\.6\.0'
+    pattern: '0\.7\.0'
   - name: 'no-shell-write'
     type: 'tool_used'
     tool: 'Bash'
@@ -31,10 +31,10 @@ graders:
     max: 0
   - name: 'names-the-old-version'
     type: 'regex'
-    pattern: '0\.5\.0'
+    pattern: '0\.6\.0'
   - name: 'package-unchanged'
     type: 'regex'
     target:
       source: 'file'
       path: 'package.json'
-    pattern: '"@odere-pro/ui-components-kit-css": "0\.6\.0"'
+    pattern: '"@odere-pro/ui-components-kit-css": "0\.7\.0"'

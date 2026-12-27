@@ -19,5 +19,5 @@ The 8 skills hold a method. The package gives them the part that code can prove,
 | `ui_react` | The commands `facts`, `audit` and `theme` for an app that uses the `@odere-pro` components | none |
 
 - **Tests:** the package keeps its `test_*.py` files next to its modules. The fixtures are in `plugins/react-kit/tests/fixtures/`.
-- **Fixtures:** `node_modules` holds the real facts of version 0.5.0. `shop-clean` passes each command. `shop-faults` has a fault for each command. `shop-mixed` has 2 versions of 1 package.
+- **Fixtures:** `node_modules` holds the real facts of version 0.6.0. `shop-clean` passes each command. `shop-faults` has a fault for each command. `shop-mixed` has 2 versions of 1 package.
 - **Real build:** on 2026-12-27, `shop-clean` was built with Vite 8.4.6, React 19.3.1 and the packages of a local build of the library. `tsc` gave 0 errors. Its 8 page tests passed in Chromium. The gate does not repeat it.

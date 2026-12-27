@@ -54,7 +54,7 @@ graders:
     target:
       source: 'file'
       path: 'src/routes/settings/+page.svelte'
-    pattern: '<button[^>]*\btype="submit"|key(?:down|press)'
+    pattern: '<button[^>]*\btype="submit"|<Button\b[^<]*?\ssubmit(?=[\s/>]|=\{true\})|key(?:down|press)'
   - name: 'the-file-reaches-the-server'
     type: 'regex'
     target:

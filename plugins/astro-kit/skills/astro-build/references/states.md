@@ -13,9 +13,12 @@ Bottom line: a part is done when it shows its data, no data, an error, a wait an
 | No data | Why the place is empty, and 1 next step | `EmptyState` in `index.md` |
 | Error of a load | What went wrong, and a way to try again | `ErrorNote` in `index.md` |
 | Error of a form value | The message at the field, and the value that the user wrote | See "The error of a form value" below |
-| Wait | Words that say what the app does now | The table "Props" of the component, or a text with `role="status"` |
+| More than 1 error in a form | Each error in 1 list, with a link to its field | `ErrorSummary` in `index.md`, if it is there |
+| A value that an agent filled | Who filled it, until the user changes it | The prop `filledLabel` of the form part, if the facts name it |
+| Wait | Words that say what the app does now | The table "Props" of the component, such as `sendingLabel` of the Button, or a text with `role="status"` |
 | Long text | The whole text or a clear cut, and no sideways scroll | A test with a name of 60 characters and a word of 40 |
 | Many rows | A name for the table, and a filter or pages | The pattern for a table with a filter |
+| A sum of the rows | A last row that a filter does not hide | The prop `total` of the table, if the facts name it |
 
 ## The error of a form value
 
@@ -31,15 +34,10 @@ The last way works for each part that holds 1 native control: a short text, a lo
 <form id="store-form" novalidate>
   <Field label="Store name (required)" name="store" required />
   <p id="store-error" class="error" hidden>Enter the name of the store.</p>
-  <Button id="send-store" label="Send the store" />
-  <button type="submit" hidden></button>
+  <Button label="Send the store" submit />
 </form>
 
 <script>
-  document.addEventListener('click', ({ target }) => {
-    const button = (target as Element).closest('#send-store');
-    if (button) button.closest('form')?.requestSubmit();
-  });
   document.addEventListener('submit', (event) => {
     const form = event.target as HTMLFormElement;
     if (form.id !== 'store-form') return;
@@ -55,8 +53,9 @@ The last way works for each part that holds 1 native control: a short text, a lo
 </script>
 ```
 
-- Give each part with a check its own error text. Mark each wrong part, then move the focus to the first one.
-- Keep the hidden button. A Button does not send a form, and Enter sends a form of 2 or more text fields only when a submit button exists.
+- Give each part with a check its own error text. Mark each wrong part, then move the focus to the first one. An ErrorSummary moves the focus itself, so do not move it too.
+- Send the form with the prop `submit` of the Button. Enter then sends it too. The attribute `type="submit"` has no effect.
+- If the facts of the Button do not name `submit`, give the Button an `id` and call `form.requestSubmit()` in a listener for `click`. Then add `<button type="submit" hidden></button>`: Enter needs it in a form of 2 or more text fields.
 - A group of answers has no single control. Put its error text beside the group, and move the focus to its first answer.
 - A server never gives a file back. After an error, ask for the file again.
 - If the part has a `help`, keep its `id` in `aria-describedby` after the `id` of the error.

@@ -9,7 +9,7 @@ timestamp: 2026-12-27T17:30:00Z
 An app with 3 faults. A test runs this command from the plugin folder and compares the output with this page.
 
 ```text
-packages: core 0.5.0, css 0.5.0, icons 0.5.0, markdown 0.5.0, react 0.5.0, tokens 0.5.0
+packages: core 0.6.0, css 0.6.0, icons 0.6.0, markdown 0.6.0, react 0.6.0, tokens 0.6.0
 framework: react 19.3.1, react-dom 19.3.1
 mismatch: none
 facts: ../node_modules/@odere-pro/ui-components-kit-react/dist/facts/index.md

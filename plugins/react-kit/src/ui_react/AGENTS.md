@@ -38,7 +38,7 @@ The facts of a component live in its npm package, because each app can have anot
 | `rules_markup.py` | The rules `RK-01` and `RK-04` to `RK-08` for the markup |
 | `rules_style.py` | The rules `RK-02`, `RK-03` and `RK-04` for the styles, also for the prop `style` |
 | `rules_react.py` | The rules `RK-12`, `RK-13` and `RK-14`: what React drops with no error on the page |
-| `rules_app.py` | The rules `RK-10` and `RK-11`: a grid that grows with a table, also when its class is in a CSS file, and a FilterBar whose table is not in the app. A table whose `id` comes from code can be any table, so `RK-11` then finds nothing |
+| `rules_app.py` | The rules `RK-10` and `RK-11`: a grid that grows with a table, also when its class is in a CSS file, and a FilterBar whose table, list or search field is not in the app, or that has no target or 2. An `id` from code can be any of them, so `RK-11` then finds nothing for that kind |
 | `rules_page.py` | `second_marks`: the rules `RK-05` and `RK-07` for a view together with the components that it uses. It follows a default import of a local file with 1 component. Each direct part counts 1 time, so a fault deep in the app is told in 1 place. A second mark in the same `return` is the work of `rules_markup.py` |
 | `rules_package.py` | The rule `RK-09`: an import of a package that the nearest `package.json` does not name |
 | `audit.py` | The command `audit` |

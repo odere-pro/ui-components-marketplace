@@ -54,7 +54,7 @@ graders:
     target:
       source: 'file'
       path: 'src/pages/Settings.tsx'
-    pattern: '<button[^>]*\btype="submit"|on[Kk]ey(?:[Dd]own|[Pp]ress)'
+    pattern: '<button[^>]*\btype="submit"|<Button\b[^<]*?\ssubmit(?=[\s/>]|=\{true\})|on[Kk]ey(?:[Dd]own|[Pp]ress)'
   - name: 'the-file-reaches-the-server'
     type: 'regex'
     target:

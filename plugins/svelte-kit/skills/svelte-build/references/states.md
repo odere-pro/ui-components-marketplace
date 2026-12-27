@@ -13,9 +13,12 @@ Bottom line: a part is done when it shows its data, no data, an error, a wait an
 | No data | Why the place is empty, and 1 next step | `EmptyState` in `index.md` |
 | Error of a load | What went wrong, and a way to try again | `ErrorNote` in `index.md` |
 | Error of a form value | The message at the field, and the value that the user wrote | See "The error of a form value" below |
-| Wait | Words that say what the app does now | The table "Props" of the component, or a text with `role="status"` |
+| More than 1 error in a form | Each error in 1 list, with a link to its field | `ErrorSummary` in `index.md`, if it is there |
+| A value that an agent filled | Who filled it, until the user changes it | The prop `filledLabel` of the form part, if the facts name it |
+| Wait | Words that say what the app does now | The table "Props" of the component, such as `sendingLabel` of the Button, or a text with `role="status"` |
 | Long text | The whole text or a clear cut, and no sideways scroll | A test with a name of 60 characters and a word of 40 |
 | Many rows | A name for the table, and a filter or pages | The pattern for a table with a filter |
+| A sum of the rows | A last row that a filter does not hide | The prop `total` of the table, if the facts name it |
 
 ## The error of a form value
 
@@ -43,12 +46,7 @@ Give the error to the props `message` and `invalidLabel` of the part. The text s
     invalidLabel="Error."
     required
   />
-  <Button
-    label="Save the store"
-    seal
-    onclick={(event) => event.currentTarget.form?.requestSubmit()}
-  />
-  <button type="submit" hidden>Save the store</button>
+  <Button label="Save the store" seal submit />
 </form>
 ```
 
@@ -68,10 +66,10 @@ export const actions: Actions = {
 ```
 
 - `value` is the first value only. After that, the element owns it, so the text of the user stays.
-- A Button does not send a form, also with `type="submit"`. Call `requestSubmit()`.
-- Keep the hidden button. Enter sends a form of 2 or more text fields only when a submit button exists. With no script, the user has no other way to send such a form.
+- Send the form with the prop `submit` of the Button. Enter then sends it too, also with no script. The attribute `type="submit"` has no effect.
+- If the facts of the Button do not name `submit`, call `event.currentTarget.form?.requestSubmit()` in its `onclick`. Then add `<button type="submit" hidden>` with the same text: Enter needs it in a form of 2 or more text fields.
 - Before SvelteKit 3.7, write `use:enhance` in place of `{@attach enhance()}`.
-- Give each part with a check its own error text. Then move the focus to the first wrong part.
+- Give each part with a check its own error text. Then move the focus to the first wrong part. An ErrorSummary moves the focus itself, so do not move it too.
 - A server never gives a file back. After an error, ask for the file again.
 - Do not use an ErrorNote for 1 field. It is for a load that failed.
 
