@@ -6,7 +6,7 @@ timestamp: 2026-12-22T12:00:00Z
 
 # TODO: devkit_storybook
 
-**Bottom line:** 7 open items. Remove an item when it is done.
+**Bottom line:** 6 open items. Remove an item when it is done.
 
 | Item | Why it is open | Who decides |
 |---|---|---|
@@ -16,4 +16,3 @@ timestamp: 2026-12-22T12:00:00Z
 | `states` does not read a value that a helper function gives, or a type such as `VariantProps<typeof x>` and `(typeof list)[number]` | Each form needs its own reader. The line `type not read` names the prop | owner |
 | `states` does not read `.stories.svelte` files and Vue props | Each one needs its own reader. The skills say to read them by hand | owner |
 | `states` gives `not proven` for each story with a `render` | A reader of markup can accept the form `<Button {...args} />` and nothing else | owner |
-| No job runs the age check `SC-06` | The gate is deterministic, so a person or a scheduled job must run `sources --today <date>` | owner |

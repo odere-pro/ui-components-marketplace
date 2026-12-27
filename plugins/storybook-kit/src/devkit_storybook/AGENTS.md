@@ -45,7 +45,7 @@ A model guesses the version, the framework and the addons of a project. Code rea
 
 - **Requirements:** `SK-01` text reader, `SK-02` facts, `SK-03` upgrade rules, `SK-04` quality rules, `SK-05` audit output and guide, `SK-06` sources. `SK-07` is the command `states`, and `SK-18` is the texts of the plugin. `SK-10` to `SK-17` are the example of each skill.
 - **Exit code:** a root with no Storybook is a finding for `facts` and `audit`, so both exit 1.
-- **Age of a source:** `SC-06` runs only with `--today`. `make lint-sources` does not give it, because a gate that depends on the date fails with no change of the code.
+- **Age of a source:** `SC-06` runs only with `--today`. `make lint-sources` does not give it, because a gate that depends on the date fails with no change of the code. A monthly job of the marketplace runs it.
 - **Proof of a value:** `states` counts a story only when its meta names the component. The arg must then be a literal, or the prop is absent and has a literal default. A `render`, a spread, a `mapping` or a later change of the args stops the proof.
 - **`none` and `not proven`:** `none` says that code read each story of the component, and no story has the value. `not proven` says that code cannot read one of them.
 - **A boolean with no default:** its second value is `false or unset`, because code cannot tell if the component treats them alike.

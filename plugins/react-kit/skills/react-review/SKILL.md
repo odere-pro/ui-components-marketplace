@@ -44,5 +44,5 @@ Give a ranked list of faults with a place and a fix. Code finds the mechanical p
 
 - The type check `tsc` checks types. This skill checks the use of the components. Run both.
 - The command reads text. It does not open the page, so it finds no fault of the layout.
-- It counts the `h1` and the `seal` in 1 `return` of 1 file. A second one in a different component of the page is a question for you.
+- It counts the `h1` and the `seal` of a view together with its parts. A part that it cannot find, or a route that a router picks, is a question for you.
 - The facts of the installed version are the only source of a prop, a place for content or an event. If a file does not name it, it does not exist.

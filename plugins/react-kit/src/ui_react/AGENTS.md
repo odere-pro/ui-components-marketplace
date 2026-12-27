@@ -26,6 +26,7 @@ The facts of a component live in its npm package, because each app can have anot
 | `css.py` | `sheet`: the declarations of a CSS text, each with its selectors, conditions and layer |
 | `colour_names.py` | The 148 colour names of CSS |
 | `colour.py` | `parse`, `over`, `contrast` and `shown`. `shown` cuts to 2 decimals, so 4.499 does not show as 4.50 |
+| `oklch.py` | `srgb`: the sRGB channels of an `oklch()` colour, or `None` when the colour is outside sRGB. `theme` then gives `TH-02`, because each screen shows such a colour differently |
 | `states.py` | The 6 states of a page: the system in dark or light, and `data-mode` under each one. A rule gives yes, no or not known |
 | `cascade.py` | `Styles` and `Cascade`: the value of a variable in 1 state, by importance, layer, weight and order |
 | `theme_data.py` | `load`: the variables, the pairs and the needed ratios of `theme.json` |
@@ -38,6 +39,7 @@ The facts of a component live in its npm package, because each app can have anot
 | `rules_style.py` | The rules `RK-02`, `RK-03` and `RK-04` for the styles, also for the prop `style` |
 | `rules_react.py` | The rules `RK-12`, `RK-13` and `RK-14`: what React drops with no error on the page |
 | `rules_app.py` | The rules `RK-10` and `RK-11`: a grid that grows with a table, also when its class is in a CSS file, and a FilterBar whose table is not in the app. A table whose `id` comes from code can be any table, so `RK-11` then finds nothing |
+| `rules_page.py` | `second_marks`: the rules `RK-05` and `RK-07` for a view together with the components that it uses. It follows a default import of a local file with 1 component. Each direct part counts 1 time, so a fault deep in the app is told in 1 place. A second mark in the same `return` is the work of `rules_markup.py` |
 | `rules_package.py` | The rule `RK-09`: an import of a package that the nearest `package.json` does not name |
 | `audit.py` | The command `audit` |
 

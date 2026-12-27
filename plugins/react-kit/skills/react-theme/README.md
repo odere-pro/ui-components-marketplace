@@ -42,7 +42,7 @@ PYTHONPATH=src python3 -m ui_react.theme --root tests/fixtures/shop-clean --css 
 
 ## Limits
 
-- A ratio comes from the command only. A colour that it cannot read, such as `oklch()`, is a finding and not a pass.
+- A ratio comes from the command only. A colour that it cannot read, such as `lab()` or an `oklch()` colour outside sRGB, is a finding and not a pass.
 - If no variable changes what the owner wants, say so. Do not reach into the component.
 - The command does not read the high contrast setting of the system or the colours of a print page.
 - The skill allows only its Python commands without a question. `npm`, `npx` and the build need the permission of the user.

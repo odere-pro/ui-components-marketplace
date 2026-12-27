@@ -18,7 +18,7 @@ Bottom line: the command finds the first table. You answer the second table with
 | `RK-04` | A `ui-` class in a style or in the markup | A page that breaks with a new version |
 | `RK-05` | A heading level that skips, or a second `h1` | A screen reader user gets a wrong outline |
 | `RK-06` | A field with no label, or an image with no `alt` | A screen reader user does not know the field |
-| `RK-07` | A second `seal` in 1 `return` | The user does not see the main action |
+| `RK-07` | A second `seal` in 1 view, with its parts | The user does not see the main action |
 | `RK-08` | A prop, a value or a component that the installed version does not know | An empty page, or a prop with no effect |
 | `RK-09` | An import of an `@odere-pro` package that `package.json` does not name | A build that stops on a different machine |
 | `RK-10` | A grid that grows with a table inside one of its items | A page that scrolls sideways on a phone |
@@ -31,7 +31,7 @@ Bottom line: the command finds the first table. You answer the second table with
 
 | Question | Evidence to collect |
 |---|---|
-| Does the page have 1 `h1` and 1 `seal`, together with its layout and its parts? | `App.tsx`, the page, and each component of the app on it |
+| Does a part that `audit` does not follow have an `h1` or a `seal`? | A view that a router or a variable picks, a file with 2 components, and an import with a name in braces or an alias other than `@/` and `~/` |
 | Is each component the right one for its need? | The heading "Use something else when" of its facts file |
 | Is a plain `ul` or `ol` a list of short texts? | The facts file of the list component. A list of links or cards stays plain |
 | Can the user send each form with Enter, and does a file reach the server? | A submit button in the form, and the heading "Needs" of the file component |

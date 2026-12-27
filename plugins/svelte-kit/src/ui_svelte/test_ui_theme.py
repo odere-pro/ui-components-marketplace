@@ -77,7 +77,9 @@ def test_a_media_rule_with_no_mode_guard_is_a_finding(run: Run) -> None:
     assert any(line.startswith("TH-01") and "with the system in light" in line for line in out)
 
 
-@pytest.mark.parametrize("value", ["oklch(0.7 0 0)", "currentColor", "var(--gone)", "color-mix(in srgb, red, #000)"])
+@pytest.mark.parametrize(
+    "value", ["lab(70% 0 0)", "oklch(0.7 0.4 150)", "currentColor", "var(--gone)", "color-mix(in srgb, red, #000)"]
+)
 def test_a_value_that_it_cannot_read_is_never_a_pass(run: Run, value: str) -> None:
     code, out = run(f":root {{ {ON}: {value} }}")
     assert code == 1
@@ -102,6 +104,12 @@ def test_a_place_that_it_cannot_judge_is_a_finding(run: Run, css: str) -> None:
     code, out = run(css)
     assert code == 1
     assert "TH-03" in _rules(out)
+
+
+def test_an_oklch_colour_has_a_ratio(run: Run) -> None:
+    _, out = run(f":root {{ {ON}: oklch(100% 0 0); {SEAL}: oklch(51.975% 0.17686 142.495) }}")
+    assert _ratios(out) == ["5.13"] * len(NAMES)
+    assert "TH-02" not in _rules(out)
 
 
 def test_a_colour_of_another_element_that_no_pair_reads_is_no_finding(run: Run) -> None:

@@ -100,7 +100,7 @@ def _component_level(tag: Tag, facts: Catalog, name: str) -> int | None:
     return None if tag.spread else known.level
 
 
-def _levels(file: File, facts: Catalog) -> Iterator[tuple[Tag, int | None]]:
+def levels(file: File, facts: Catalog) -> Iterator[tuple[Tag, int | None]]:
     for tag in file.page.tags:
         found = HEADING.fullmatch(tag.name)
         if found:
@@ -116,7 +116,7 @@ def _levels(file: File, facts: Catalog) -> Iterator[tuple[Tag, int | None]]:
 def headings(file: File, facts: Catalog) -> Iterator[Finding]:
     before: tuple[Tag, int | None] | None = None
     first: set[int] = set()
-    for tag, level in _levels(file, facts):
+    for tag, level in levels(file, facts):
         if level == 1 and not tag.conditional:
             if tag.root in first:
                 yield at("RK-05", file, tag.offset, f"<{tag.name}> gives a second h1: a page has 1")
@@ -163,7 +163,7 @@ def _on(tag: Tag) -> bool:
     return item is not None and (item.kind == FLAG or (item.kind == CODE and item.value == "true"))
 
 
-def _with_seal(file: File, facts: Catalog) -> Iterable[Tag]:
+def with_seal(file: File, facts: Catalog) -> Iterable[Tag]:
     for tag, name in file.used():
         known = facts.get(name)
         if known and "seal" in known.props and not tag.conditional and _on(tag):
@@ -172,7 +172,7 @@ def _with_seal(file: File, facts: Catalog) -> Iterable[Tag]:
 
 def seals(file: File, facts: Catalog) -> Iterator[Finding]:
     first: dict[int, int] = {}
-    for tag in _with_seal(file, facts):
+    for tag in with_seal(file, facts):
         if tag.root in first:
             line = file.place(first[tag.root]).line
             yield at("RK-07", file, tag.offset, f"<{tag.name}> is a second seal: line {line} has the first")

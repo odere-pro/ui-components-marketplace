@@ -64,6 +64,7 @@ TWINS = [
     "colour_names",
     "css",
     "files",
+    "oklch",
     "packages",
     "rule",
     "rules_package",

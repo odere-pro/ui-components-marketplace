@@ -35,7 +35,7 @@ Bottom line: write each colour in 3 blocks. The first is the dark mode, and the 
 | Code | What it means | The fix |
 |---|---|---|
 | `TH-01` | A pair is below the ratio that it needs | Make the front lighter or darker, or change the ground |
-| `TH-02` | The command cannot read the value | Write the colour as hex, `rgb()` or `hsl()` |
+| `TH-02` | The command cannot read the value, or an `oklch()` colour is outside sRGB | Write the colour as hex, `rgb()`, `hsl()` or `oklch()`. If it is outside sRGB, lower its chroma |
 | `TH-03` | The command cannot say where the rule works | Put the value on `:root` or in 1 of the 3 blocks |
 | `TH-04` | The installed theme has no such variable | Correct the name with `theme.md` |
 | `TH-05` | 1 mode has 2 values | Make the blocks equal |

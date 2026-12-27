@@ -44,7 +44,7 @@ need | system dark | system light | data-mode dark | data-mode light | pair
    3 |        4.25 |         3.00 |           4.25 |            3.00 | chart context on side
    3 |        7.05 |         9.56 |           7.05 |            9.56 | filled part on track
 TH-01 src/styles/theme.css:3, src/styles/theme.css:2 on-seal on seal is 4.37 and needs 4.5, in system dark, system light, data-mode dark: --ui-color-on-seal #ffffff and --ui-color-seal #7a5cff
-TH-02 src/styles/theme.css:4 cannot read the value `oklch(0.7 0 0)` of --ui-color-muted, so there is no ratio for edge of a swatch on the done wash, edge of a swatch on the error wash, lead on mesh-spot, muted icon on the quiet fill on surface, muted on page, muted on side, muted on surface
+TH-02 src/styles/theme.css:4 cannot read the value `lab(70% 0 0)` of --ui-color-muted, so there is no ratio for edge of a swatch on the done wash, edge of a swatch on the error wash, lead on mesh-spot, muted icon on the quiet fill on surface, muted on page, muted on side, muted on surface
 TH-04 src/styles/theme.css:5 --ui-color-acent is not a variable of the installed theme
 TH-05 --ui-color-seal has 2 values for the light mode: #7a5cff in system light; #4b2bd6 in data-mode light, data-mode light with the system in dark
 theme: 31 pairs in 4 states, 4 findings

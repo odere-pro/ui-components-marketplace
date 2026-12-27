@@ -3,8 +3,11 @@ from __future__ import annotations
 import pytest
 
 from ui_astro.colour import Colour, contrast, over, parse, shown
+from ui_astro.oklch import srgb
 
 pytestmark = pytest.mark.req("AS-05")
+
+OKLCH = ["oklch(0.7 0.4 150)", "oklch(0.7, 0.1, 30)", "oklch(0.7 0.1)", "oklch(0.7 0.1 30px)", "oklch(from red l c h)"]
 
 
 def _hex(colour: Colour | None) -> str:
@@ -29,6 +32,12 @@ def _hex(colour: Colour | None) -> str:
         ("rgb(100% 0% 0%)", "ff0000ff"),
         ("hsl(120, 100%, 25%)", "008000ff"),
         ("hsl(0.5turn 100% 50%)", "00ffffff"),
+        ("oklch(51.975% 0.17686 142.495)", "008000ff"),
+        ("oklch(100% 0 0)", "ffffffff"),
+        ("OKLCH(0.55 37.5% 345deg / 50%)", "ac478580"),
+        ("oklch(50% 0.2 270)", "3b51d3ff"),
+        ("oklch(none none none)", "000000ff"),
+        ("oklch(0.628 0.2577 29.23)", "ff0000ff"),
     ],
 )
 def test_a_colour_is_read(text: str, wanted: str) -> None:
@@ -37,7 +46,7 @@ def test_a_colour_is_read(text: str, wanted: str) -> None:
 
 @pytest.mark.parametrize(
     "text",
-    ["", "oklch(0.7 0 0)", "color-mix(in srgb, red, blue)", "light-dark(#fff, #000)", "currentColor", "#12345", "10px"],
+    ["", "lab(70% 0 0)", "color-mix(in srgb, red, blue)", "light-dark(#fff, #000)", "currentColor", "#12345", "10px"],
 )
 def test_a_value_that_is_not_known_gives_no_colour(text: str) -> None:
     assert parse(text) is None
@@ -64,6 +73,13 @@ def test_a_ratio_is_never_rounded_up() -> None:
     assert [shown(4.4999), shown(4.5), shown(21.0)] == ["4.49", "4.50", "21.00"]
 
 
-@pytest.mark.parametrize("text", ["rgb(1 2)", "rgb(from red r g b)", "rgb(none 0 0)", "rgb(1px 2 3)", "inherit"])
+@pytest.mark.parametrize(
+    "text", ["rgb(1 2)", "rgb(from red r g b)", "rgb(none 0 0)", "rgb(1px 2 3)", "inherit", *OKLCH]
+)
 def test_a_call_with_a_part_that_is_not_known_gives_no_colour(text: str) -> None:
     assert parse(text) is None
+
+
+@pytest.mark.parametrize(("chroma", "inside"), [(0.2577, True), (0.262, False)])
+def test_red_is_the_edge_of_srgb(chroma: float, inside: bool) -> None:
+    assert (srgb(0.628, chroma, 29.23) is not None) is inside

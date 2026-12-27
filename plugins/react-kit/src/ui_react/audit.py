@@ -13,6 +13,7 @@ from ui_react.rule import Finding
 from ui_react.rules_app import RULES as APP_RULES
 from ui_react.rules_markup import RULES as MARKUP_RULES
 from ui_react.rules_package import undeclared
+from ui_react.rules_page import RULES as PAGE_RULES
 from ui_react.rules_react import RULES as REACT_RULES
 from ui_react.rules_style import RULES as STYLE_RULES
 
@@ -55,7 +56,10 @@ def main(argv: list[str] | None = None) -> int:
         if facts is None:
             print(f"audit: {REACT} has no facts for this app, so nothing is checked")
             return 1
-        found = {*audit(root, files, facts), *(item for rule in APP_RULES for item in rule(files, app, facts))}
+        found = {
+            *audit(root, files, facts),
+            *(item for rule in (*APP_RULES, *PAGE_RULES) for item in rule(files, app, facts)),
+        }
         skipped = [] if args.file else [f"not read: {rel(root, path)} is not CSS" for path in tree(root, UNREAD)]
     except BadInput as exc:
         print(f"audit: {exc}", file=sys.stderr)
