@@ -10,6 +10,15 @@ This file lists the changes of each plugin release. The owner sets the tags.
 
 ## Not released
 
+### astro-kit 0.5.3: the `h1` and the `seal` of a whole page
+
+- `AK-05` and `AK-07` count a page together with its layout and its parts. Before, a second `h1` in the layout was a question for the agent.
+- `audit` follows a relative import, `@/` and `~/`. It reports nothing for a part that it cannot find.
+
+### svelte-kit 0.5.3: the `h1` and the `seal` of a whole page
+
+- The same change for `SV-05` and `SV-07`. `audit` reads each `+layout.svelte` above the page, with the groups and the `@` reset, and each part that they use.
+
 ### astro-kit 0.5.2: `theme` reads `oklch()`
 
 - The command `theme` computes the ratio of an `oklch()` colour. A colour outside sRGB still gives `TH-02` and no ratio, because each screen shows it differently.

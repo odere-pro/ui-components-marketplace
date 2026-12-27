@@ -44,5 +44,5 @@ Give a ranked list of faults with a place and a fix. Code finds the mechanical p
 
 - The command `svelte-check` of the Svelte tools checks types. This skill checks the use of the components. Run both.
 - The command reads text. It does not open the page, so it finds no fault of the layout.
-- It checks each file alone. A second `h1` or a second `seal` in the layout is a question for you.
+- It counts the `h1` and the `seal` of a page together with its layouts and its parts. A part that it cannot find is a question for you.
 - The facts of the installed version are the only source of a prop, a snippet or an event. If a file does not name it, it does not exist.

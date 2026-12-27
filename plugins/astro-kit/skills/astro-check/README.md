@@ -45,5 +45,5 @@ PYTHONPATH=src python3 -m ui_astro.audit --root tests/fixtures/shop-clean
 ## Limits
 
 - The command reads text. It does not open the page, so it finds no fault of the layout.
-- It checks each file alone. A second `h1` or a second `seal` in the layout is a question for you.
+- It counts the `h1` and the `seal` of a page together with its layout and its parts. A part that it cannot find is a question for you.
 - The facts of the installed version are the only source of a prop, a slot or an event. If a file does not name it, it does not exist.
