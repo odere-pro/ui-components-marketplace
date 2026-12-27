@@ -8,6 +8,13 @@ timestamp: 2026-12-23T19:30:00Z
 
 Bottom line: version 0.3.0 shows no gain over version 0.2.0 in the scores. Its 3 new cases pass with the old skills too, because the facts of the package already teach the new parts. Version 0.2.0 was equal or better than 0.1.0 in each behaviour case, but most gains were small.
 
+## Version 0.5.1: the corrected upgrade case
+
+Model: `claude-sonnet-5-6`, on 2026-12-27. `astro-upgrade-behaviour` ran 3 times and scored 1.00 in each run. The cost was 1.24 USD at list price.
+
+- Before the correction, 3 checks wanted the versions of an older test app. No answer passed them after the app changed.
+- No other case ran with this version, and no run without the plugin was made.
+
 ## Version 0.3.0: the new form parts
 
 Model: `claude-sonnet-5-6`, on 2026-12-24. "Old skills" is version 0.2.0 with the new facts and the new cases. Each behaviour case ran 3 times. A cell gives the mean score of the run, before the correction of the cases below.

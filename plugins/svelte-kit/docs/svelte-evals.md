@@ -61,6 +61,13 @@ The corrected checks pass on the 8 saved answers of these 4 cases. They fail on 
 
 The judge is not changed. It refused 1 answer of `svelte-compose-behaviour` that has each point of its text. Its refused answer of `svelte-debug-behaviour` is not saved, so the cause is not known.
 
+## Version 0.5.1: the corrected upgrade case
+
+Model: `claude-sonnet-5-6`, on 2026-12-27. `svelte-upgrade-behaviour` ran 3 times and scored 1.00 in each run. The cost was 1.16 USD at list price.
+
+- Before the correction, 3 checks wanted the versions of an older test app. No answer passed them after the app changed.
+- No other case ran with this version, and no run without the plugin was made.
+
 ## Run them
 
 1. Ask the owner.
