@@ -19,12 +19,12 @@ This file lists the changes of each plugin release. The owner sets the tags.
 
 ### astro-kit 0.5.1: the versions in the upgrade case
 
-- 3 checks of the eval case `astro-upgrade-behaviour` wanted the versions of an older test app, so no answer passed them. They now want 0.5.0 and 0.6.0, the versions of `shop-mixed`. No model has run the corrected case yet.
+- 3 checks of the eval case `astro-upgrade-behaviour` wanted the versions of an older test app, so no answer passed them. They now want 0.5.0 and 0.6.0, the versions of `shop-mixed`. The corrected case scored 1.00 in 3 runs with a model.
 - A test compares the versions in each upgrade case with its app.
 
 ### svelte-kit 0.5.1: the versions in the upgrade case
 
-- The same correction in `svelte-upgrade-behaviour`.
+- The same correction in `svelte-upgrade-behaviour`. It also scored 1.00 in 3 runs.
 - The list of open items no longer says that no eval case has run. `plugins/svelte-kit/docs/svelte-evals.md` has the results of the first run.
 
 ### astro-kit 0.5.0: the facts of version 0.5.0
