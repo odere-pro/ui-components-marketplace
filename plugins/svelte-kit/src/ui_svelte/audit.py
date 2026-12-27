@@ -13,6 +13,7 @@ from ui_svelte.rule import Finding
 from ui_svelte.rules_app import SOURCES, lost_filters
 from ui_svelte.rules_markup import RULES as MARKUP_RULES
 from ui_svelte.rules_package import undeclared
+from ui_svelte.rules_page import second_marks
 from ui_svelte.rules_style import RULES as STYLE_RULES
 from ui_svelte.rules_svelte import RULES as SVELTE_RULES
 
@@ -63,8 +64,9 @@ def main(argv: list[str] | None = None) -> int:
         if facts is None:
             print(f"audit: {SVELTE} has no facts for this app, so nothing is checked")
             return 1
-        lost = lost_filters(files, load(root, SOURCES), facts)
-        findings = sorted({*audit(root, files, facts), *lost}, key=lambda finding: finding.order)
+        app = load(root, SOURCES)
+        whole = [*lost_filters(files, app, facts), *second_marks(files, app, facts)]
+        findings = sorted({*audit(root, files, facts), *whole}, key=lambda finding: finding.order)
         skipped = unread(files)
     except BadInput as exc:
         print(f"audit: {exc}", file=sys.stderr)

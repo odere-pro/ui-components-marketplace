@@ -53,4 +53,4 @@ Build the screen from the pattern of the installed version, then join its parts 
 
 - The facts of the installed version are the only source of a prop, a snippet or an event. If a file does not name it, it does not exist.
 - The skill allows only its Python commands without a question. `npm`, `npx` and the build need the permission of the user.
-- The command `audit` counts the `seal` in 1 file. The sum of the layout and the page is your work.
+- The command `audit` counts the `seal` of a page together with its layouts and its parts. A part that it cannot find is your work.
