@@ -6,9 +6,11 @@ import re
 from dataclasses import dataclass
 
 from ui_svelte.colour_names import NAMES
+from ui_svelte.oklch import FULL_CHROMA, srgb
 
 HEX = re.compile(r"#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})", re.I)
 CALL = re.compile(r"(rgb|hsl)a?\(\s*([^()]*?)\s*\)", re.I)
+OKLCH = re.compile(r"oklch\(\s*([^(),]*?)\s*\)")
 NUMBER = re.compile(r"[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?")
 ANGLES = {"": 1.0, "deg": 1.0, "turn": 360.0, "grad": 0.9, "rad": 180 / math.pi}
 LINEAR_LIMIT = 0.04045
@@ -63,6 +65,20 @@ def _call(kind: str, body: str) -> Colour | None:
     return Colour(_clamp(first), _clamp(second), _clamp(third), _clamp(alpha))
 
 
+def _oklch(body: str) -> Colour | None:
+    parts = ["0" if part == "none" else part for part in _parts(body)]
+    if len(parts) not in (3, 4):
+        return None
+    share = {"": 1.0, "%": 0.01}
+    lightness, hue = _number(parts[0], share), _number(parts[2], ANGLES)
+    chroma = _number(parts[1], {"": 1.0, "%": FULL_CHROMA / 100})
+    alpha = _number(parts[3], share) if len(parts) == 4 else 1.0
+    if lightness is None or chroma is None or hue is None or alpha is None:
+        return None
+    found = srgb(_clamp(lightness), max(0.0, chroma), hue)
+    return Colour(*found, _clamp(alpha)) if found else None
+
+
 def parse(text: str) -> Colour | None:
     value = text.strip().lower()
     if value == "transparent":
@@ -70,6 +86,9 @@ def parse(text: str) -> Colour | None:
     found = HEX.fullmatch(f"#{NAMES[value]}" if value in NAMES else value)
     if found:
         return _hex(found.group(1))
+    polar = OKLCH.fullmatch(value)
+    if polar:
+        return _oklch(polar.group(1))
     call = CALL.fullmatch(value)
     return _call(call.group(1), call.group(2)) if call else None
 

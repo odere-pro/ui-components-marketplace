@@ -10,6 +10,14 @@ This file lists the changes of each plugin release. The owner sets the tags.
 
 ## Not released
 
+### astro-kit 0.5.2: `theme` reads `oklch()`
+
+- The command `theme` computes the ratio of an `oklch()` colour. A colour outside sRGB still gives `TH-02` and no ratio, because each screen shows it differently.
+
+### svelte-kit 0.5.2: `theme` reads `oklch()`
+
+- The same change in the command `theme` and in `svelte-theme`.
+
 ### design-principles 0.3.0: `contrast` reads `hsl()` and `oklch()`
 
 - The command `contrast` reads `hsl()` and `oklch()`, also with `none`, an angle unit and an alpha.
@@ -18,6 +26,7 @@ This file lists the changes of each plugin release. The owner sets the tags.
 ### storybook-kit 0.3.4: a monthly check of the sources
 
 - A job of this repo checks each month how old each Storybook source is, and if its page still answers. The job is outside the plugin, so the plugin still opens no network. No skill and no command changed.
+
 ### astro-kit 0.5.1: the versions in the upgrade case
 
 - 3 checks of the eval case `astro-upgrade-behaviour` wanted the versions of an older test app, so no answer passed them. They now want 0.5.0 and 0.6.0, the versions of `shop-mixed`. No model has run the corrected case yet.
