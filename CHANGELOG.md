@@ -17,6 +17,42 @@ This file lists the changes of each plugin release. The owner sets the tags.
 - The React package is not on npm yet. The tests use the facts of a local build of version 0.5.0.
 - The 35 eval cases ran with a model. The lowest mean of a case is 0.90. `docs/react-evals.md` of the plugin has the results and the cost.
 
+### astro-kit 0.5.3: the `h1` and the `seal` of a whole page
+
+- `AK-05` and `AK-07` count a page together with its layout and its parts. Before, a second `h1` in the layout was a question for the agent.
+- `audit` follows a relative import, `@/` and `~/`. It reports nothing for a part that it cannot find.
+
+### svelte-kit 0.5.3: the `h1` and the `seal` of a whole page
+
+- The same change for `SV-05` and `SV-07`. `audit` reads each `+layout.svelte` above the page, with the groups and the `@` reset, and each part that they use.
+
+### astro-kit 0.5.2: `theme` reads `oklch()`
+
+- The command `theme` computes the ratio of an `oklch()` colour. A colour outside sRGB still gives `TH-02` and no ratio, because each screen shows it differently.
+
+### svelte-kit 0.5.2: `theme` reads `oklch()`
+
+- The same change in the command `theme` and in `svelte-theme`.
+
+### design-principles 0.3.0: `contrast` reads `hsl()` and `oklch()`
+
+- The command `contrast` reads `hsl()` and `oklch()`, also with `none`, an angle unit and an alpha.
+- An `oklch()` colour outside sRGB gives no ratio, and the message says why. Each screen shows such a colour differently.
+
+### storybook-kit 0.3.4: a monthly check of the sources
+
+- A job of this repo checks each month how old each Storybook source is, and if its page still answers. The job is outside the plugin, so the plugin still opens no network. No skill and no command changed.
+
+### astro-kit 0.5.1: the versions in the upgrade case
+
+- 3 checks of the eval case `astro-upgrade-behaviour` wanted the versions of an older test app, so no answer passed them. They now want 0.5.0 and 0.6.0, the versions of `shop-mixed`. No model has run the corrected case yet.
+- A test compares the versions in each upgrade case with its app.
+
+### svelte-kit 0.5.1: the versions in the upgrade case
+
+- The same correction in `svelte-upgrade-behaviour`.
+- The list of open items no longer says that no eval case has run. `plugins/svelte-kit/docs/svelte-evals.md` has the results of the first run.
+
 ### astro-kit 0.5.0: the facts of version 0.5.0
 
 - The test apps and the examples use the facts of version 0.5.0 of the packages. The eval cases have the new version number too, and no model has run them since.

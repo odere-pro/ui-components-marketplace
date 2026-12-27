@@ -64,6 +64,7 @@ TWINS = [
     "colour_names",
     "css",
     "files",
+    "oklch",
     "packages",
     "rule",
     "rules_package",
@@ -127,3 +128,25 @@ def test_a_joined_case_loads_a_plugin_of_a_library_and_one_that_it_needs(case: P
     for name in names:
         started = name.replace("-", r"\-")
         assert f"(?:{started}:)?" in text
+
+
+def _upgrade_cases() -> list[Path]:
+    return sorted(path.parent for path in (ROOT / "plugins").glob("*/evals/*-upgrade-behaviour/case.yaml"))
+
+
+def test_each_plugin_of_a_library_has_an_upgrade_case() -> None:
+    plugins = {case.parents[1].name for case in _upgrade_cases()}
+    assert plugins == {entry["name"] for entry in ENTRIES} - {"design-principles", "storybook-kit"}
+
+
+@pytest.mark.parametrize("case", _upgrade_cases(), ids=lambda case: case.name)
+def test_an_upgrade_case_names_the_versions_of_its_app(case: Path) -> None:
+    package = case.parents[1] / "tests" / "fixtures" / "shop-mixed" / "package.json"
+    wanted = {version for name, version in _json(package)["dependencies"].items() if name.startswith("@odere-pro/")}
+    text = (case / "case.yaml").read_text(encoding="utf-8")
+    judge = (case / "graders" / "judge.md").read_text(encoding="utf-8")
+    assert set(re.findall(r"\d+\.\d+\.\d+", text.replace("\\.", "."))) == wanted
+    assert set(re.findall(r"\d+\.\d+\.\d+", judge)) == wanted
+    lines = re.findall(r"""^    pattern: '("@odere-pro/.+)'$""", text, re.MULTILINE)
+    assert len(lines) == 1
+    assert re.search(lines[0], package.read_text(encoding="utf-8")) is not None

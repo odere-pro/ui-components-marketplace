@@ -18,7 +18,7 @@ Bottom line: the command finds the first table. You answer the second table with
 | `SV-04` | A `ui-` class in a style or in the markup | A page that breaks with a new version |
 | `SV-05` | A heading level that skips, or a second `h1` | A screen reader user gets a wrong outline |
 | `SV-06` | A field with no label, or an image with no `alt` | A screen reader user does not know the field |
-| `SV-07` | A second `seal` in 1 file | The user does not see the main action |
+| `SV-07` | A second `seal` in 1 page, with its layouts and its parts | The user does not see the main action |
 | `SV-08` | A prop, a value or a component that the installed version does not know | A page that answers with error 500, or a prop with no effect |
 | `SV-09` | An import of an `@odere-pro` package that `package.json` does not name | A build that stops on a different machine |
 | `SV-10` | A grid that grows with a table inside one of its items | A page that scrolls sideways on a phone |
@@ -31,7 +31,7 @@ Bottom line: the command finds the first table. You answer the second table with
 
 | Question | Evidence to collect |
 |---|---|
-| Does the page have 1 `h1` and 1 `seal`, together with its layouts? | Each `+layout.svelte` above the page, and the page |
+| Does a part that `audit` does not follow have an `h1` or a `seal`? | Each part from a package, an index file or an alias other than `$lib/` |
 | Is each component the right one for its need? | The heading "Use something else when" of its facts file |
 | Is a plain `ul` or `ol` a list of short texts? | The facts file of the list component. A list of links or cards stays plain |
 | Can the user send each form with Enter, and does a file reach the server? | A submit button in the form, and the heading "Needs" of the file component |

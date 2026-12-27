@@ -26,6 +26,7 @@ The facts of a component live in its npm package, because each app can have anot
 | `css.py` | `sheet`: the declarations of a CSS text, each with its selectors, conditions and layer |
 | `colour_names.py` | The 148 colour names of CSS |
 | `colour.py` | `parse`, `over`, `contrast` and `shown`. `shown` cuts to 2 decimals, so 4.499 does not show as 4.50 |
+| `oklch.py` | `srgb`: the sRGB channels of an `oklch()` colour, or `None` when the colour is outside sRGB. `theme` then gives `TH-02`, because each screen shows such a colour differently |
 | `states.py` | The 6 states of a page: the system in dark or light, and `data-mode` under each one. A rule gives yes, no or not known |
 | `cascade.py` | `Styles` and `Cascade`: the value of a variable in 1 state, by importance, layer, weight and order |
 | `theme_data.py` | `load`: the variables, the pairs and the needed ratios of `theme.json` |

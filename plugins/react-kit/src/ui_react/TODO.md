@@ -11,7 +11,7 @@ timestamp: 2026-12-27T17:30:00Z
 | Item | Why it is open | Who decides |
 |---|---|---|
 | `RK-10` does not follow a component of the app | The grid can be in `App.tsx` and the table in the page | owner |
-| `theme` does not compute `oklch()`, `lab()` and `color-mix()` | It reports them as `TH-02`. The conversion needs its own test values | owner |
+| `theme` does not compute `lab()` and `color-mix()` | It reports them as `TH-02`. The conversion needs its own test values | owner |
 | `audit` does not read SCSS, Sass, Less and Stylus | A parser for each language needs a package, and plugin code uses the standard library only | owner |
 | `audit` does not read a style in a template literal, as a CSS-in-JS package writes it | Each package has its own form | owner |
 | `audit` counts the `h1` and the `seal` in 1 `return`, not in the whole page | It must follow each component of the app. The skill asks the model until then | owner |
