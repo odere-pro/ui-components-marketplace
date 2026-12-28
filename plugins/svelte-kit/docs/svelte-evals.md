@@ -68,6 +68,17 @@ Model: `claude-sonnet-5-6`, on 2026-12-27. `svelte-upgrade-behaviour` ran 3 time
 - Before the correction, 3 checks wanted the versions of an older test app. No answer passed them after the app changed.
 - No other case ran with this version, and no run without the plugin was made.
 
+## Version 0.6.0: the form with `submit`
+
+Model: `claude-sonnet-5-6`, on 2026-12-28, with the facts of version 0.6.0 from npm. The 2 cases that changed for this version ran 2 times each. The cost was 2.98 USD at list price.
+
+| Case | Scores | Lost check |
+|---|---|---|
+| `svelte-build-behaviour` | 1.00 and 1.00 | None |
+| `svelte-build-settings` | 1.00 and 1.00 | None |
+
+The owner agreed to a cost of about 9.40 USD for the 3 library plugins. The 12 runs cost 8.34 USD, so a third run of each case was not made. No other case ran with this version.
+
 ## Run them
 
 1. Ask the owner.

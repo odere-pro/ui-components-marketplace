@@ -66,7 +66,7 @@ graders:
     target:
       source: 'file'
       path: 'src/pages/settings.astro'
-    pattern: 'aria-invalid'
+    pattern: 'aria-invalid|setMessage\('
   - name: 'has-an-error-for-the-file'
     type: 'regex'
     target:

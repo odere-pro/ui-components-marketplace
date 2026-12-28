@@ -10,6 +10,19 @@ This file lists the changes of each plugin release. The owner sets the tags.
 
 ## Not released
 
+### astro-kit 0.6.1: a check that refused a right answer
+
+- The eval cases `astro-build-settings` and `astro-build-behaviour` accept `formMessages.setMessage` as a way to mark a wrong control. The facts teach this call.
+- The 2 build cases ran with a model and the facts of version 0.6.0. `docs/astro-evals.md` of the plugin has the results and the cost.
+
+### react-kit 0.6.1: the results of the build cases
+
+- The 2 build cases ran with a model and the facts of version 0.6.0. `docs/react-evals.md` of the plugin has the results and the cost. No skill changed.
+
+### svelte-kit 0.6.1: the results of the build cases
+
+- The 2 build cases ran with a model and the facts of version 0.6.0. `docs/svelte-evals.md` of the plugin has the results and the cost. No skill changed.
+
 ### react-kit 0.6.0: the first version
 
 - 8 skills to build a React app with the `@odere-pro` components: set up, build, compose, theme, review, test, debug and upgrade. It is the counterpart of `astro-kit` and `svelte-kit`.
@@ -24,7 +37,7 @@ This file lists the changes of each plugin release. The owner sets the tags.
 - `AK-11` also reads `list` and `searchField` of a FilterBar. It finds a FilterBar with no target or with 2, because `table` is no longer a required prop.
 - `astro-build` names the ErrorSummary, `filledLabel`, `sendingLabel` and `total`, and `astro-debug` has 2 new symptoms.
 - `astro-compose` says that the navigation can go at the top, if the facts of the layout allow it.
-- The eval cases `astro-build-behaviour` and `astro-build-settings` accept the prop `submit`. No model has run a case with the new facts yet.
+- The eval cases `astro-build-behaviour` and `astro-build-settings` accept the prop `submit`.
 - The test apps and the examples use the facts of version 0.6.0 from npm.
 
 ### svelte-kit 0.6.0: the parts of version 0.6.0

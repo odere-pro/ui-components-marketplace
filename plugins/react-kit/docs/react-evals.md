@@ -81,6 +81,20 @@ No case has a mean below 0.90. Thus no skill and no case changed after the run, 
 
 The model and the kinds of cases are the same. The number of runs is not: most work cases of the Svelte plugin ran 1 time. Its results are also from before the correction of 4 cases. Do not read a small difference between the 2 plugins as a difference in quality.
 
+## Version 0.6.0: the form with `submit`
+
+Model: `claude-sonnet-5-6`, on 2026-12-28, with the facts of version 0.6.0 from npm. The 2 cases that changed for this version ran 2 times each. The cost was 2.79 USD at list price.
+
+| Case | Scores | Lost check |
+|---|---|---|
+| `react-build-behaviour` | 0.90 and 1.00 | `reports-the-result` in 1 run |
+| `react-build-settings` | 1.00 and 1.00 | None |
+
+The owner agreed to a cost of about 9.40 USD for the 3 library plugins. The 12 runs cost 8.34 USD, so a third run of each case was not made. No other case ran with this version.
+
+- `reports-the-result` wants the word `Field` in the answer. The refused answer describes the field for the name, but it does not give the name of the component.
+- The case is not changed, because the other run and the 3 runs of version 0.5.0 pass the check.
+
 ## Run them
 
 1. Ask the owner.
@@ -96,5 +110,5 @@ The model and the kinds of cases are the same. The number of runs is not: most w
 - The app of the cases has no installed React, so no run can build a page.
 - No run without the plugin exists, so the gain is not measured.
 - 3 runs of a case are a small sample.
-- The run used the facts of version 0.5.0, from a local build. The facts, the build skill and 2 cases changed for version 0.6.0, and no model has run them since.
+- The full run used the facts of version 0.5.0, from a local build. Only 2 of the 35 cases ran with the facts of version 0.6.0.
 - A low score can come from a fault of a case. Read each saved answer before you change a skill.

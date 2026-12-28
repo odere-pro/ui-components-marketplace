@@ -51,7 +51,7 @@ graders:
     target:
       source: 'file'
       path: 'src/pages/index.astro'
-    pattern: 'aria-invalid|message='
+    pattern: 'aria-invalid|setMessage\(|message='
   - name: 'shows-the-message'
     type: 'regex'
     target:

@@ -1,6 +1,6 @@
 {
   "name": "react-kit",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "Skills to build a React app with the @odere-pro components: set up, build, compose, theme, review, test, debug and upgrade. They read the facts of the installed version, so the advice fits the app.",
   "license": "MIT",
   "keywords": [
