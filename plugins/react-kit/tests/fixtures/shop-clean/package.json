@@ -1,0 +1,25 @@
+{
+  "name": "shop-clean",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@odere-pro/ui-components-kit-core": "0.5.0",
+    "@odere-pro/ui-components-kit-css": "0.5.0",
+    "@odere-pro/ui-components-kit-icons": "0.5.0",
+    "@odere-pro/ui-components-kit-react": "0.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.4"
+  }
+}

@@ -29,6 +29,7 @@ Option 3.
 
 ## Consequences
 
-- `tests/test_marketplace.py` fails when the 2 plugins have a different major or minor number.
+- `tests/test_marketplace.py` fails when the library plugins have a different major or minor number.
+- `react-kit` follows the same rule since 2026-12-27. It starts at 0.5.0, the version of its facts.
 - No test compares the plugins with npm, because the tests open no network. The release guide of `odere-pro/ui-components-kit` holds that step.
 - Option 2 makes a release of the packages necessary for each correction of a skill.

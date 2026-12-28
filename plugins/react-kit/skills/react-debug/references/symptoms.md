@@ -1,0 +1,135 @@
+---
+description: "From each symptom to its causes, for the skill react-debug."
+tags: [reference, react-kit]
+timestamp: 2026-12-27T17:30:00Z
+---
+
+# From the symptom to the cause
+
+Bottom line: find the symptom, do the checks from top to bottom, and stop at the first one that is true.
+
+## A part does not show
+
+| Check | Fix |
+|---|---|
+| `audit` prints `RK-12` | Give the content to a prop of the table "Slots" |
+| `audit` prints `RK-11` | Give the table the `id` that the prop `table` of the FilterBar names |
+| The facts file of the part has the word "hidden" under "Mistakes" | Do what that line says. The part hides itself, and no error shows |
+| The part gets an empty list | Correct the data, or show the empty state |
+| The part is a layer, such as a Dialog or a Popover | Read its heading "Needs". A control must open it |
+| The console of the browser has an error of a script | Correct that error first. A part can wait for its script |
+
+## A component has no style
+
+| Check | Fix |
+|---|---|
+| `facts` prints `theme: 0 imports` and `theme from a layout component: none` | Import the theme 1 time in the file that starts the app |
+| The app has more than 1 start file, such as 2 `index.html` files | Import the theme in each start file |
+| `audit` prints `RK-08` for the prop `class` | Write `className`. The prop `class` takes the style of the part away |
+| `facts` prints a mismatch | Install all `@odere-pro` packages again in 1 command |
+| A style of the app with no layer changes the same element | Remove it, or change a `--ui-` variable |
+
+## The mode is wrong
+
+| Check | Fix |
+|---|---|
+| The `html` element has a fixed `data-mode` and the app has a switch | Remove the `data-mode` |
+| The browser holds a saved mode from an earlier test | Remove the value from the storage of the page, and load it again |
+| Only some parts are wrong: a style has a fixed colour | Run `audit`, and correct each `RK-02` |
+| The light colours are in 1 of the 2 light blocks only | Run the skill `react-theme` |
+
+## The page flashes in the wrong mode
+
+| Check | Fix |
+|---|---|
+| `facts` prints `pre-paint script no` | Add the script. references/modes.md of the skill `react-setup` has the code for each kind of app |
+| The script is in a component that only the browser draws | It does not run there. Put it in `index.html` or in the document of the server |
+| The script is in the `body` or after a style sheet that loads slowly | Move it to the `head` |
+
+## The page is empty, or the server answers with error 500
+
+| Check | Fix |
+|---|---|
+| The console names a prop with an empty or a wrong value | Read the table "Props" and the heading "Mistakes" of that component |
+| The value comes from data | Correct the data, or show the empty state |
+| The prop is from another version | Run `facts`, and use the props of the installed version |
+| 1 part has the error, and the whole page is empty | Correct the part. Then put an error boundary around the page |
+| The log of the server names a `.css` file with an unknown extension | Set `ssr.noExternal`. references/modes.md of the skill `react-setup` has the value |
+| The error says that a function cannot go to a Client Component | Start the file that gives the function with `'use client'` |
+| The error names 2 copies of React or a hook that is not valid | Install 1 version of `react` and `react-dom`. `facts` prints both |
+
+## The console says that the server and the browser differ
+
+| Check | Fix |
+|---|---|
+| The difference is `data-mode` on the `html` element | Set `suppressHydrationWarning` on the `html` element |
+| The text holds a date, a random number or the width of the window | Compute it in an effect, or give the same value from the server |
+
+## A component ignores a prop
+
+| Check | Fix |
+|---|---|
+| `audit` prints `RK-08` for the prop | The installed version has no such prop. Search the facts for the component that has it now |
+| The prop is a native attribute, and the root of the component is not the control | Read the heading "Mistakes" of that component |
+| The text shows braces, such as `{order}` | `audit` prints `RK-14`. Write a template literal |
+
+## The page scrolls sideways on a phone
+
+| Check | Fix |
+|---|---|
+| `audit` prints `RK-10` | Set `grid-template-columns: minmax(0, 1fr)` on that grid |
+| A grid of `App.tsx` holds the page with the table | Set the same column on that grid |
+| An element is wider than the page: compare each `getBoundingClientRect().right` with `innerWidth` | Remove its fixed width, or let the text wrap |
+
+## The build does not find a package
+
+| Check | Fix |
+|---|---|
+| `audit` prints `RK-09` | Add the package to `package.json`. A strict package manager hides a package that only a component needs |
+| The package is in `package.json`, but not in `node_modules` | Run the install command of the package manager |
+
+## An event does not arrive
+
+| Check | Fix |
+|---|---|
+| `audit` prints `RK-13` | Write the prop that the finding names, such as `onConfirm` |
+| The name is not in the table "Events" of the facts file | Use the name of the table |
+| The page runs the function when it draws: `onConfirm={remove()}` | Give the function: `onConfirm={remove}` |
+| The Dialog closes before the check of the server ends | Call `event.preventDefault()` before the first `await` |
+| Another listener stops the event | Search the app for `stopPropagation` |
+| A button must send a form | Read the heading "Needs" of the field component |
+| Enter does not send a form of 2 or more text fields | Add `<button type="submit" hidden>Save</button>` to the form, with the text of the Button |
+| The server gets the name of a file and no content | Read the heading "Needs" of the file component. React writes `encType` |
+
+## A state does not follow a field
+
+| Check | Fix |
+|---|---|
+| `audit` prints `RK-13` for a `value` with no `onChange` | Add `onChange={(_, value) => setName(value)}`. With no `onChange`, the prop is only the first value |
+| The state holds an object, and not the text | `onChange={setName}` gives the event. Take the second value |
+| The state is right, but the page shows the old one | The code changed the array or the object. Make a new one |
+
+## A field loses its text
+
+| Check | Fix |
+|---|---|
+| The form has an `action`, and the fields are empty after it | Give each value back in `defaultValue` |
+| The field loses the focus after each letter | A component is written inside another component. Move it out |
+| The page loads again after the send | Call `event.preventDefault()` in `onSubmit` |
+
+## A part shows the data of the last record
+
+| Check | Fix |
+|---|---|
+| A `useState(…)` copies a prop | Compute the value from the prop. React keeps the state when the component stays in its place |
+| A form part keeps the text of the last record | Give the form component `key={order.id}` |
+| An effect does the work of 1 record | Name the `id` in the list of the effect |
+| The items of a list change places, and the state stays | Take the `key` from the data, not from the index |
+| The page is right, and a page with that part alone shows the fault too | It is a fault of the library. Report the version and the page |
+
+## Something runs 2 times
+
+| Check | Fix |
+|---|---|
+| It occurs in development only, and `StrictMode` is on | It is the test of React. Give the effect a function that stops its work |
+| It occurs in the build too | Search for 2 listeners: 1 on the part and 1 on an element around it |

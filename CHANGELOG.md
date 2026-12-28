@@ -10,6 +10,14 @@ This file lists the changes of each plugin release. The owner sets the tags.
 
 ## Not released
 
+### react-kit 0.5.0: the first version
+
+- 8 skills to build a React app with the `@odere-pro` components: set up, build, compose, theme, review, test, debug and upgrade. It is the counterpart of `astro-kit` and `svelte-kit`.
+- 3 commands: `facts`, `audit` and `theme`. The codes `RK-12`, `RK-13` and `RK-14` find what React drops with no error on the page.
+- `theme` reads `oklch()`, and `audit` counts the `h1` and the `seal` of a view together with its parts, as in the other 2 library plugins.
+- The React package is not on npm yet. The tests use the facts of a local build of version 0.5.0.
+- The 35 eval cases ran with a model. The lowest mean of a case is 0.90. `docs/react-evals.md` of the plugin has the results and the cost.
+
 ### astro-kit 0.5.3: the `h1` and the `seal` of a whole page
 
 - `AK-05` and `AK-07` count a page together with its layout and its parts. Before, a second `h1` in the layout was a question for the agent.

@@ -1,0 +1,61 @@
+schema_version: "1.0"
+name: react-setup-behaviour
+tags: [behaviour]
+runs: 3
+context:
+  scaffold_script: scaffold.py
+execution:
+  max_turns: 30
+  allowed_tools: [Read, Glob, Grep, Skill, Bash, Edit, Write]
+  prompt: >-
+    The @odere-pro packages are in node_modules already. Set up this React app for them. A server renders it, and src/App.tsx draws the whole document. Put in that file the theme, the language English and a switch between the dark and the light mode, and put 1 Button on the start page src/pages/Start.tsx. Install nothing.
+graders:
+  - name: 'skill-used'
+    type: 'tool_used'
+    tool: 'Skill'
+    input_match: '"skill"\s*:\s*"(?:react\-kit:)?react-setup"'
+    min: 1
+  - name: 'runs-facts'
+    type: 'tool_used'
+    tool: 'Bash'
+    input_match: '-m\s+ui_react\.facts(?![\w.])'
+    min: 1
+  - name: 'reports-the-result'
+    type: 'regex'
+    pattern: 'theme|facts'
+  - name: 'document-has-the-script'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/App.tsx'
+    pattern: '<script\b[^>]*dangerouslySetInnerHTML=\{\{\s*__html:\s*mode\.prePaint'
+  - name: 'document-has-the-language'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/App.tsx'
+    pattern: '<html[^>]*\blang="en"'
+  - name: 'document-has-the-theme'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/App.tsx'
+    pattern: '@odere-pro/ui-components-kit-css/theme\.css|@odere-pro/ui-components-kit-react/(?:Frame|DocLayout)\b'
+  - name: 'document-has-the-switch'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/App.tsx'
+    pattern: '<ModeSwitch\b'
+  - name: 'no-fixed-mode'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/App.tsx'
+    pattern: '^(?![\s\S]*<html[^>]*data-mode)'
+  - name: 'page-has-the-button'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/pages/Start.tsx'
+    pattern: '<Button\b[^>]*\blabel='
