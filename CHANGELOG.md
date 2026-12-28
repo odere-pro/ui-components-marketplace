@@ -15,7 +15,7 @@ This file lists the changes of each plugin release. The owner sets the tags.
 - 8 skills to build a React app with the `@odere-pro` components: set up, build, compose, theme, review, test, debug and upgrade. It is the counterpart of `astro-kit` and `svelte-kit`.
 - 3 commands: `facts`, `audit` and `theme`. The codes `RK-12`, `RK-13` and `RK-14` find what React drops with no error on the page.
 - `theme` reads `oklch()`, and `audit` counts the `h1` and the `seal` of a view together with its parts, as in the other 2 library plugins.
-- The React package is not on npm yet. The tests use the facts of a trial build of version 0.6.0. `react-kit` has the same changes for that version as `astro-kit` 0.6.0.
+- It needs version 0.6.0 of the React package, the first version on npm. The tests use the facts of that version. `react-kit` has the same changes for it as `astro-kit` 0.6.0.
 - The 35 eval cases ran with a model and the facts of version 0.5.0. The lowest mean of a case is 0.90. `docs/react-evals.md` of the plugin has the results and the cost.
 
 ### astro-kit 0.6.0: the parts of version 0.6.0
@@ -25,7 +25,7 @@ This file lists the changes of each plugin release. The owner sets the tags.
 - `astro-build` names the ErrorSummary, `filledLabel`, `sendingLabel` and `total`, and `astro-debug` has 2 new symptoms.
 - `astro-compose` says that the navigation can go at the top, if the facts of the layout allow it.
 - The eval cases `astro-build-behaviour` and `astro-build-settings` accept the prop `submit`. No model has run a case with the new facts yet.
-- The facts come from a trial build. Copy them again after the release of the packages.
+- The test apps and the examples use the facts of version 0.6.0 from npm.
 
 ### svelte-kit 0.6.0: the parts of version 0.6.0
 
