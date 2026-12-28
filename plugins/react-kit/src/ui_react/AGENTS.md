@@ -58,7 +58,7 @@ The facts of a component live in its npm package, because each app can have anot
 - **Plain HTML that is not a finding:** a `ul` or an `ol`, because it can hold links or cards. A `fieldset`, because an Option needs one. A `button` with `hidden`, because Enter sends a form of 2 or more text fields only when the form has a submit button.
 - **The fixture facts:** `make facts` copies them from the built `packages/react`. Do not change them by hand.
 - **Examples of the facts:** `audit` gives no finding for the example of each component and each pattern. A test runs all of them.
-- **Browser proof:** on 2026-12-27, a page in Chromium gave each result behind `RK-08` and `RK-10` to `RK-14`, with React 19.3.1. The packages came from a local build, not from npm.
+- **Browser proof:** on 2026-12-27, a page in Chromium gave each result behind `RK-08` and `RK-10` to `RK-14`, with React 19.3.1. The packages came from a local build of version 0.5.0. On 2026-12-28, a page with version 0.6.0 from npm gave each result behind the FilterBar part of `RK-11`.
 - **Grid proof:** the same page at 390 px was 460 px wide with no column, 460 px with `1fr` and 379 px with `minmax(0, 1fr)`.
 
 ### Add an audit rule
