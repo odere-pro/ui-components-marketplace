@@ -17,4 +17,4 @@ timestamp: 2026-12-27T17:30:00Z
 | `audit` does not count the `h1` and the `seal` of a view that a router picks, or of a file with 2 components | It needs a reader for each router. The skill asks the model until then | owner |
 | `theme` does not judge `prefers-contrast` and `min-width` | It reports them as `TH-03`. Each one doubles the states of the table | owner |
 | No rule finds a form with no `key` in a view that shows more than 1 record | An old value in a field can be the intent. The skill asks the model until then | owner |
-| No gate builds `shop-clean` with the real packages | The React package is not on npm, and a build in the gate needs Node.js and the network | owner |
+| No gate builds `shop-clean` with the real packages | The React package is on npm since version 0.6.0, but a build in the gate needs Node.js and the network | owner |

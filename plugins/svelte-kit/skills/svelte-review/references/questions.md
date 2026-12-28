@@ -22,7 +22,7 @@ Bottom line: the command finds the first table. You answer the second table with
 | `SV-08` | A prop, a value or a component that the installed version does not know | A page that answers with error 500, or a prop with no effect |
 | `SV-09` | An import of an `@odere-pro` package that `package.json` does not name | A build that stops on a different machine |
 | `SV-10` | A grid that grows with a table inside one of its items | A page that scrolls sideways on a phone |
-| `SV-11` | A FilterBar whose `table` is the `id` of no element in the app | A filter that does not show, with no error |
+| `SV-11` | A FilterBar whose `table`, `list` or `searchField` is the `id` of no element in the app. Also a FilterBar with no target, or with 2 | A filter that does not show or a search that does nothing, with no error. With no target or 2, the page stops |
 | `SV-12` | A `slot` attribute in a component, or a snippet that the component does not know | A text or a button that does not show, with no error |
 | `SV-13` | A listener in the old form or with wrong capitals, and a `bind:` that a part does not have | A button that does nothing, or a value that never changes |
 | `SV-14` | A place such as `{total}` in a quoted text | A page that answers with error 500 |
@@ -34,7 +34,7 @@ Bottom line: the command finds the first table. You answer the second table with
 | Does a part that `audit` does not follow have an `h1` or a `seal`? | Each part from a package, an index file or an alias other than `$lib/` |
 | Is each component the right one for its need? | The heading "Use something else when" of its facts file |
 | Is a plain `ul` or `ol` a list of short texts? | The facts file of the list component. A list of links or cards stays plain |
-| Can the user send each form with Enter, and does a file reach the server? | A submit button in the form, and the heading "Needs" of the file component |
+| Can the user send each form with Enter, and does a file reach the server? | A Button with `submit` or a submit button in the form, and the heading "Needs" of the file component |
 | Does each event that a component sends have a listener? | The table "Events", and the `on` props of the page |
 | Does a value of the last page stay after a link? | A `$state(…)` that reads `params` or `data` in a route with a parameter |
 | Does the page show no data and an error? | The `{#if}` blocks of the page |

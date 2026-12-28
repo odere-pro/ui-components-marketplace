@@ -22,7 +22,7 @@ Bottom line: the command finds the first table. You answer the second table with
 | `AK-08` | A prop or a component that the installed version does not know, such as a prop that moved to another component | A build that stops, or a prop with no effect |
 | `AK-09` | An import of an `@odere-pro` package that `package.json` does not name | A build that stops on a different machine |
 | `AK-10` | A grid that grows with a table inside one of its items | A page that scrolls sideways on a phone |
-| `AK-11` | A FilterBar whose `table` is the `id` of no element in the app | A filter that does not show, with no error |
+| `AK-11` | A FilterBar whose `table`, `list` or `searchField` is the `id` of no element in the app. Also a FilterBar with no target, or with 2 | A filter that does not show or a search that does nothing, with no error. With no target or 2, the page stops |
 
 ## The questions for you
 
@@ -31,7 +31,7 @@ Bottom line: the command finds the first table. You answer the second table with
 | Does a part that `audit` does not follow have an `h1` or a `seal`? | Each part from a package, an index file or an alias other than `@/` and `~/` |
 | Is each component the right one for its need? | The heading "Use something else when" of its facts file |
 | Is a plain `ul` or `ol` a list of short texts? | The facts file of the list component. A list of links or cards stays plain |
-| Can the user send each form with Enter, and does a file reach the server? | A submit button in the form, and the heading "Needs" of the file component |
+| Can the user send each form with Enter, and does a file reach the server? | A Button with `submit` or a submit button in the form, and the heading "Needs" of the file component |
 | Does each event that a component sends have a listener? | The table "Events", and the scripts of the page |
 | Does the page show no data and an error? | The branches of the page |
 | Does each label name the action? | "Delete the order", not "Yes" or "OK" |

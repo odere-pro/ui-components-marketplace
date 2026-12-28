@@ -12,7 +12,8 @@ Bottom line: find the symptom, do the checks from top to bottom, and stop at the
 
 | Check | Fix |
 |---|---|
-| `audit` prints `AK-11` | Give the table the `id` that the prop `table` of the FilterBar names |
+| `audit` prints `AK-11` | Give the table, the list or the search field the `id` that the finding names. With no target, give the FilterBar `table` or `list` |
+| The FilterBar has a `list`, and it does not show | Put `data-values` on each child of the list, not on the card in it |
 | The facts file of the part has the word "hidden" under "Mistakes" | Do what that line says. The part hides itself, and no error shows |
 | The part gets an empty list | Correct the data, or show the empty state |
 | The part is a layer, such as a Dialog or a Popover | Read its heading "Needs". A control must open it |
@@ -81,8 +82,9 @@ Bottom line: find the symptom, do the checks from top to bottom, and stop at the
 | The name is not in the table "Events" of the facts file | Use the name of the table. `onClick` is not an event of a component |
 | The script looks for the element before it is there | Listen on `document` |
 | Another listener stops the event | Search the app for `stopPropagation` |
-| A button must send a form | Read the heading "Needs" of the field component |
-| Enter does not send a form of 2 or more text fields | Add `<button type="submit" hidden></button>` to the form |
+| A Button does not send its form | Write the prop `submit`, if the facts of the Button name it. If they do not, call `form.requestSubmit()` when the user presses it |
+| A Button stays on its words for the wait and ignores each press | Do what its heading "Needs" says when the answer comes, also after an error |
+| Enter does not send a form of 2 or more text fields | Write the prop `submit` on the Button, if its facts name it. If they do not, add `<button type="submit" hidden></button>` to the form |
 | The server gets the name of a file and no content | Read the heading "Needs" of the file component |
 
 ## A part stops after a page change

@@ -9,7 +9,7 @@ timestamp: 2026-12-27T17:30:00Z
 A question that does nothing: the code RK-13 names its event. A test runs this command from the plugin folder and compares the output with this page.
 
 ```text
-checked with the facts of @odere-pro/ui-components-kit-react 0.5.0
+checked with the facts of @odere-pro/ui-components-kit-react 0.6.0
 RK-05 src/pages/Orders.tsx:13 <h3> gives an h3 after an h1
 RK-01 src/pages/Orders.tsx:14 <table> is plain HTML: use Table or DataTable
 RK-01 src/pages/Orders.tsx:20 <button> is plain HTML: use Button

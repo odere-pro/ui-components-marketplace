@@ -14,7 +14,7 @@ The marketplace ships plugins for work on user interfaces:
 
 - `astro-kit` teaches an agent to build an Astro app with the `@odere-pro` components.
 - `svelte-kit` teaches an agent to build a Svelte or SvelteKit app with the same components. It is the counterpart of `astro-kit`.
-- `react-kit` teaches an agent to build a React app with the same components. The React package has no release yet, so no app can use the plugin before that.
+- `react-kit` teaches an agent to build a React app with the same components.
 - `design-principles` holds skills to design and review an interface. It works with any framework.
 - `storybook-kit` holds skills, dated references and read-only commands for work on a Storybook.
 

@@ -28,8 +28,8 @@ HITS = [
     ("SV-13", "<WorkSummary {...work} onsummarytoggle={go} />", "write onsummaryToggle"),
     ("SV-13", "<WorkSummary {...work} on:summaryToggle={go} />", "write onsummaryToggle"),
     ("SV-13", "<Button bind:label={name} />", "read it from the form or an event"),
-    ("SV-13", '<Field name="b" bind:label={name} />', "write bind:value"),
-    ("SV-13", "<CheckboxGroup {...group} bind:label={name} />", "write bind:values"),
+    ("SV-13", '<Field name="b" bind:label={name} />', "write bind:filledLabel, bind:value"),
+    ("SV-13", "<CheckboxGroup {...group} bind:label={name} />", "write bind:filledLabel, bind:values"),
     ("SV-14", FILTER + '"{shown} of {total} rows in {caption}" />', "write count={'…'}"),
     ("SV-14", '<Button label="Delete {order}" />', "write label={'…'}"),
 ]

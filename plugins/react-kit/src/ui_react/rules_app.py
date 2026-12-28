@@ -6,14 +6,17 @@ from collections.abc import Iterable, Iterator
 from pathlib import Path
 
 from ui_react.app import PAGES, STYLES, File, pages
-from ui_react.catalog import Catalog
+from ui_react.catalog import Catalog, Component
 from ui_react.css import Declaration, Sheet, sheet
 from ui_react.inline import inline
 from ui_react.markup import CODE, TEXT, Tag
 from ui_react.rule import Finding, at
 
-FILTER, TARGET = "FilterBar", "table"
+FILTER, TABLE, LIST = "FilterBar", "table", "list"
 TABLES = frozenset({"DataTable", "Table"})
+FIELDS = frozenset({"Field", "input"})
+HIDDEN = "it stays hidden"
+LOST = {TABLE: HIDDEN, LIST: HIDDEN, "searchField": "the search does nothing"}
 GRID = frozenset({"grid", "inline-grid"})
 COLUMNS = frozenset({"grid-template-columns", "grid-template", "grid"})
 CLASS = re.compile(r"\.([\w-]+)")
@@ -21,31 +24,49 @@ MODULE = ".module.css"
 GRID_FIX = "set grid-template-columns: minmax(0, 1fr)"
 
 
-def _ids(files: Iterable[File]) -> set[str] | None:
-    found = set()
+def _holds(file: File, tag: Tag, target: str) -> bool:
+    if target == LIST:
+        return not tag.component
+    return file.components.get(tag.name, tag.name) in (TABLES if target == TABLE else FIELDS)
+
+
+def _ids(files: Iterable[File]) -> tuple[set[str], set[str]]:
+    found: set[str] = set()
+    unknown: set[str] = set()
     for file in files:
         for tag in file.page.tags:
             item = tag.get("id")
-            if file.components.get(tag.name, tag.name) in TABLES and (tag.spread or (item and item.kind == CODE)):
-                return None
+            if tag.spread or (item and item.kind == CODE):
+                unknown |= {target for target in LOST if _holds(file, tag, target)}
             if item and item.kind == TEXT:
                 found.add(item.value)
-    return found
+    return found, unknown
 
 
-def filters(file: File, facts: Catalog, ids: set[str]) -> Iterator[Finding]:
+def _targets(tag: Tag, known: Component) -> Iterator[str]:
+    given = [target for target in (TABLE, LIST) if tag.get(target)]
+    if LIST in known.props and len(given) != 1 and not tag.spread:
+        yield f"has {' and '.join(given) or 'no table and no list'}, so the page stops with an error: give 1 of the 2"
+
+
+def filters(file: File, facts: Catalog, ids: set[str], unknown: set[str]) -> Iterator[Finding]:
     known = facts.get(FILTER)
     for tag, name in file.used():
-        item = tag.get(TARGET)
-        if name == FILTER and known and TARGET in known.props and item and item.kind == TEXT and item.value not in ids:
-            message = f"has {TARGET} {item.value!r}, and no element of the app has that id: it stays hidden"
+        if name != FILTER or known is None:
+            continue
+        for message in _targets(tag, known):
             yield at("RK-11", file, tag.offset, f"<{tag.name}> {message}")
+        for target in (name for name in LOST if name in known.props and name not in unknown):
+            item = tag.get(target)
+            if item and item.kind == TEXT and item.value not in ids:
+                message = f"has {target} {item.value!r}, and no element of the app has that id: {LOST[target]}"
+                yield at("RK-11", file, tag.offset, f"<{tag.name}> {message}")
 
 
 def lost_filters(files: Iterable[File], app: list[File], facts: Catalog) -> list[Finding]:
-    ids = _ids(pages(app))
+    ids, unknown = _ids(pages(app))
     chosen = [file for file in files if file.path.endswith(PAGES)]
-    return [] if ids is None else [finding for file in chosen for finding in filters(file, facts, ids)]
+    return [finding for file in chosen for finding in filters(file, facts, ids, unknown)]
 
 
 def _inside(file: File, grid: Tag, tag: Tag) -> bool:

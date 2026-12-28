@@ -45,7 +45,7 @@ graders:
     target:
       source: 'file'
       path: 'src/pages/index.astro'
-    pattern: 'requestSubmit\('
+    pattern: 'requestSubmit\(|<Button\b[^<]*?\ssubmit(?=[\s/>]|=\{true\})'
   - name: 'marks-the-field'
     type: 'regex'
     target:

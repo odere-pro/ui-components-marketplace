@@ -22,7 +22,7 @@ Bottom line: the command finds the first table. You answer the second table with
 | `RK-08` | A prop, a value or a component that the installed version does not know | An empty page, or a prop with no effect |
 | `RK-09` | An import of an `@odere-pro` package that `package.json` does not name | A build that stops on a different machine |
 | `RK-10` | A grid that grows with a table inside one of its items | A page that scrolls sideways on a phone |
-| `RK-11` | A FilterBar whose `table` is the `id` of no element in the app | A filter that does not show, with no error |
+| `RK-11` | A FilterBar whose `table`, `list` or `searchField` is the `id` of no element in the app. Also a FilterBar with no target, or with 2 | A filter that does not show or a search that does nothing, with no error. With no target or 2, the page stops |
 | `RK-12` | A `slot` attribute in a component, or content for a place that the component does not know | A text or a button in the wrong place, or not on the page |
 | `RK-13` | A listener with wrong capitals or in a form of another framework, and a form value that the state does not get | A button that does nothing, or a value that never changes |
 | `RK-14` | A variable in braces in a quoted text | The user reads `{order}` and not the order |
@@ -34,7 +34,7 @@ Bottom line: the command finds the first table. You answer the second table with
 | Does a part that `audit` does not follow have an `h1` or a `seal`? | A view that a router or a variable picks, a file with 2 components, and an import with a name in braces or an alias other than `@/` and `~/` |
 | Is each component the right one for its need? | The heading "Use something else when" of its facts file |
 | Is a plain `ul` or `ol` a list of short texts? | The facts file of the list component. A list of links or cards stays plain |
-| Can the user send each form with Enter, and does a file reach the server? | A submit button in the form, and the heading "Needs" of the file component |
+| Can the user send each form with Enter, and does a file reach the server? | A Button with `submit` or a submit button in the form, and the heading "Needs" of the file component |
 | Does the form keep the text of the user after an error? | The `defaultValue` or the state of each control in a form with an `action` |
 | Does each event that a component sends have a listener? | The table "Events", and the `on` props of the page |
 | Does a value of the last record stay after a change? | A `useState(…)` that copies a prop, and a form with no `key` |

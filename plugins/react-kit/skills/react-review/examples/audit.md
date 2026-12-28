@@ -9,7 +9,7 @@ timestamp: 2026-12-27T17:30:00Z
 The review of an app with 11 faults. A test runs this command from the plugin folder and compares the output with this page.
 
 ```text
-checked with the facts of @odere-pro/ui-components-kit-react 0.5.0
+checked with the facts of @odere-pro/ui-components-kit-react 0.6.0
 RK-02 src/pages/Orders.css:2 color has the colour #cccccc: use a --ui-color- variable
 RK-03 src/pages/Orders.css:3 padding has the size 12px: use a --ui-space- variable
 RK-04 src/pages/Orders.css:6 a style for ui-button: change a --ui- variable instead

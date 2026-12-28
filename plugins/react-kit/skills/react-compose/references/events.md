@@ -14,7 +14,7 @@ Bottom line: an event changes the state of the page, and the props of the other 
 2. Write 1 line for each event: who sends it, what the page does, what the user sees.
 3. Put the state in the nearest component that holds all parts that use it.
 4. Do the work first, then show the result. An action that failed gets an error text, not a message of success.
-5. Read the heading "Needs". Some parts need a prop or an attribute that names another part, such as `table` of the FilterBar.
+5. Read the heading "Needs". Some parts need a prop or an attribute that names another part, such as `table` or `list` of the FilterBar.
 
 ```tsx
 const [message, setMessage] = useState<string>();

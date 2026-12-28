@@ -16,7 +16,7 @@ Build the screen from the pattern of the installed version, then join its parts 
 4. Read `index.md` at the path that `facts` prints. Pick the pattern by the work of the user, and read its file.
 5. If no pattern fits, say so. Then pick the layout component that fits: the screen of an app or a page to read.
 6. Read the facts file of each part that the pattern names. If the plan needs more than the facts give, follow references/gaps.md.
-7. Put the layout, the navigation and the language in 1 layout file. Each page fills its slot.
+7. Put the layout, the navigation and the language in 1 layout file. Each page fills its slot. With few pages, the navigation can go at the top, if the facts of the layout allow it.
 8. Write the page with fixed data first. Show the empty state and the error state in the place of the data.
 9. List the events of the parts from their tables "Events". For each one, write what the page does.
 10. Join the events with references/events.md. Listen on `document`, so a page change does not remove the listener.
