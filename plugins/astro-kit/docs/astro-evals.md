@@ -8,6 +8,22 @@ timestamp: 2026-12-23T19:30:00Z
 
 Bottom line: version 0.3.0 shows no gain over version 0.2.0 in the scores. Its 3 new cases pass with the old skills too, because the facts of the package already teach the new parts. Version 0.2.0 was equal or better than 0.1.0 in each behaviour case, but most gains were small.
 
+## Version 0.6.0: the form with `submit`
+
+Model: `claude-sonnet-5-6`, on 2026-12-28, with the facts of version 0.6.0 from npm. The 2 cases that changed for this version ran 2 times each. The cost was 2.57 USD at list price.
+
+| Case | Scores | Lost check |
+|---|---|---|
+| `astro-build-behaviour` | 0.90 and 1.00 | The judge in 1 run |
+| `astro-build-settings` | 0.92 and 0.92 | `marks-the-wrong-control` in both runs |
+
+The owner agreed to a cost of about 9.40 USD for the 3 library plugins. The 12 runs cost 8.34 USD, so a third run of each case was not made. No other case ran with this version.
+
+- `marks-the-wrong-control` refused a right answer. It wanted the text `aria-invalid` in the page. Both pages call `formMessages.setMessage`, which the facts teach and which marks the control.
+- Version 0.6.1 corrects the check: it also accepts `setMessage(`. The 2 saved pages pass it. The case did not run again with a model.
+- The check `marks-the-field` of `astro-build-behaviour` accepts the same call now.
+- The judge gives no reason. An agent read the refused answer, and it has each point of the judge text.
+
 ## Version 0.5.1: the corrected upgrade case
 
 Model: `claude-sonnet-5-6`, on 2026-12-27. `astro-upgrade-behaviour` ran 3 times and scored 1.00 in each run. The cost was 1.24 USD at list price.
