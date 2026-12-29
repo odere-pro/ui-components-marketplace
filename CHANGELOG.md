@@ -10,6 +10,23 @@ This file lists the changes of each plugin release. The owner sets the tags.
 
 ## Not released
 
+### astro-kit 0.6.3: a removed prop is a fault
+
+- `AK-08` finds a prop that the installed facts mark as `Removed`, such as `dark` of the ModeSwitch. The finding gives the text of the facts, which names the replacement.
+- A prop that only a different component removed gives no finding.
+
+### react-kit 0.6.3: a removed prop is a fault
+
+- `RK-08` finds a prop that the installed facts mark as `Removed`, such as `dark` of the ModeSwitch. The finding gives the text of the facts, which names the replacement.
+- A prop that only a different component removed gives no finding.
+- `RK-12` and `RK-13` give no second finding for a removed prop.
+
+### svelte-kit 0.6.3: a removed prop is a fault
+
+- `SV-08` finds a prop that the installed facts mark as `Removed`, such as `dark` of the ModeSwitch. The finding gives the text of the facts, which names the replacement.
+- A prop that only a different component removed gives no finding.
+- `SV-13` gives no second finding for a removed prop. `SV-12` finds a snippet with the name of a removed prop.
+
 ### astro-kit 0.6.2: the parts of the next version
 
 - `astro-build` finds the need in the tables "Choose by need" of the index. It picks the component that makes a place before the parts in it. `docs/astro-evals.md` of the plugin has the results: no measured gain.

@@ -192,7 +192,7 @@ def seals(file: File, facts: Catalog) -> Iterator[Finding]:
 
 def _unknown(item: Attribute, known: Component, facts: Catalog) -> bool:
     key = item.name
-    if key in known.props or item.markup or EVENT.match(key) or key in REACT_NAMES.split():
+    if key in known.props or key in known.removed or item.markup or EVENT.match(key) or key in REACT_NAMES.split():
         return False
     if known.name == "Button" and key in BUTTON_NAMES.split():
         return False
@@ -207,6 +207,8 @@ def _prop_faults(tag: Tag, known: Component, facts: Catalog) -> Iterator[str]:
     if "class" in given:
         yield f"has the prop class, and it takes the style of {known.name} away: write className"
     for key, item in given.items():
+        if key in known.removed:
+            yield f"has the prop {key}, and the installed version removed it: {known.removed[key]}"
         if key not in known.slots and _unknown(item, known, facts):
             same = next((name for name in known.props if name.lower() == key.lower()), "")
             yield f"has the prop {key}, and {known.name} does not know it{f': write {same}' if same else ''}"

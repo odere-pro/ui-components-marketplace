@@ -203,7 +203,10 @@ def props(file: File, facts: Catalog) -> Iterator[Finding]:
         if missing and not tag.spread:
             yield at("SV-08", file, tag.offset, f"<{tag.name}> has no {', '.join(missing)}: {name} needs it")
         for key, item in given.items():
-            if key not in known.props and _unknown(key, facts) and not EVENT.match(key):
+            if key in known.removed:
+                message = f"has the prop {key}, and the installed version removed it: {known.removed[key]}"
+                yield at("SV-08", file, tag.offset, f"<{tag.name}> {message}")
+            elif key not in known.props and _unknown(key, facts) and not EVENT.match(key):
                 yield at("SV-08", file, tag.offset, f"<{tag.name}> has the prop {key}, and {name} does not know it")
             choices = known.props[key].choices if key in known.props else ()
             if choices and item.kind == TEXT and item.value not in choices:

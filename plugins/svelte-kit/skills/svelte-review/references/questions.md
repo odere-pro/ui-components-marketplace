@@ -19,7 +19,7 @@ Bottom line: the command finds the first table. You answer the second table with
 | `SV-05` | A heading level that skips, or a second `h1` | A screen reader user gets a wrong outline |
 | `SV-06` | A field with no label, or an image with no `alt` | A screen reader user does not know the field |
 | `SV-07` | A second `seal` in 1 page, with its layouts and its parts | The user does not see the main action |
-| `SV-08` | A prop, a value or a component that the installed version does not know | A page that answers with error 500, or a prop with no effect |
+| `SV-08` | A prop, a value or a component that the installed version does not know. For a removed prop, the finding names the replacement | A page that answers with error 500, or a prop with no effect |
 | `SV-09` | An import of an `@odere-pro` package that `package.json` does not name | A build that stops on a different machine |
 | `SV-10` | A grid that grows with a table inside one of its items | A page that scrolls sideways on a phone |
 | `SV-11` | A FilterBar whose `table`, `list` or `searchField` is the `id` of no element in the app. Also a FilterBar with no target, or with 2 | A filter that does not show or a search that does nothing, with no error. With no target or 2, the page stops |

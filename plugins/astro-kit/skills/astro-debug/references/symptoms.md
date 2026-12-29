@@ -57,7 +57,7 @@ Bottom line: find the symptom, do the checks from top to bottom, and stop at the
 
 | Check | Fix |
 |---|---|
-| `audit` prints `AK-08` for the prop | The installed version has no such prop. Search the facts for the component that has it now |
+| `audit` prints `AK-08` for the prop | The installed version has no such prop. If the finding names a replacement, use it. If not, search the facts for the component that has the prop now |
 | The prop is a native attribute, and the root of the component is not the control | Read the heading "Mistakes" of that component |
 
 ## The page scrolls sideways on a phone

@@ -49,6 +49,7 @@ The facts of a component live in its npm package, because each app can have anot
 - **Parts of 1 component:** `AK-01` gives 1 finding for a `tablist` and none for its tabs. A `kbd` that holds more `kbd` elements also gives 1 finding. If the facts have no Tabs, a `button` with the role `tab` gets the Button.
 - **Older facts:** a rule offers only a component that the installed facts name. If the Field has the prop `options`, a plain `select` gets the Field.
 - **A prop in lower case:** `AK-08` reports it when a different component has the prop. `NATIVE` in `rules_markup.py` holds the HTML attributes that are always correct.
+- **A removed prop:** the facts give it the type `Removed`, with no code marks. `catalog.py` keeps it in `removed` and not in `props`, so no rule reads it as a valid prop. `AK-08` gives the text of the last column, which names the replacement.
 - **The fixture facts:** `make facts` copies them from the built `packages/astro`. Do not change them by hand.
 - **Mismatch:** a version outside the range that the app or a package declares, or 2 versions of 1 package. The packages have independent versions.
 - **Examples of the facts:** `audit` gives no finding for the example of each component and each pattern. A test runs all of them.

@@ -17,6 +17,7 @@ CHOICE = re.compile(r"'([^']*)'")
 CHOICES = re.compile(r"'[^']*'(?: \| '[^']*')*")
 WRITES_H1 = re.compile(r"^- `title` is the (?:only )?`h1`", re.M)
 REQUIRED = "required"
+REMOVED = "Removed"
 ROW = re.compile(r"^\| `\w+` \| `(on\w+)` \|", re.M)
 LISTENER = re.compile(r"on[A-Z]")
 ITEM = re.compile(r"^- `(\w+)`", re.M)
@@ -43,6 +44,7 @@ class Prop:
 class Component:
     name: str
     props: dict[str, Prop]
+    removed: dict[str, str]
     writes_h1: bool
     slots: frozenset[str] = frozenset()
     events: frozenset[str] = frozenset()
@@ -61,6 +63,10 @@ class Component:
         return self.slots | self.props.keys()
 
     @property
+    def listed(self) -> frozenset[str]:
+        return self.content | self.removed.keys()
+
+    @property
     def level(self) -> int | None:
         prop = self.props.get("level")
         return int(prop.default) if prop and prop.default.isdigit() else None
@@ -76,15 +82,20 @@ def _cell(text: str) -> str:
 
 
 def component(name: str, text: str) -> Component:
-    props = {}
+    props, removed = {}, {}
     for line in _section(text, "Props").splitlines():
-        cells = [_cell(part) for part in CELLS.split(line)[1:-1]]
-        if len(cells) >= 3 and re.fullmatch(r"[a-z]\w*", cells[0]):
+        parts = [part.strip() for part in CELLS.split(line)[1:-1]]
+        cells = [_cell(part) for part in parts]
+        if len(cells) < 3 or not re.fullmatch(r"[a-z]\w*", cells[0]):
+            continue
+        if parts[1] == REMOVED:
+            removed[cells[0]] = parts[-1].replace("\\|", "|")
+        else:
             props[cells[0]] = Prop(cells[0], cells[1], cells[2])
     slots = frozenset(ITEM.findall(_section(text, "Slots")))
     events = frozenset(ROW.findall(_section(text, "Events")))
     places = frozenset(PLACE.findall(text.split("\n## Example", 1)[0]))
-    return Component(name, props, WRITES_H1.search(text) is not None, slots, events, places)
+    return Component(name, props, removed, WRITES_H1.search(text) is not None, slots, events, places)
 
 
 @dataclass(frozen=True)
