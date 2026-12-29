@@ -10,6 +10,22 @@ This file lists the changes of each plugin release. The owner sets the tags.
 
 ## Not released
 
+### astro-kit 0.6.2: the parts of the next version
+
+- `AK-01` finds a plain `details`, a plain `kbd` and the role `tablist`, and names the Disclosure, the Kbd and the Tabs. It does so only when the installed facts have them.
+- The tests use the facts of the next version of the package, which is not on npm.
+
+### react-kit 0.6.2: the parts of the next version
+
+- `RK-01` finds a plain `details`, a plain `kbd` and the role `tablist`, and names the Disclosure, the Kbd and the Tabs. It does so only when the installed facts have them.
+- `RK-14` accepts a place such as `{page}` that the facts of the component name outside the table of props.
+- The tests use the facts of the next version of the package, which is not on npm.
+
+### svelte-kit 0.6.2: the parts of the next version
+
+- `SV-01` finds a plain `details`, a plain `kbd` and the role `tablist`, and names the Disclosure, the Kbd and the Tabs. It does so only when the installed facts have them.
+- The tests use the facts of the next version of the package, which is not on npm.
+
 ### astro-kit 0.6.1: a check that refused a right answer
 
 - The eval cases `astro-build-settings` and `astro-build-behaviour` accept `formMessages.setMessage` as a way to mark a wrong control. The facts teach this call.

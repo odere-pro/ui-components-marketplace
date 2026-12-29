@@ -46,6 +46,7 @@ The facts of a component live in its npm package, because each app can have anot
 - **Not known is not a pass:** `theme` prints `?` for a ratio that it cannot compute, and a finding with the reason.
 - **Two light modes:** the table of `theme` has 4 columns. `TH-05` compares all 6 states.
 - **Plain HTML that is not a finding:** a `ul` or an `ol`, because it can hold links or cards. A `fieldset`, because an Option needs one. A `button` with `hidden`, because Enter sends a form of 2 or more text fields only when the form has a submit button. Chromium and WebKit gave this result.
+- **Parts of 1 component:** `AK-01` gives 1 finding for a `tablist` and none for its tabs. A `kbd` that holds more `kbd` elements also gives 1 finding. If the facts have no Tabs, a `button` with the role `tab` gets the Button.
 - **Older facts:** a rule offers only a component that the installed facts name. If the Field has the prop `options`, a plain `select` gets the Field.
 - **A prop in lower case:** `AK-08` reports it when a different component has the prop. `NATIVE` in `rules_markup.py` holds the HTML attributes that are always correct.
 - **The fixture facts:** `make facts` copies them from the built `packages/astro`. Do not change them by hand.

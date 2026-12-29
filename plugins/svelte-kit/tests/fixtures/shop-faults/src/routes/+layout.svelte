@@ -6,10 +6,5 @@
   const { children } = $props();
 </script>
 
-<ModeSwitch
-  dark="Dark"
-  light="Light"
-  toDark="Switch to dark mode"
-  toLight="Switch to light mode"
-/>
+<ModeSwitch label="Dark mode" />
 <main>{@render children()}</main>

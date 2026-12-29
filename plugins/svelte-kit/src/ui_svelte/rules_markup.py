@@ -18,6 +18,8 @@ PLAIN = {
     "figure": ("Figure",),
     "blockquote": ("Quote",),
     "hr": ("Divider",),
+    "details": ("Disclosure",),
+    "kbd": ("Kbd",),
 }
 INPUTS = {
     "checkbox": ("Checkbox",),
@@ -25,7 +27,8 @@ INPUTS = {
     "range": ("Slider",),
     "file": ("FileField",),
 }
-ROLES = {"menu": ("Menu",), "combobox": ("Autocomplete",), "slider": ("Slider",), "menuitem": ()}
+ROLES = {"menu": ("Menu",), "combobox": ("Autocomplete",), "slider": ("Slider",), "tablist": ("Tabs",)}
+PARTS = {"menuitem": "Menu", "tab": "Tabs"}
 WORD = re.compile(r"[A-Z]\w+")
 HEADING = re.compile(r"h([1-6])")
 NO_LABEL_NEEDED = frozenset({"hidden", "submit", "button", "reset", "image"})
@@ -56,10 +59,18 @@ def _select(tag: Tag, facts: Catalog) -> tuple[str, ...]:
     return ("Field",) if field and "options" in field.props else ("Select",)
 
 
+def _held(tag: Tag, facts: Catalog) -> bool:
+    role = tag.get("role")
+    owner = PARTS.get(role.value) if role else None
+    return owner in facts.names if owner else tag.name == "kbd" and "kbd" in tag.parents
+
+
 def _wanted(tag: Tag, facts: Catalog) -> tuple[str, ...]:
     role = tag.get("role")
     if role and role.value in ROLES:
         return ROLES[role.value]
+    if _held(tag, facts):
+        return ()
     if tag.name == "input":
         return _input(tag, facts)
     if tag.name == "select":

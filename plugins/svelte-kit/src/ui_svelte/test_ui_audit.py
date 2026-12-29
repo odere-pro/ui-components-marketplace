@@ -53,6 +53,9 @@ HITS = {
         "<p>a</p><hr /><p>b</p>",
         '<div id="a" popover>x</div>',
         '<ul role="menu"><li>x</li></ul>',
+        "<details><summary>x</summary><p>y</p></details>",
+        "<p>Press <kbd>Ctrl</kbd></p>",
+        '<div role="tablist"><button role="tab">x</button></div>',
     ],
     "SV-02": [
         "<style>.a { color: #fff }</style>",
@@ -115,6 +118,7 @@ SCRIPTS = {
     "IMPORT": "<script module>\nimport Pie from '@odere-pro/ui-components-kit-svelte/PieChart.svelte';\n</script>",
     "NAMED": "<script module>\nimport { Button as B } from '@odere-pro/ui-components-kit-svelte';\n</script>",
 }
+PLAIN = "<select aria-label='x' /><hr /><details /><kbd>x</kbd><p role='tablist' />"
 MISSES = [
     _grid("<Table {...t} />", ""),
     _grid("{#if on}<Table {...t} />{/if}", ""),
@@ -151,6 +155,8 @@ MISSES = [
     '<Own><input type="color" /></Own><img alt="" /><img {...rest} />',
     '<form><button type="submit" hidden></button></form><button role="menuitem">x</button><Own popover role="menu" />',
     "<ul><li><a href='/a/'>a</a></li></ul><fieldset><legend>a</legend></fieldset><p role={role}>x</p>",
+    '<button role="tab">x</button><section role="tabpanel">x</section><Own role="tablist" /><summary>x</summary>',
+    "<p>{'<details>'}</p><!-- <kbd>x</kbd> -->",
     '<Button label="a" seal /><Button label="b" seal={false} />',
     '{#if a}<Button label="a" seal />{:else}<Button label="b" seal />{/if}',
     '<Button {...rest} /><Button label="a" onclick={go} data-x="1" class={["a", on && "b"]} {@attach note} />',
@@ -186,6 +192,9 @@ def test_each_fault_gives_its_rule_and_its_line(run: Run, rule: str, body: str) 
         ("<input aria-label='q' type='radio' />", "use OptionGroup or Option"),
         ("<input aria-label='q' type='date' />", "use Field"),
         ("<input aria-label='q' role='combobox' />", "use Autocomplete"),
+        ("<details><summary>x</summary></details>", "use Disclosure"),
+        ("<kbd><kbd>Ctrl</kbd> <kbd>K</kbd></kbd>", "use Kbd"),
+        ("<ul role='tablist'><li role='tab'>x</li></ul>", "use Tabs"),
         ("<div popover='auto'>x</div>", "use Popover or Menu"),
         ("<input aria-label='q' type='checkbox' />", "use Checkbox"),
         ("<input aria-label='q' />", "use Field"),
@@ -285,13 +294,23 @@ def test_a_style_in_another_language_is_not_a_pass(run: Run) -> None:
 
 
 def test_a_component_that_the_installed_version_does_not_have_is_not_offered(app: Write, capsys: Capture) -> None:
-    root = app({"a.svelte": "<progress /><textarea aria-label='x' /><select aria-label='x' /><hr />"})
+    root = app({"a.svelte": f"<progress /><textarea aria-label='x' />{PLAIN}"})
     (root / "node_modules").unlink()
     place = "node_modules/@odere-pro/ui-components-kit-svelte"
     index = "facts of version 1.0.0.\n\n| Card | A block. | `Card.md` |\n"
     app({f"{place}/package.json": '{"version": "1.0.0"}', f"{place}/dist/facts/index.md": index})
     assert audit.main(["--root", str(root)]) == 0
     assert capsys.readouterr().out.startswith("checked with the facts of @odere-pro/ui-components-kit-svelte 1.0.0\n")
+
+
+def test_a_tab_is_a_plain_button_when_the_installed_version_has_no_tabs(app: Write, capsys: Capture) -> None:
+    root = app({"a.svelte": "<button role='tab'>x</button>"})
+    (root / "node_modules").unlink()
+    place = "node_modules/@odere-pro/ui-components-kit-svelte"
+    index = "facts of version 1.0.0.\n\n| Button | A button. | `Button.md` |\n"
+    app({f"{place}/package.json": '{"version": "1.0.0"}', f"{place}/dist/facts/index.md": index})
+    assert audit.main(["--root", str(root)]) == 1
+    assert "<button> is plain HTML: use Button" in capsys.readouterr().out
 
 
 def test_a_version_whose_field_holds_the_options_gets_the_field(app: Write, capsys: Capture) -> None:

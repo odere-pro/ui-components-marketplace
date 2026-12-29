@@ -31,12 +31,7 @@ export default function App() {
         left={
           <>
             <AppNav label="Pages" appName="Store desk" menuLabel="List of pages" items={items} />
-            <ModeSwitch
-              dark="Dark"
-              light="Light"
-              toDark="Switch to dark mode"
-              toLight="Switch to light mode"
-            />
+            <ModeSwitch label="Dark mode" />
           </>
         }
         header={<PageTitle title={page.title} lead={page.lead} />}

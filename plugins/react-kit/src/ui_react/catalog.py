@@ -21,6 +21,7 @@ ROW = re.compile(r"^\| `\w+` \| `(on\w+)` \|", re.M)
 LISTENER = re.compile(r"on[A-Z]")
 ITEM = re.compile(r"^- `(\w+)`", re.M)
 DEFAULT = "default"
+PLACE = re.compile(r"\{(\w+)\}")
 
 
 @dataclass(frozen=True)
@@ -28,7 +29,6 @@ class Prop:
     name: str
     type: str
     default: str
-    help: str = ""
 
     @property
     def required(self) -> bool:
@@ -46,6 +46,7 @@ class Component:
     writes_h1: bool
     slots: frozenset[str] = frozenset()
     events: frozenset[str] = frozenset()
+    places: frozenset[str] = frozenset()
 
     @property
     def listeners(self) -> frozenset[str]:
@@ -79,10 +80,11 @@ def component(name: str, text: str) -> Component:
     for line in _section(text, "Props").splitlines():
         cells = [_cell(part) for part in CELLS.split(line)[1:-1]]
         if len(cells) >= 3 and re.fullmatch(r"[a-z]\w*", cells[0]):
-            props[cells[0]] = Prop(cells[0], cells[1], cells[2], " ".join(cells[3:]))
+            props[cells[0]] = Prop(cells[0], cells[1], cells[2])
     slots = frozenset(ITEM.findall(_section(text, "Slots")))
     events = frozenset(ROW.findall(_section(text, "Events")))
-    return Component(name, props, WRITES_H1.search(text) is not None, slots, events)
+    places = frozenset(PLACE.findall(text.split("\n## Example", 1)[0]))
+    return Component(name, props, WRITES_H1.search(text) is not None, slots, events, places)
 
 
 @dataclass(frozen=True)

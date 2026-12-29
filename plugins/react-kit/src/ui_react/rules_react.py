@@ -97,7 +97,7 @@ def _text_place(file: File, known: Component, item: Attribute) -> str:
     prop = known.props.get(item.name)
     if prop is None or item.kind != TEXT:
         return ""
-    words = (word for word in PLACE.findall(item.value) if f"{{{word}}}" not in prop.help)
+    words = (word for word in PLACE.findall(item.value) if word not in known.places)
     return next((word for word in words if _written(file, word)), "")
 
 

@@ -24,12 +24,7 @@
 <Frame leftLabel="Pages" skipLabel="Skip to the content">
   {#snippet left()}
     <AppNav label="Pages" appName="Store desk" menuLabel="List of pages" items={pages} />
-    <ModeSwitch
-      dark="Dark"
-      light="Light"
-      toDark="Switch to dark mode"
-      toLight="Switch to light mode"
-    />
+    <ModeSwitch label="Dark mode" />
   {/snippet}
   {#snippet header()}
     <PageTitle title={page.data.title} lead={page.data.lead} />
