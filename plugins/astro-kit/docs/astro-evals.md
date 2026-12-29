@@ -6,7 +6,23 @@ timestamp: 2026-12-23T19:30:00Z
 
 # Evals of astro-kit
 
-Bottom line: the 6 cases of `astro-docs` that ran in version 1.0.2 pass, and 7 other cases did not run yet. Version 0.3.0 shows no gain over version 0.2.0 in the scores. Its 3 new cases pass with the old skills too, because the facts of the package already teach the new parts. Version 0.2.0 was equal or better than 0.1.0 in each behaviour case, but most gains were small.
+Bottom line: 13 cases ran with version 1.0.0 of the packages. Each check of a file, a tool and the answer text passed. The judge refused 2 right answers. Version 0.3.0 shows no gain over version 0.2.0 in the scores. Its 3 new cases pass with the old skills too, because the facts of the package already teach the new parts. Version 0.2.0 was equal or better than 0.1.0 in each behaviour case, but most gains were small.
+
+## Version 1.0.3: the cases that did not run before
+
+Model: `claude-sonnet-5-6`, on 2026-12-29, 1 run of each case, with the facts of version 1.0.0. These facts are equal to the facts of the package on npm. The runs cost 3.93 USD.
+
+| Case | What is new | Score |
+|---|---|---|
+| `astro-docs-old-version` | An app with version 0.6.0 gets the offer of an upgrade and no page | 1.00 |
+| `astro-compose-document` | New: a document page | 1.00 |
+| `astro-setup-behaviour` | It asks for the `label` of the ModeSwitch | 1.00 |
+| `astro-test-behaviour` | It finds the switch by its label | 1.00 |
+| `astro-check-controls` | The judge accepts a Button with `submit` | 1.00 |
+| `astro-upgrade-removed` | New: the 4 old props of the ModeSwitch | 0.86 |
+| `astro-debug-options` | It accepts a Button with `submit` | 0.86 |
+
+In the 2 cases with 0.86, only the judge refused, with 2 of 3 votes. Both answers have each point of the judge text. The judge gives no reason, so the cause is not known.
 
 ## Version 1.0.2: the skill astro-docs
 
@@ -20,16 +36,6 @@ Model: `claude-sonnet-5-6`, on 2026-12-29, 1 run of each case, with the facts of
 | `astro-docs-behaviour` | 2 parts that read their data from files | 1.00 |
 | `astro-docs-gap` | The site says that the project has no API | 1.00 |
 | `astro-docs-check` | The report names 7 planted faults | 11 of 11 checks, no judge |
-
-These cases did not run, because the limit was used:
-
-- `astro-docs-old-version`
-- `astro-upgrade-removed` and `astro-compose-document`, which are new in version 1.0.1
-- `astro-setup-behaviour`, `astro-debug-options`, `astro-test-behaviour` and `astro-check-controls`, which changed in version 1.0.1
-
-`svelte-kit` and `react-kit` have the same 6 cases of version 1.0.1, and all of them ran.
-
-5 of them scored 1.00 in both, and the test case scored 0.88 in both.
 
 - `astro-docs-check` reached the limit before its judge. The checks of the code found each of the 7 faults in the answer, and no page changed.
 - A review after the runs changed 2 sentences of the skill, the code of `docs` and the patterns of 2 cases. The new patterns accept the calls of the 2 runs. The model did not run with the new text.

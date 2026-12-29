@@ -20,4 +20,4 @@ The 8 skills hold a method. The package gives them the part that code can prove,
 
 - **Tests:** the package keeps its `test_*.py` files next to its modules. The fixtures are in `plugins/svelte-kit/tests/fixtures/`.
 - **Fixtures:** `node_modules` holds the real facts of version 1.0.0. `shop-clean` passes each command. `shop-faults` has a fault for each command. `shop-mixed` has 2 versions of 1 package.
-- **Real build:** on 2026-12-25, `shop-clean` was built with SvelteKit 3.7.0, Svelte 5.63.0 and the packed packages. `svelte-check` gave 0 errors and 0 warnings. Its test file passed 5 times in Chromium. The gate does not repeat it. The test file changed for version 1.0.0 and did not run in a browser since then.
+- **Real build:** on 2026-12-29, `shop-clean` was built with SvelteKit 3.7.0, Svelte 5.63.0 and version 1.0.0 of the packages from npm. `svelte-check` gave 0 errors and 0 warnings. Its 8 page tests passed 3 times each in Chromium. The gate does not repeat it.
