@@ -12,17 +12,20 @@ This file lists the changes of each plugin release. The owner sets the tags.
 
 ### astro-kit 0.6.2: the parts of the next version
 
+- `astro-build` finds the need in the tables "Choose by need" of the index. It picks the component that makes a place before the parts in it. `docs/astro-evals.md` of the plugin has the results: no measured gain.
 - `AK-01` finds a plain `details`, a plain `kbd` and the role `tablist`, and names the Disclosure, the Kbd and the Tabs. It does so only when the installed facts have them.
 - The tests use the facts of the next version of the package, which is not on npm.
 
 ### react-kit 0.6.2: the parts of the next version
 
+- `react-build` finds the need in the tables "Choose by need" of the index. It picks the component that makes a place before the parts in it. `docs/react-evals.md` of the plugin has the results: no measured gain.
 - `RK-01` finds a plain `details`, a plain `kbd` and the role `tablist`, and names the Disclosure, the Kbd and the Tabs. It does so only when the installed facts have them.
 - `RK-14` accepts a place such as `{page}` that the facts of the component name outside the table of props.
 - The tests use the facts of the next version of the package, which is not on npm.
 
 ### svelte-kit 0.6.2: the parts of the next version
 
+- `svelte-build` finds the need in the tables "Choose by need" of the index. It picks the component that makes a place before the parts in it. `docs/svelte-evals.md` of the plugin has the results: no measured gain.
 - `SV-01` finds a plain `details`, a plain `kbd` and the role `tablist`, and names the Disclosure, the Kbd and the Tabs. It does so only when the installed facts have them.
 - The tests use the facts of the next version of the package, which is not on npm.
 

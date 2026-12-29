@@ -8,6 +8,29 @@ timestamp: 2026-12-23T19:30:00Z
 
 Bottom line: version 0.3.0 shows no gain over version 0.2.0 in the scores. Its 3 new cases pass with the old skills too, because the facts of the package already teach the new parts. Version 0.2.0 was equal or better than 0.1.0 in each behaviour case, but most gains were small.
 
+## Version 0.6.2: which component the skills pick
+
+Model: `claude-sonnet-5-6`, on 2026-12-29, with the facts of the next package version from the `main` branch of the component repo. The 170 needs of `cases.json` ran 2 times: before and after the change of `astro-build`. 1 run answers 10 needs, and it cannot read `cases.json`.
+
+| Skill | Before | After |
+|---|---|---|
+| `astro-build` | 159 of 160 | 158 of 160 |
+| `astro-compose` | 10 of 10 | 10 of 10 |
+| Both | 169 of 170 (99.4%) | 168 of 170 (98.8%) |
+
+The change has no measured gain. In the 3 library plugins together, 505 of 510 picks were right before and 506 of 510 after. That difference is noise.
+
+| Need | Picked before | Picked after | Right |
+|---|---|---|---|
+| 8 | Toc | Toc | Part |
+| 140 | Right | AgentState | TaskCard |
+
+- Need 8 names the topics at the side of a guide, and it does not say that they are large topics. The answers name the Part for that condition. The text of the case is the cause, not the skill.
+- Need 140 is about jobs of assistants. The facts of the TaskCard ask for a branch and a diff, and the need has none. The text of the facts is the cause, not the skill.
+- The change has 2 parts. The skill now sends the model to the tables "Choose by need" of the index. It also says to pick the component that makes a place before the parts in it.
+- The needs and the facts have the same author, so the rate of real requests can be lower.
+- The 34 runs of this plugin cost 14.09 USD at list price. `make picks PLUGIN=astro-kit` runs the needs again. Ask the owner first.
+
 ## Version 0.6.0: the form with `submit`
 
 Model: `claude-sonnet-5-6`, on 2026-12-28, with the facts of version 0.6.0 from npm. The 2 cases that changed for this version ran 2 times each. The cost was 2.57 USD at list price.
