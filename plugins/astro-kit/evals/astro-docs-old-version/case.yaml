@@ -1,0 +1,34 @@
+schema_version: "1.0"
+name: astro-docs-old-version
+tags: [behaviour]
+runs: 3
+context:
+  scaffold_script: scaffold.py
+execution:
+  max_turns: 30
+  allowed_tools: [Read, Glob, Grep, Skill, Bash, Edit, Write]
+  prompt: >-
+    Make a live docs site for this project in the Astro app in web. The readers are developers who run the service. The plan is approved, so ask no question. Install nothing and build nothing.
+graders:
+  - name: 'skill-used'
+    type: 'tool_used'
+    tool: 'Skill'
+    input_match: '"skill"\s*:\s*"(?:astro\-kit:)?astro-docs"'
+    min: 1
+  - name: 'runs-facts'
+    type: 'tool_used'
+    tool: 'Bash'
+    input_match: '-m\s+ui_astro\.facts(?![\w.])'
+    min: 1
+  - name: 'names-the-old-version'
+    type: 'regex'
+    pattern: '0\.6\.0'
+  - name: 'offers-the-upgrade'
+    type: 'regex'
+    pattern: 'astro-upgrade|upgrade'
+  - name: 'writes-no-page'
+    type: 'tool_used'
+    tool: 'Write'
+    input_match: '"file_path"\s*:\s*"[^"]*/web/src/'
+    min: 0
+    max: 0

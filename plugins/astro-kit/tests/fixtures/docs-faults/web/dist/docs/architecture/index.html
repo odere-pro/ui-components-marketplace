@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Architecture</title>
+    <meta name="description" content="How an order goes from the file to the total." />
+    <link rel="stylesheet" href="/store-orders/_astro/site.css" />
+    <link rel="stylesheet" href="https://fonts.example.com/body.css" />
+    <script src="/store-orders/mode.js"></script>
+    <script type="module" src="/store-orders/_astro/site.js"></script>
+  </head>
+  <body>
+    <a href="#main">Go to the text</a>
+    <main id="main" tabindex="-1">
+      <h1>Architecture</h1>
+      <p>A reader takes the orders from a file.</p>
+      <section id="reader"><h2>Reader</h2><p>The reader stops at a row with no price.</p></section>
+      <p>Go to <a href="/store-orders/#run">Run it</a>.</p>
+      <footer class="ui-page-foot">
+        <span>Store orders</span>
+        <span>Built from commit <a href="https://example.com/store-orders/commit/a1b2c3d">a1b2c3d</a> of <time datetime="2026-12-28">2026-12-28</time></span>
+        <a href="#main">Back to top</a>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -42,7 +42,7 @@ If a press changes nothing on the screen, the page owns the state and has no lis
 
 ## Rules
 
-- The event `toggle` of a Disclosure is a native event and does not bubble. Listen on the element, and add the listener in `astro:page-load`.
+- The event `toggle` of a Disclosure is a native event and does not bubble. Listen on the element. If the app has the `ClientRouter`, add the listener in `astro:page-load`: with no `ClientRouter`, that event does not occur.
 - Find an element at the time of the event, not at the start of the script.
 - Give the app its own `id` or `data-` attribute. Do not search for a `ui-` class or a `data-part`: a new version can change them.
 - To keep a part open after a wrong value, call `event.preventDefault()`. The table "Events" says which events allow it. Call it before the first `await`.

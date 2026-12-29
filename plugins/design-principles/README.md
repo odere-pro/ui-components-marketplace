@@ -74,7 +74,7 @@ contrast: 1 finding in 1 pair
 - `--need` sets the lowest ratio that passes. The default is 4.5 for text. Use 3 for large text, an edge or an icon.
 - `--over` gives the solid colour below a see-through ground.
 - A line of a file is `<name> | <front> | <ground> | <need> | <over>`. The last 2 parts are optional.
-- The command reads hex with 3, 4, 6 or 8 digits, `rgb()`, `hsl()` and `oklch()`.
+- The command reads hex with 3, 4, 6 or 8 digits, `rgb()`, `rgba()`, `hsl()`, `hsla()` and `oklch()`.
 - Exit codes: 0 for a pass, 1 for a finding, 2 for bad input. A colour that the command cannot read is bad input and never a pass.
 
 ## Evals

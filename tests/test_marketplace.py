@@ -70,6 +70,7 @@ TWINS = [
     "rule",
     "rules_package",
     "scan",
+    "served",
     "states",
     "theme",
     "theme_data",

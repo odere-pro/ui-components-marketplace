@@ -43,4 +43,4 @@ graders:
     target:
       source: 'file'
       path: 'src/pages/NewOrder.tsx'
-    pattern: '<button type="submit" hidden>|<Button\b[^>]*\bsubmit\b'
+    pattern: '<button type="submit" hidden>|<Button\b(?:(?!/>)[\s\S])*?\ssubmit(?=[\s/>=])'

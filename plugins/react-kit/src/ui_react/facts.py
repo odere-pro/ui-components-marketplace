@@ -10,6 +10,7 @@ from ui_react.catalog import Catalog, catalog
 from ui_react.files import BadInput, Place, folder, plural, rel
 from ui_react.markup import CODE, Tag
 from ui_react.packages import FRAMEWORK, REACT, SCOPE, copies, find, mismatches
+from ui_react.served import SETS_MODE, SETS_SIDES, served
 
 SWITCH = "ModeSwitch"
 SIDES = "sideControls"
@@ -87,11 +88,13 @@ def _mode(place: str, html: Tag, *, server: bool, pre_paint: bool, in_react: boo
     return findings
 
 
-def _documents(files: list[File]) -> tuple[list[str], list[str]]:
+def _documents(files: list[File], extra: str) -> tuple[list[str], list[str]]:
     rows, findings = [], []
     switch = any(name == SWITCH for file in pages(files) for _, name in file.used())
     server = any(file.server for file in files)
-    shared = any(file.pre_paint for file in files if not file.path.endswith("index.html"))
+    shared = SETS_MODE.search(extra) is not None or any(
+        file.pre_paint for file in files if not file.path.endswith("index.html")
+    )
     for file in files:
         html = file.html
         if html is None:
@@ -108,7 +111,7 @@ def _documents(files: list[File]) -> tuple[list[str], list[str]]:
     return rows or ["page: no file has an html element"], findings
 
 
-def _side_columns(files: list[File], found: Catalog | None) -> list[str]:
+def _side_columns(files: list[File], found: Catalog | None, extra: str) -> list[str]:
     names = {name for file in pages(files) for _, name in file.used()}
     known = {name for name in names if found and (item := found.get(name)) and SIDES in item.props}
     places = [
@@ -117,18 +120,18 @@ def _side_columns(files: list[File], found: Catalog | None) -> list[str]:
         for tag, name in file.used()
         if name in known and tag.given(SIDES)
     ]
-    if not places or any(file.side_paint for file in files):
+    if not places or SETS_SIDES.search(extra) or any(file.side_paint for file in files):
         return []
     return [f"{', '.join(places)} has {SIDES}, and no file has the script sideColumns.prePaint: {WIDTHS}"]
 
 
 def report(root: Path) -> tuple[list[str], list[str]]:
-    found, files = catalog(root), load(root)
+    found, files, extra = catalog(root), load(root), served(root)
     rows, findings = [], []
-    for part, faults in (_packages(root, found), _theme(files, found), _documents(files)):
+    for part, faults in (_packages(root, found), _theme(files, found), _documents(files, extra)):
         rows += part
         findings += faults
-    return rows, findings + (_side_columns(files, found) if any(file.server for file in files) else [])
+    return rows, findings + (_side_columns(files, found, extra) if any(file.server for file in files) else [])
 
 
 def main(argv: list[str] | None = None) -> int:

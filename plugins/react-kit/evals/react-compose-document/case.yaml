@@ -58,9 +58,15 @@ graders:
       source: 'file'
       path: 'src/pages/Guide.tsx'
     pattern: '<PageFoot\b'
+  - name: 'has-the-outline-at-the-side'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/pages/Guide.tsx'
+    pattern: '<Toc\b'
   - name: 'shows-the-outline-1-time'
     type: 'regex'
     target:
       source: 'file'
       path: 'src/pages/Guide.tsx'
-    pattern: '<DocLayout\b[\s\S]*?\brightWideOnly|^(?![\s\S]*<Toc\b)'
+    pattern: '<DocLayout\b[\s\S]*?\brightWideOnly'

@@ -43,4 +43,4 @@ graders:
     target:
       source: 'file'
       path: 'src/pages/order.astro'
-    pattern: '<button type="submit" hidden>|<Button\b[^>]*\bsubmit\b'
+    pattern: '<button type="submit" hidden>|<Button\b(?:(?!/>)[\s\S])*?\ssubmit(?=[\s/>=])'

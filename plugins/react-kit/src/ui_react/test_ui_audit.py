@@ -76,6 +76,7 @@ HITS = {
         '<div role="alertdialog">x</div>',
         '<span role="tooltip">x</span>',
         '<div role="separator" />',
+        '<nav popover="auto" aria-label="Main">x</nav>',
         '<Card title="a" actions={<button>x</button>} />',
     ],
     "RK-02": [
@@ -165,7 +166,7 @@ MISSES = [
     "<ul><li><a href='/a/'>a</a></li></ul><fieldset><legend>a</legend></fieldset><p role={role}>x</p>",
     '<button role="tab">x</button><section role="tabpanel">x</section><Own role="tablist" /><summary>x</summary>',
     '<nav aria-label="Main"><a href="/a/">a</a></nav><nav aria-label={path}>x</nav><nav>x</nav>',
-    '<div role="separator" tabIndex={0} aria-valuenow="4" /><Own role="dialog" />',
+    '<li role="separator" /><div role="separator" tabIndex={0} aria-valuenow="4" /><Own role="dialog" />',
     '<DocLayout title="a" leftLabel="b"><Markdown text="# b" texts={t} omitTitle /></DocLayout>',
     '<PageTitle title="a" /><Markdown text="# b" texts={t} omitTitle={shown} /><h2>c</h2>',
     "<p>{'<details>'}</p>{/* <kbd>x</kbd> */}",

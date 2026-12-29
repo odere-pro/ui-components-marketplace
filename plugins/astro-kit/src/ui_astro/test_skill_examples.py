@@ -38,6 +38,20 @@ RUNS = [
         "ui_astro.audit",
         ("--root", "tests/fixtures/shop-faults", "--file", "src/pages/index.astro"),
     ),
+    ("skills/astro-docs/examples/sources.md", "ui_astro.docs", ("sources", "--root", "tests/fixtures/docs-orders")),
+    (
+        "skills/astro-docs/examples/check.md",
+        "ui_astro.docs",
+        (
+            "check",
+            "--site",
+            "tests/fixtures/docs-faults/web/dist",
+            "--data",
+            "tests/fixtures/docs-faults/web/src/data",
+            "--base",
+            "/store-orders",
+        ),
+    ),
     ("skills/astro-upgrade/examples/facts.md", "ui_astro.facts", ("--root", "tests/fixtures/shop-mixed")),
 ]
 PAGES = [

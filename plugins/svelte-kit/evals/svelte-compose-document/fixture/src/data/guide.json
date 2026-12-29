@@ -21,6 +21,11 @@
           "id": "count",
           "title": "Count the stock",
           "text": "Write the number of boxes in the list."
+        },
+        {
+          "id": "print",
+          "title": "Print the list",
+          "text": "Print the list of the day for each worker."
         }
       ]
     },
@@ -38,6 +43,11 @@
           "id": "close",
           "title": "Close an order",
           "text": "Close an order after the box leaves the store."
+        },
+        {
+          "id": "report",
+          "title": "Report a fault",
+          "text": "Write the number of the order and the fault."
         }
       ]
     }

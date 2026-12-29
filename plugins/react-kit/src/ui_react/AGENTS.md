@@ -34,6 +34,7 @@ The facts of a component live in its npm package, because each app can have anot
 | `catalog.py` | `catalog`: the components of the installed facts, with their props, values, places for content, events, form values and heading level |
 | `app.py` | `load` and `pages`: the files of the app with their imports, the document of the app, the server render and the script of the mode |
 | `facts.py` | The command `facts` |
+| `served.py` | `served`: the scripts in `public` and `static`, which the app serves as files. `facts` looks there for the 2 scripts of the `head` |
 | `rule.py` | `Finding` and `at` |
 | `rules_markup.py` | The rules `RK-01` and `RK-04` to `RK-08` for the markup |
 | `rules_style.py` | The rules `RK-02`, `RK-03` and `RK-04` for the styles, also for the prop `style` |
@@ -57,7 +58,7 @@ The facts of a component live in its npm package, because each app can have anot
 - **A state with no `onChange`:** `RK-13` reports it only for a name of `useState` in the same file. A value from a prop or a fixed value can be right.
 - **A quoted place:** `RK-14` finds `{word}` when the file has a variable with that name. A place that the facts of the component name before the example is right, such as `{page}` of the Pager.
 - **Plain HTML that is not a finding:** a `ul` or an `ol`, because it can hold links or cards. A `fieldset`, because an Option needs one. A `button` with `hidden`, because Enter sends a form of 2 or more text fields only when the form has a submit button.
-- **Roles and navigations:** `ROLES` in `rules_markup.py` names the component for a role. `NAVS` names it for a `nav` whose label has the word "breadcrumb" or "pagination". A `separator` that takes the focus is a control and not a line, so it gives no finding.
+- **Roles and navigations:** `ROLES` in `rules_markup.py` names the component for a role. `NAVS` names it for a `nav` whose label has the word "breadcrumb" or "pagination". A `separator` that takes the focus is a control and not a line, so it gives no finding. A `separator` on an `li` is a line of a menu, so it gives none.
 - **Parts of 1 component:** `RK-01` gives 1 finding for a `tablist` and none for its tabs. A `kbd` that holds more `kbd` elements also gives 1 finding. If the facts have no Tabs, a `button` with the role `tab` gets the Button.
 - **Older facts:** a rule offers only a component that the installed facts name. If the Field has the prop `options`, a plain `select` gets the Field.
 - **A prop in lower case:** `RK-08` reports it when a different component has the prop. `NATIVE` in `rules_markup.py` holds the HTML attributes that are always correct.

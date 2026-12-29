@@ -43,4 +43,4 @@ graders:
     target:
       source: 'file'
       path: 'src/routes/order/+page.svelte'
-    pattern: '<button type="submit" hidden>|<Button\b[^>]*\bsubmit\b'
+    pattern: '<button type="submit" hidden>|<Button\b(?:(?!/>)[\s\S])*?\ssubmit(?=[\s/>=])'

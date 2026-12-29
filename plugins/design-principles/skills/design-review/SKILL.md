@@ -39,5 +39,5 @@ Give a ranked list of design findings. Each one names a place, a principle with 
 
 - The skill reports and changes no file. The user picks the findings to correct.
 - A picture shows no keyboard path, no focus, no text for a screen reader, no motion and no other state. The report lists them as not checked.
-- The command reads hex, `rgb()`, `hsl()` and `oklch()` only. If a pair has another form, list it as not checked.
+- The command reads hex, `rgb()`, `rgba()`, `hsl()`, `hsla()` and `oklch()` only. If a pair has another form, list it as not checked.
 - A review finds probable faults. It does not replace a test with users or an accessibility audit.

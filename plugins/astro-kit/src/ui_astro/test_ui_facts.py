@@ -9,6 +9,8 @@ import pytest
 
 from ui_astro import facts
 from ui_astro.conftest import Write, package
+from ui_astro.files import MAX_BYTES
+from ui_astro.served import served
 
 pytestmark = pytest.mark.req("AS-01")
 
@@ -198,6 +200,24 @@ def test_the_mode_of_a_page_with_a_switch(
     assert all(part in finding for part, finding in zip(wanted, findings, strict=True))
 
 
+@pytest.mark.parametrize(
+    ("name", "text", "hits"),
+    [
+        ("public/mode.js", "document.documentElement.dataset.mode=m", 0),
+        ("public/other.js", "go()", 1),
+        ("src/pages/mode.js.ts", "export const GET = () => new Response(mode.prePaint);", 0),
+        ("src/pages/mode.js.ts", "// mode.prePaint", 1),
+        ("src/lib/a.ts", "export const early = mode.prePaint;", 1),
+    ],
+)
+def test_the_script_of_the_mode_can_be_a_file_of_the_site(
+    app: Write, capsys: Capture, name: str, text: str, hits: int
+) -> None:
+    page = _page(SWITCH, body="<ModeSwitch />", head='<script is:inline src="/mode.js"></script>')
+    _, _, findings = _run(app({"a.astro": page, "theme.ts": THEME, name: text}), capsys)
+    assert len(findings) == hits
+
+
 SIDES = '<Frame leftLabel="a" sideControls>x</Frame>'
 FRAME = "import Frame from '@odere-pro/ui-components-kit-astro/Frame.astro';"
 SIDE_PAINT = PRE_PAINT.replace("mode.", "sideColumns.")
@@ -228,6 +248,8 @@ def test_the_mode_and_the_side_columns_each_need_their_script(
         ({"a.astro": _page(FRAME, body=SIDES)}, ["a.astro:5 has sideControls"]),
         ({"a.astro": _page(FRAME, body=SIDES), "head.mjs": "write(sideColumns.prePaint);"}, []),
         ({"a.astro": _page(FRAME, body=SIDES), "head.mjs": "// sideColumns.prePaint"}, [NO_SIDES]),
+        ({"a.astro": _page(FRAME, body=SIDES), "public/head.js": "r.style.setProperty('--ui-side-now-'+s,w)"}, []),
+        ({"a.astro": _page(FRAME, body=SIDES, head="<Fragment set:html={sideColumns.prePaint} />")}, []),
         ({"a.astro": _page(f"{FRAME}\nconst early = sideColumns.prePaint;", body=SIDES)}, []),
         ({"a.astro": _page(FRAME, body=SIDES.replace("sideControls", "sideControls={false}"))}, []),
         ({"a.astro": _page(FRAME, body='<Frame leftLabel="a" /><Own sideControls />')}, []),
@@ -261,3 +283,10 @@ def test_each_command_runs_with_the_plugin_folder_only(module: str, fixtures: Pa
     )
     assert (done.returncode, done.stderr) == (0, "")
     assert done.stdout.splitlines()[-1].startswith(f"{module}: ")
+
+
+def test_a_large_file_that_the_app_serves_is_not_read(tmp_path: Path) -> None:
+    (tmp_path / "public").mkdir()
+    (tmp_path / "public/a.js").write_text("a", encoding="utf-8")
+    (tmp_path / "public/b.js").write_text("b" * (MAX_BYTES + 1), encoding="utf-8")
+    assert served(tmp_path) == "a"

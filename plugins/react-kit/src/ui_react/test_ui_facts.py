@@ -9,6 +9,8 @@ import pytest
 
 from ui_react import facts
 from ui_react.conftest import Write, package
+from ui_react.files import MAX_BYTES
+from ui_react.served import served
 
 pytestmark = pytest.mark.req("RS-01")
 
@@ -279,6 +281,8 @@ NO_SIDES = "no file has the script sideColumns.prePaint"
         ({"root.tsx": SHELL % SCRIPT}, [NO_SIDES]),
         ({"root.tsx": f"// sideColumns.prePaint\n{SHELL % SCRIPT}"}, [NO_SIDES]),
         ({"root.tsx": SHELL % SCRIPT, "head.mjs": "write(sideColumns.prePaint);"}, []),
+        ({"root.tsx": SHELL % SCRIPT, "public/head.js": "r.style.setProperty('--ui-side-now-'+s,w)"}, []),
+        ({"public/mode.js": "root.dataset.mode=m", "root.tsx": SHELL % SIDE_SCRIPT}, []),
         ({"index.html": HTML}, []),
         ({"root.tsx": SHELL % SCRIPT, "a.tsx": SIDES.replace("sideControls", "sideControls={false}")}, []),
         ({"root.tsx": SHELL % SCRIPT, "a.tsx": "export default () => <Own sideControls />;"}, []),
@@ -312,3 +316,10 @@ def test_each_command_runs_with_the_plugin_folder_only(module: str, fixtures: Pa
     )
     assert (done.returncode, done.stderr) == (0, "")
     assert done.stdout.splitlines()[-1].startswith(f"{module}: ")
+
+
+def test_a_large_file_that_the_app_serves_is_not_read(tmp_path: Path) -> None:
+    (tmp_path / "public").mkdir()
+    (tmp_path / "public/a.js").write_text("a", encoding="utf-8")
+    (tmp_path / "public/b.js").write_text("b" * (MAX_BYTES + 1), encoding="utf-8")
+    assert served(tmp_path) == "a"

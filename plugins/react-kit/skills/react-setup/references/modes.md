@@ -74,4 +74,4 @@ A `<script>` that a component draws in the browser does not run. So do not put t
 ## Two mistakes
 
 - A label that names an action or the light mode. The switch is a button that is pressed in the dark mode, so its label names the dark mode.
-- 1 script for 2 jobs. A layout with side columns that the user can change needs its own script in the `head`. The heading "Needs" of the layout names it, and `facts` prints a finding when the app does not have it.
+- 1 script for 2 jobs. On a page that a server renders, a layout with side columns that the user can change needs its own script in the `head`. The heading "Needs" of the layout names it, and `facts` prints a finding when the app does not have it.

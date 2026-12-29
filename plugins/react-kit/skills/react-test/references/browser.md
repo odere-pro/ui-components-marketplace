@@ -36,7 +36,7 @@ export default defineConfig({
 | A menu | Open it with Enter, use the arrow keys, close it with Escape, and assert that the focus is on its button again |
 | A panel | Open it with Enter, and assert that the focus is on its first field. Escape brings it back to the button |
 | Tabs with panels | `Tab` stops 1 time in the row. The arrow keys, Home and End change the tab. If a tab can close, press Delete |
-| A part that opens in its place | Press Enter on its heading, and assert that the content is visible |
+| A part that opens in its place | Press Enter on its label, and assert that the content is visible |
 | The note of a table row | Open it with Enter or Space on the row, and close it with Escape |
 | The pages of a list | Press the next page. Assert the rows, the text of the range and the focus |
 | A field for many entries | Write a text and press Enter. In the empty field, press Backspace 2 times, and assert that the last entry is gone |

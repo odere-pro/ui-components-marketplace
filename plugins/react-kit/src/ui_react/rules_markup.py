@@ -85,7 +85,7 @@ def _held(tag: Tag, facts: Catalog) -> bool:
 def _by_role(tag: Tag) -> tuple[str, ...] | None:
     role = tag.get("role")
     value = role.value if role else ""
-    if value == "separator" and any(tag.get(name) for name in FOCUS):
+    if value == "separator" and (tag.name == "li" or any(tag.get(name) for name in FOCUS)):
         return ()
     if value == "dialog" and tag.get("popover"):
         return ("Popover",)
@@ -93,7 +93,7 @@ def _by_role(tag: Tag) -> tuple[str, ...] | None:
 
 
 def _nav(tag: Tag) -> tuple[str, ...]:
-    label = tag.get("aria-label")
+    label = tag.get("aria-label") if tag.name == "nav" else None
     text = label.value.lower() if label and label.kind == TEXT else ""
     return next((names for word, names in NAVS.items() if word in text), ())
 
@@ -104,15 +104,13 @@ def _wanted(tag: Tag, facts: Catalog) -> tuple[str, ...]:
         return by_role
     if _held(tag, facts):
         return ()
-    if tag.name == "nav":
-        return _nav(tag)
     if tag.name == "input":
         return _input(tag, facts)
     if tag.name == "select":
         return _select(tag, facts)
     if tag.name == "button" and tag.get("hidden"):
         return ()
-    return PLAIN.get(tag.name) or (("Popover", "Menu") if tag.get("popover") else ())
+    return PLAIN.get(tag.name) or _nav(tag) or (("Popover", "Menu") if tag.get("popover") else ())
 
 
 def plain_html(file: File, facts: Catalog) -> Iterator[Finding]:

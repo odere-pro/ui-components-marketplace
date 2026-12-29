@@ -10,7 +10,7 @@ plugin = here.parent.parent
 apps = plugin / "tests" / "fixtures"
 shutil.copytree(apps / "node_modules", "node_modules", dirs_exist_ok=True)
 if BASE:
-    shutil.copytree(apps / BASE, ".", dirs_exist_ok=True, ignore=shutil.ignore_patterns("tests", "Stores.tsx"))
+    shutil.copytree(apps / BASE, ".", dirs_exist_ok=True, ignore=shutil.ignore_patterns("tests"))
 if (here / "fixture").is_dir():
     shutil.copytree(here / "fixture", ".", dirs_exist_ok=True)
 Path("ui_react").symlink_to(plugin / "src" / "ui_react")
