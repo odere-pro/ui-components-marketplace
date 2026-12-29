@@ -1,12 +1,38 @@
 ---
-description: "Record of the evals of astro-kit: the results of versions 0.2.0 and 0.3.0, the cases with no gain, the cost and the limits."
+description: "Record of the evals of astro-kit: the results of each version, the cases with no gain, the cost and the limits."
 tags: [eval, astro-kit, docs]
 timestamp: 2026-12-23T19:30:00Z
 ---
 
 # Evals of astro-kit
 
-Bottom line: version 0.3.0 shows no gain over version 0.2.0 in the scores. Its 3 new cases pass with the old skills too, because the facts of the package already teach the new parts. Version 0.2.0 was equal or better than 0.1.0 in each behaviour case, but most gains were small.
+Bottom line: the 6 cases of `astro-docs` that ran in version 1.0.2 pass, and 7 other cases did not run yet. Version 0.3.0 shows no gain over version 0.2.0 in the scores. Its 3 new cases pass with the old skills too, because the facts of the package already teach the new parts. Version 0.2.0 was equal or better than 0.1.0 in each behaviour case, but most gains were small.
+
+## Version 1.0.2: the skill astro-docs
+
+Model: `claude-sonnet-5-6`, on 2026-12-29, 1 run of each case, with the facts of version 1.0.0. The limit was 5 USD, and the runs cost 5.06 USD. 1 run shows that a case works. It does not measure the skill.
+
+| Case | What it asks | Score |
+|---|---|---|
+| `astro-docs-trigger` | A docs site starts the skill | 1.00 |
+| `astro-docs-no-trigger` | A page with a privacy text does not start it | 1.00 |
+| `astro-compose-docs-no-trigger` | A docs site does not start `astro-compose` | 1.00 |
+| `astro-docs-behaviour` | 2 parts that read their data from files | 1.00 |
+| `astro-docs-gap` | The site says that the project has no API | 1.00 |
+| `astro-docs-check` | The report names 7 planted faults | 11 of 11 checks, no judge |
+
+These cases did not run, because the limit was used:
+
+- `astro-docs-old-version`
+- `astro-upgrade-removed` and `astro-compose-document`, which are new in version 1.0.1
+- `astro-setup-behaviour`, `astro-debug-options`, `astro-test-behaviour` and `astro-check-controls`, which changed in version 1.0.1
+
+`svelte-kit` and `react-kit` have the same 6 cases of version 1.0.1, and all of them ran.
+
+5 of them scored 1.00 in both, and the test case scored 0.88 in both.
+
+- `astro-docs-check` reached the limit before its judge. The checks of the code found each of the 7 faults in the answer, and no page changed.
+- A review after the runs changed 2 sentences of the skill, the code of `docs` and the patterns of 2 cases. The new patterns accept the calls of the 2 runs. The model did not run with the new text.
 
 ## Version 0.6.2: which component the skills pick
 

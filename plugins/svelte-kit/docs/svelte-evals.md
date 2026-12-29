@@ -8,6 +8,21 @@ timestamp: 2026-12-25T13:30:00Z
 
 Bottom line: the skills do their work. Each of the 17 trigger cases and near cases scored 1.00, and the lowest mean of the 18 other cases is 0.88. Most lost points came from checks that refused a right answer. No run without the plugin exists, so the gain is not measured.
 
+## Version 1.0.1: the changed and the new cases
+
+Model: `claude-sonnet-5-6`, on 2026-12-29, 1 run of each case, with the facts of version 1.0.0. The limit was 5 USD, and the runs cost 3.66 USD. 1 run shows that a case works. It does not measure the skill.
+
+| Case | What is new | Score |
+|---|---|---|
+| `svelte-upgrade-removed` | New: the 4 old props of the ModeSwitch | 1.00 |
+| `svelte-compose-document` | New: a document page | 1.00 |
+| `svelte-setup-behaviour` | It asks for the `label` of the ModeSwitch | 1.00 |
+| `svelte-debug-options` | It accepts a Button with `submit` | 1.00 |
+| `svelte-review-controls` | The judge accepts a Button with `submit` | 1.00 |
+| `svelte-test-behaviour` | It finds the switch by its label | 0.88 |
+
+In `svelte-test-behaviour` only the judge refused. The answer does not say that the test finds the page by role and name. The test file does so, and a check of the file proves it.
+
 ## Version 0.6.2: which component the skills pick
 
 Model: `claude-sonnet-5-6`, on 2026-12-29, with the facts of version 1.0.0 before its release. The 170 needs of `cases.json` ran 2 times: before and after the change of `svelte-build`. 1 run answers 10 needs, and it cannot read `cases.json`.
