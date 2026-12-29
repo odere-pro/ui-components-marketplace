@@ -45,6 +45,7 @@ The shape of each plugin follows `odere-pro/agentic-dev-kit`.
 - `make skill-new SPEC=<file>`: make a skill at the skill standard.
 - `make skill-standard`: report each skill that is not at the standard.
 - `make evals PLUGIN=<name>`: run the eval cases with a model. Ask the owner first. `PLUGIN=joined` runs the cases of `tests/evals/`, which load 2 plugins.
+- `make picks PLUGIN=<name>`: ask a model which component it picks for the cases in `cases.json` of the facts, and print the hit rate and each miss. It is for the 3 library plugins, and 1 pass has 17 runs. Ask the owner first.
 - `make facts`: copy the facts of the built `packages/astro`, `packages/react` and `packages/svelte` to the fixtures of the 3 plugins. It reads the clone `../ui-components-kit`, or `ASTRO_FACTS=<path>`, `REACT_FACTS=<path>` and `SVELTE_FACTS=<path>`. `make facts-astro`, `make facts-react` and `make facts-svelte` copy 1 of them. Run it after a component changes, and read each test that fails.
 - The workflow `Sources` runs 1 time each month, and by hand on GitHub. It checks the age of the Storybook sources and runs `scripts/check_sources.py`. A lost page fails it. A page that refuses the request is `not proven`.
 - `make tag`: tag each plugin at its manifest version. Only the owner pushes a tag.
@@ -58,6 +59,7 @@ The shape of each plugin follows `odere-pro/agentic-dev-kit`.
 | `docs/adr/` | The architecture decisions |
 | `tests/` | Tests of the marketplace as a whole. `tests/evals/` holds the eval cases that load 2 plugins, because a case in a plugin can load only that plugin |
 | `scripts/check_sources.py` | Asks each source address of `storybook-kit` and `design-principles` if it still answers. It opens the network, so it is not in a plugin and not in the gate |
+| `scripts/pick_evals.py` | Writes the cases of `make picks` into a copy of a plugin, with no `cases.json` in it, and reads the result |
 | `devkit.toml` | The settings of the lints |
 
 ## Context layers
