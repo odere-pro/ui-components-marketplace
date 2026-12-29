@@ -10,6 +10,20 @@ This file lists the changes of each plugin release. The owner sets the tags.
 
 ## Not released
 
+### astro-kit 1.0.0: the parts of version 1.0.0
+
+- The plugin has the major and minor number of the packages, as ADR 0004 says. No skill changes in this version.
+- The test apps and the examples use the facts of version 1.0.0. The texts of the Part and the TaskCard say better when to use them.
+- An app that moves from 0.6.0 to 1.0.0 must change its ModeSwitch: `label` replaces `dark`, `light`, `toDark` and `toLight`. `AK-08` finds each old prop.
+
+### react-kit 1.0.0: the parts of version 1.0.0
+
+- The same changes. `RK-08` finds each old prop of the ModeSwitch.
+
+### svelte-kit 1.0.0: the parts of version 1.0.0
+
+- The same changes. `SV-08` finds each old prop of the ModeSwitch.
+
 ### astro-kit 0.6.3: a removed prop is a fault
 
 - `AK-08` finds a prop that the installed facts mark as `Removed`, such as `dark` of the ModeSwitch. The finding gives the text of the facts, which names the replacement.

@@ -98,7 +98,7 @@
     ]
   },
   {
-    "need": "The list at the side of a guide goes to \"Install\", \"Use\" and \"Repair\". Each target needs its heading.",
+    "need": "A guide has 3 large topics: \"Install\", \"Use\" and \"Repair\". Each one needs a heading that the list at the side can go to.",
     "use": "Part",
     "not": [
       {
@@ -2222,7 +2222,7 @@
     ]
   },
   {
-    "need": "The user watches 6 jobs of assistants and picks the one that waits for them.",
+    "need": "The user watches 6 jobs of assistants, each with its own branch and changes, and picks the one to review.",
     "use": "TaskCard",
     "not": [
       {
