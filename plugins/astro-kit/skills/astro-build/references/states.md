@@ -17,7 +17,7 @@ Bottom line: a part is done when it shows its data, no data, an error, a wait an
 | A value that an agent filled | Who filled it, until the user changes it | The prop `filledLabel` of the form part, if the facts name it |
 | Wait | Words that say what the app does now | The table "Props" of the component, such as `sendingLabel` of the Button, or a text with `role="status"` |
 | Long text | The whole text or a clear cut, and no sideways scroll | A test with a name of 60 characters and a word of 40 |
-| Many rows | A name for the table, and a filter or pages | The pattern for a table with a filter |
+| Many rows | A name for the table, and a filter or pages | The pattern for a table with a filter. For pages, the need "A list has more rows than 1 page shows" in `index.md` |
 | A sum of the rows | A last row that a filter does not hide | The prop `total` of the table, if the facts name it |
 
 ## The error of a form value
@@ -25,10 +25,12 @@ Bottom line: a part is done when it shows its data, no data, an error, a wait an
 A form part writes its `message` when the page is made. The place of the check decides what to do:
 
 - **The server checks the form:** send the form, and make the page again with `value`, `message` and `invalidLabel`.
-- **The browser checks the form, and the facts name a function that sets the message:** use that function. Look for it in the heading "Needs" of the part.
+- **The browser checks the form:** use the function that sets the message. The heading "Needs" of the part names it, and the example in the facts file of the Field shows it. Use this way when you can.
 - **The browser checks the form, and the facts name no such function:** keep the text of the error beside the part and hide it. Then set 2 standard attributes on the control. The part shows the state from `aria-invalid`.
 
-The last way works for each part that holds 1 native control: a short text, a long text, a list of options or a file. `form.elements.namedItem(name)` gives the control.
+## When the facts name no function for the message
+
+This way works for each part that holds 1 native control: a short text, a long text, a list of options or a file. `form.elements.namedItem(name)` gives the control.
 
 ```astro
 <form id="store-form" novalidate>
@@ -67,6 +69,7 @@ The last way works for each part that holds 1 native control: a short text, a lo
 
 - Show 1 of the states in the place of the data: `failed ? … : rows.length === 0 ? … : …`.
 - Set the level of the heading in each state. The headings of the page must keep their order.
+- The width of a line of text comes from a `--ui-` variable that the facts of the layout name. Do not set it in `px`.
 - Do not show an empty table. A table with no row says nothing.
 - Do not use an error text such as "Something went wrong". Say what the user can do.
 - The build shows only the state of the build data. Change the data 1 time for each state and look at the page.

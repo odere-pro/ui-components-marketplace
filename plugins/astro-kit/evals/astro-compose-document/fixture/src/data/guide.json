@@ -1,0 +1,55 @@
+{
+  "title": "Guide for the stores",
+  "version": {
+    "text": "Built from commit {version} of {date}",
+    "label": "a1b2c3d",
+    "date": "2026-12-28",
+    "href": "https://example.com/guide/commit/a1b2c3d"
+  },
+  "parts": [
+    {
+      "id": "start",
+      "number": "1",
+      "title": "Start the day",
+      "sections": [
+        {
+          "id": "open",
+          "title": "Open the store",
+          "text": "Open the store in the app before the first order."
+        },
+        {
+          "id": "count",
+          "title": "Count the stock",
+          "text": "Write the number of boxes in the list."
+        },
+        {
+          "id": "print",
+          "title": "Print the list",
+          "text": "Print the list of the day for each worker."
+        }
+      ]
+    },
+    {
+      "id": "orders",
+      "number": "2",
+      "title": "Handle the orders",
+      "sections": [
+        {
+          "id": "read",
+          "title": "Read the orders",
+          "text": "Read the open orders from the top of the table."
+        },
+        {
+          "id": "close",
+          "title": "Close an order",
+          "text": "Close an order after the box leaves the store."
+        },
+        {
+          "id": "report",
+          "title": "Report a fault",
+          "text": "Write the number of the order and the fault."
+        }
+      ]
+    }
+  ]
+}

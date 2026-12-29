@@ -9,6 +9,8 @@ import pytest
 
 from ui_svelte import facts
 from ui_svelte.conftest import Write, package
+from ui_svelte.files import MAX_BYTES
+from ui_svelte.served import served
 
 pytestmark = pytest.mark.req("SS-01")
 
@@ -212,6 +214,37 @@ def test_the_mode_of_a_page_with_a_switch(
     assert all(part in finding for part, finding in zip(wanted, findings, strict=True))
 
 
+FRAME = "import Frame from '@odere-pro/ui-components-kit-svelte/Frame.svelte';"
+SIDES = _part(FRAME, "<Frame leftLabel='a' sideControls>x</Frame>")
+SIDE_PAINT = PRE_PAINT.replace("mode.", "sideColumns.")
+NO_SIDES = "no file has the script sideColumns.prePaint"
+
+
+@pytest.mark.parametrize(
+    ("files", "wanted"),
+    [
+        ({"b.svelte": _part("", PRE_PAINT + SIDE_PAINT)}, []),
+        ({"b.svelte": _part("", SIDE_PAINT)}, ["no pre-paint script"]),
+        ({"b.svelte": _part("", PRE_PAINT)}, [NO_SIDES]),
+        ({"b.svelte": _part("// sideColumns.prePaint", PRE_PAINT)}, [NO_SIDES]),
+        ({"b.svelte": _part("const early = sideColumns.prePaint;", PRE_PAINT)}, []),
+        ({"b.svelte": _part("", PRE_PAINT), "head.mjs": "write(sideColumns.prePaint);"}, []),
+        ({"b.svelte": _part("", PRE_PAINT), "static/head.js": "r.style.setProperty('--ui-side-now-'+s,w)"}, []),
+        ({"static/mode.js": "root.dataset.mode=m", "b.svelte": _part("", SIDE_PAINT)}, []),
+        ({"hooks.server.ts": "({ transformPageChunk: () => sideColumns.prePaint });"}, ["no pre-paint script"]),
+        ({"b.svelte": _part("", PRE_PAINT), "a.svelte": SIDES.replace("sideControls", "sideControls={false}")}, []),
+        ({"b.svelte": _part("", PRE_PAINT), "a.svelte": "<Own sideControls />"}, []),
+    ],
+)
+def test_the_mode_and_the_side_columns_each_need_their_script(
+    app: Write, capsys: Capture, files: dict[str, str], wanted: list[str]
+) -> None:
+    every = {"m.svelte": _part(SWITCH, "<ModeSwitch />"), "a.svelte": SIDES, "app.html": HTML, "t.ts": THEME, **files}
+    _, _, findings = _run(app(every), capsys)
+    assert len(findings) == len(wanted)
+    assert all(part in finding for part, finding in zip(wanted, findings, strict=True))
+
+
 def test_a_folder_that_is_not_there_is_bad_input(tmp_path: Path, capsys: Capture) -> None:
     assert facts.main(["--root", str(tmp_path / "no")]) == 2
     captured = capsys.readouterr()
@@ -232,3 +265,10 @@ def test_each_command_runs_with_the_plugin_folder_only(module: str, fixtures: Pa
     )
     assert (done.returncode, done.stderr) == (0, "")
     assert done.stdout.splitlines()[-1].startswith(f"{module}: ")
+
+
+def test_a_large_file_that_the_app_serves_is_not_read(tmp_path: Path) -> None:
+    (tmp_path / "public").mkdir()
+    (tmp_path / "public/a.js").write_text("a", encoding="utf-8")
+    (tmp_path / "public/b.js").write_text("b" * (MAX_BYTES + 1), encoding="utf-8")
+    assert served(tmp_path) == "a"

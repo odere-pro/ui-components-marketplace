@@ -1,0 +1,42 @@
+schema_version: "1.0"
+name: react-upgrade-removed
+tags: [behaviour]
+runs: 3
+context:
+  scaffold_script: scaffold.py
+execution:
+  max_turns: 30
+  allowed_tools: [Read, Glob, Grep, Skill, Bash, Edit, Write]
+  prompt: >-
+    Someone installed version 1.0.0 of the @odere-pro packages in this React app and changed no code. Finish the upgrade: correct each part of the app that the new version does not know. Install nothing.
+graders:
+  - name: 'skill-used'
+    type: 'tool_used'
+    tool: 'Skill'
+    input_match: '"skill"\s*:\s*"(?:react\-kit:)?react-upgrade"'
+    min: 1
+  - name: 'runs-facts'
+    type: 'tool_used'
+    tool: 'Bash'
+    input_match: '-m\s+ui_react\.facts(?![\w.])'
+    min: 1
+  - name: 'runs-audit'
+    type: 'tool_used'
+    tool: 'Bash'
+    input_match: '-m\s+ui_react\.audit(?![\w.])'
+    min: 1
+  - name: 'reports-the-result'
+    type: 'regex'
+    pattern: 'ModeSwitch'
+  - name: 'switch-has-a-label'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/App.tsx'
+    pattern: '<ModeSwitch\b[^>]*\blabel='
+  - name: 'no-old-prop'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/App.tsx'
+    pattern: '^(?![\s\S]*<ModeSwitch\b[^>]*\b(?:dark|light|toDark|toLight)=)'

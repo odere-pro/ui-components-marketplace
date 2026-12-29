@@ -32,6 +32,7 @@ PYTHONPATH=src python3 -m ui_astro.audit --root tests/fixtures/shop-clean
 
 - `astro-check-trigger`
 - `astro-check-behaviour`
+- `astro-check-controls`
 - `astro-check-packages`
 - `astro-check-design` in `tests/evals/` of the repo, with `design-principles`
 - `astro-check-no-trigger`

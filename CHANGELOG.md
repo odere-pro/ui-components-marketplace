@@ -10,6 +10,37 @@ This file lists the changes of each plugin release. The owner sets the tags.
 
 ## Not released
 
+### astro-kit 1.0.2: the skill astro-docs
+
+- The new skill `astro-docs` makes or checks a live docs site for a project, with each fact from its code. It needs version 1.0.0 of the packages.
+- `docs sources` lists the sources of facts of a project with their counts, and names each kind with none.
+- `docs check` checks a built docs site with 8 checks, from `LD-1` to `LD-34`.
+
+### astro-kit 1.0.1: the skills follow version 1.0.0
+
+- The skills, the test page and the eval cases say what is true for version 1.0.0. An example is the switch: a test finds it by its label and reads `aria-pressed`.
+- `facts` tells the script of the mode and the script of the side columns apart. It prints a finding when a component has `sideControls` and no file has `sideColumns.prePaint`.
+- `facts` finds both scripts also as a file that the app serves, such as `public/mode.js`. A site with a strict policy needs that form.
+- `AK-01` finds a `nav` for breadcrumbs or pages, a `meter`, and the roles `progressbar`, `dialog`, `alertdialog`, `tooltip` and `separator`. It names a component only when the installed facts have it.
+- `AK-05` knows that a Markdown with `omitTitle` has no `h1`. `AK-08` accepts the HTML attribute `size`.
+- `theme` prints no `TH-03` for a size on 1 part of the page, such as `--ui-width-text` on a text.
+- 2 new eval cases: `astro-upgrade-removed` and `astro-compose-document`.
+
+### react-kit 1.0.1: the skills follow version 1.0.0
+
+- The same changes as in `astro-kit`, with the codes `RK-01`, `RK-05` and `RK-08`. `facts` asks for `sideColumns.prePaint` only when the app renders on a server.
+- `react-build` no longer says that each form control works in 2 ways. The facts of the TagField name 1 way.
+- 2 new eval cases: `react-upgrade-removed` and `react-compose-document`.
+
+### svelte-kit 1.0.1: the skills follow version 1.0.0
+
+- The same changes as in `astro-kit`, with the codes `SV-01`, `SV-05` and `SV-08`.
+- 2 new eval cases: `svelte-upgrade-removed` and `svelte-compose-document`.
+
+### design-principles 0.3.1: the forms of a colour
+
+- The README and the skill `design-review` name each form that `contrast` reads: hex, `rgb()`, `rgba()`, `hsl()`, `hsla()` and `oklch()`.
+
 ### astro-kit 1.0.0: the parts of version 1.0.0
 
 - The plugin has the major and minor number of the packages, as ADR 0004 says. No skill changes in this version.

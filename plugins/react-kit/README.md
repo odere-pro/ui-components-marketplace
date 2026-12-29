@@ -63,7 +63,7 @@ A skill holds no list of props. It reads `node_modules/@odere-pro/ui-components-
 
 ## Evals
 
-The cases are in `evals/`. [docs/react-evals.md](docs/react-evals.md) says what they measure, and it has the results and the cost of the first run.
+The cases are in `evals/`. [docs/react-evals.md](docs/react-evals.md) says what they measure, and it has the results and the cost of the runs.
 
 ## Limits
 

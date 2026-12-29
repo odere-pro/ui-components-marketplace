@@ -9,6 +9,8 @@ import pytest
 
 from ui_astro import facts
 from ui_astro.conftest import Write, package
+from ui_astro.files import MAX_BYTES
+from ui_astro.served import served
 
 pytestmark = pytest.mark.req("AS-01")
 
@@ -198,6 +200,73 @@ def test_the_mode_of_a_page_with_a_switch(
     assert all(part in finding for part, finding in zip(wanted, findings, strict=True))
 
 
+@pytest.mark.parametrize(
+    ("name", "text", "hits"),
+    [
+        ("public/mode.js", "document.documentElement.dataset.mode=m", 0),
+        ("public/other.js", "go()", 1),
+        ("public/chart.js", "if (root.dataset.mode === 'dark') go()", 1),
+        ("public/set.js", "root.setAttribute('data-mode', m)", 0),
+        ("src/pages/mode.js.ts", "export const GET = () => new Response(mode.prePaint);", 0),
+        ("src/pages/mode.js.ts", "// mode.prePaint", 1),
+        ("src/lib/a.ts", "export const early = mode.prePaint;", 1),
+    ],
+)
+def test_the_script_of_the_mode_can_be_a_file_of_the_site(
+    app: Write, capsys: Capture, name: str, text: str, hits: int
+) -> None:
+    page = _page(SWITCH, body="<ModeSwitch />", head='<script is:inline src="/mode.js"></script>')
+    _, _, findings = _run(app({"a.astro": page, "theme.ts": THEME, name: text}), capsys)
+    assert len(findings) == hits
+
+
+SIDES = '<Frame leftLabel="a" sideControls>x</Frame>'
+FRAME = "import Frame from '@odere-pro/ui-components-kit-astro/Frame.astro';"
+SIDE_PAINT = PRE_PAINT.replace("mode.", "sideColumns.")
+SIDE_TAG = "`<script>${sideColumns.prePaint}</script>`"
+NO_SIDES = "no file has the script sideColumns.prePaint"
+
+
+@pytest.mark.parametrize(
+    ("head", "wanted"),
+    [
+        (PRE_PAINT + SIDE_PAINT, []),
+        (SIDE_PAINT, ["no pre-paint script"]),
+        (PRE_PAINT, [NO_SIDES]),
+        (f"{PRE_PAINT}<!-- sideColumns.prePaint -->", [NO_SIDES]),
+    ],
+)
+def test_the_mode_and_the_side_columns_each_need_their_script(
+    app: Write, capsys: Capture, head: str, wanted: list[str]
+) -> None:
+    page = _page(f"{SWITCH}\n{FRAME}", body=f"<ModeSwitch />{SIDES}", head=head)
+    code, _, findings = _run(app({"a.astro": page}), capsys)
+    assert (code, len(findings)) == (len(wanted), len(wanted))
+    assert all(part in finding for part, finding in zip(wanted, findings, strict=True))
+
+
+@pytest.mark.parametrize(
+    ("files", "wanted"),
+    [
+        ({"a.astro": _page(FRAME, body=SIDES)}, ["a.astro:5 has sideControls"]),
+        ({"a.astro": _page(FRAME, body=SIDES), "head.mjs": "write(sideColumns.prePaint);"}, []),
+        ({"a.astro": _page(FRAME, body=SIDES), "head.mjs": "// sideColumns.prePaint"}, [NO_SIDES]),
+        ({"a.astro": _page(FRAME, body=SIDES), "public/head.js": "r.style.setProperty('--ui-side-now-'+s,w)"}, []),
+        ({"a.astro": _page(FRAME, body=SIDES, head="<Fragment set:html={sideColumns.prePaint} />")}, [NO_SIDES]),
+        ({"a.astro": _page(FRAME, body=SIDES, head=f"<Fragment set:html={{{SIDE_TAG}}} />")}, []),
+        ({"a.astro": _page(f"{FRAME}\nconst early = sideColumns.prePaint;", body=SIDES)}, []),
+        ({"a.astro": _page(FRAME, body=SIDES.replace("sideControls", "sideControls={false}"))}, []),
+        ({"a.astro": _page(FRAME, body='<Frame leftLabel="a" /><Own sideControls />')}, []),
+    ],
+)
+def test_the_side_columns_need_a_script_when_the_user_can_change_them(
+    app: Write, capsys: Capture, files: dict[str, str], wanted: list[str]
+) -> None:
+    _, _, findings = _run(app(files), capsys)
+    assert len(findings) == len(wanted)
+    assert all(part in finding for part, finding in zip(wanted, findings, strict=True))
+
+
 def test_a_folder_that_is_not_there_is_bad_input(tmp_path: Path, capsys: Capture) -> None:
     assert facts.main(["--root", str(tmp_path / "no")]) == 2
     captured = capsys.readouterr()
@@ -218,3 +287,10 @@ def test_each_command_runs_with_the_plugin_folder_only(module: str, fixtures: Pa
     )
     assert (done.returncode, done.stderr) == (0, "")
     assert done.stdout.splitlines()[-1].startswith(f"{module}: ")
+
+
+def test_a_large_file_that_the_app_serves_is_not_read(tmp_path: Path) -> None:
+    (tmp_path / "public").mkdir()
+    (tmp_path / "public/a.js").write_text("a", encoding="utf-8")
+    (tmp_path / "public/b.js").write_text("b" * (MAX_BYTES + 1), encoding="utf-8")
+    assert served(tmp_path) == "a"

@@ -103,7 +103,7 @@ TAG ?= trigger
 RUNS ?= 1
 MAX_USD ?= 5
 
-evals: kit ## Opt-in, uses tokens: make evals PLUGIN=astro-kit|react-kit|svelte-kit|joined [TAG=trigger] [RUNS=1] [CASE=<glob>] [SCAFFOLD=1]
+evals: kit ## Opt-in, uses tokens: make evals PLUGIN=astro-kit|design-principles|react-kit|storybook-kit|svelte-kit|joined [TAG=trigger] [RUNS=1] [CASE=<glob>] [SCAFFOLD=1]
 	@mkdir -p out/evals/$(PLUGIN)
 	@for folder in plugins/*/; do name=$$(basename $$folder); \
 	  $(KIT) devkit_lints.eval_copy plugins/$$name out/eval-plugins/$$name > /dev/null || exit 2; done

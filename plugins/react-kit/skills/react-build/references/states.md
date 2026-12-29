@@ -17,7 +17,7 @@ Bottom line: a part is done when it shows its data, no data, an error, a wait an
 | A value that an agent filled | Who filled it, until the user changes it | The prop `filledLabel` of the form part, if the facts name it |
 | Wait | Words that say what the app does now | The table "Props" of the component, such as `sendingLabel` of the Button, or a text with `role="status"` |
 | Long text | The whole text or a clear cut, and no sideways scroll | A test with a name of 60 characters and a word of 40 |
-| Many rows | A name for the table, and a filter or pages | The pattern for a table with a filter |
+| Many rows | A name for the table, and a filter or pages | The pattern for a table with a filter. For pages, the need "A list has more rows than 1 page shows" in `index.md` |
 | A sum of the rows | A last row that a filter does not hide | The prop `total` of the table, if the facts name it |
 
 ## The error of a form value
@@ -72,7 +72,7 @@ export default function StoreForm() {
 - Do not set `disabled` during the send, because the Button then loses the focus. Set `sending`, if the facts name it.
 - If the facts of the Button do not name `submit`, call `event.currentTarget.form?.requestSubmit()` in its `onClick`. Then add `<button type="submit" hidden>` with the same text: Enter needs it in a form of 2 or more text fields.
 - With `onSubmit`, call `event.preventDefault()` first. If you do not, the browser loads the page again.
-- Give each part with a check its own error text. Then move the focus to the first wrong part. An ErrorSummary moves the focus itself, so do not move it too.
+- Give each part with a check its own error text. Then move the focus to the first wrong part. An ErrorSummary moves the focus itself, so do not move it too. If a server made the page again, its facts name `autoFocus` for that.
 - A browser never keeps a file after an action. After an error, ask for the file again.
 - Do not use an ErrorNote for 1 field. It is for a load that failed.
 
@@ -81,6 +81,7 @@ export default function StoreForm() {
 - Show 1 of the states in the place of the data: `failed ? … : rows.length === 0 ? … : …`.
 - Do not write `rows.length && …`. With no row, the user sees the number 0.
 - Set the level of the heading in each state. The headings of the page must keep their order.
+- The width of a line of text comes from a `--ui-` variable that the facts of the layout name. Do not set it in `px`.
 - Do not show an empty table. A table with no row says nothing.
 - Do not use an error text such as "Something went wrong". Say what the user can do.
 - Put an error boundary around the page. With none, an error in 1 part makes the whole page empty.

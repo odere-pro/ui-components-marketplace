@@ -1,0 +1,56 @@
+---
+description: "The limits of the build of a docs site: the policy, the sub-folder, the colours of the code, the size and the search index."
+tags: [reference, astro-kit]
+timestamp: 2026-12-29T18:00:00Z
+---
+
+# Build limits
+
+Bottom line: the result is static files that load nothing from another host, with no script and no style in the page itself. `docs check` proves most of it.
+
+## The policy
+
+A strict Content Security Policy (CSP) allows only files of the site: `default-src 'self'`. Set it from the first day, because it is hard to add later.
+
+1. Set `build: { inlineStylesheets: 'never' }` and `vite: { build: { assetsInlineLimit: 0 } }` in the Astro config. Without them, Astro writes small styles and scripts into the page.
+2. Serve each script of the `head` as a file. Write an endpoint with the text of the installed package, so the text cannot become old:
+
+   ```ts
+   import { mode } from '@odere-pro/ui-components-kit-core';
+
+   export const GET = () =>
+     new Response(mode.prePaint, { headers: { 'Content-Type': 'text/javascript' } });
+   ```
+
+3. Save it as `src/pages/mode.js.ts`, and load it in the `head` with `is:inline` and a `src`. Give it no `defer` and no `type="module"`: it must run before the first paint.
+4. Do the same for each other script that a heading "Needs" wants in the `head`, such as the script of the side columns.
+5. Write no `style` attribute and no `onclick`. Change a `--ui-` variable in a CSS file.
+6. Take fonts, pictures and scripts from the site. The page sends no measure of use.
+
+`facts` finds a script of the mode in such an endpoint and in `public`.
+
+## The sub-folder
+
+- GitHub Pages serves a project in a sub-folder. Set `base` in the Astro config, such as `/store-orders`.
+- Write each link and each `src` with `import.meta.env.BASE_URL`. Astro does not change a link that you write by hand.
+- Give the same value to `docs check` with `--base`.
+
+## The colours of the code
+
+- Colour each code block at the build, not in the browser.
+- A highlighter that writes a `style` attribute on each word breaks the policy. Use its form with classes, and put the colours in a CSS file.
+- The facts of the Markdown and the CopyButton say which markup they read.
+- Run the highlighter 1 time for each language before the first page. A highlighter with a time limit can leave the first block with no colour and give no error.
+
+## The size
+
+- The scripts of 1 page have 30 kilobytes (KB) or less, compressed. `docs check` adds the scripts of the page and their static imports.
+- If a page has more, look for a package that only 1 part needs. Load it with `import()` when the reader opens that part.
+
+## The search index
+
+1. Make the index from the same data files as the pages, in an endpoint such as `src/pages/search.json.ts`.
+2. Put the parts, the sections, the commands, the questions, the rows and the documents in it. Each entry has a kind, a title, a place and an address.
+3. Load it from the site when the search opens. No request goes to another host.
+4. If the facts of the search component have a form for results of a server, use that form for the file.
+5. If a filter hides the row of a result, set the filter back and show the row.

@@ -27,7 +27,7 @@ A browser gave the results for content, events, form values, braces, icons and c
 
 ## The value of a form control
 
-Each form control works in 2 ways. The table "Props" names the pair for it: `value`, `values` or `checked`, and the same name with `default` in front.
+A form control with 1 value works in 2 ways. The table "Props" names the pair for it: `value`, `values` or `checked`, and the same name with `default` in front. If the table names no such pair, the component owns the value. The TagField is an example. Its headings "Needs" and "Events" say how the page follows it.
 
 | Way | Props | Use it when |
 |---|---|---|

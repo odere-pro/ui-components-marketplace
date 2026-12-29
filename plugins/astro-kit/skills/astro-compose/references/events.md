@@ -29,8 +29,20 @@ document.addEventListener('confirm', async ({ target }) => {
 - With the Astro `ClientRouter`, a page change replaces the elements. A module script does not run again. A listener on an element is then lost, and a listener on `document` stays.
 - Two parts can send an event with the same name. The `id` tells them apart.
 
+## Who owns the state
+
+Read the headings "Needs" and "Events" of each part. They say if the page or the part keeps the state.
+
+| What the facts say | Who owns the state | What the page does after the event |
+|---|---|---|
+| The page owns the list, or the part keeps no state, such as the Pager | The page | Changes its data. Then it shows the new state with the function of core that "Needs" names, or with a new page from the server |
+| The part adds or removes the entry itself, such as the TagField | The part | Nothing. To save first, it cancels the event, and then gives the saved list to the function that "Needs" names |
+
+If a press changes nothing on the screen, the page owns the state and has no listener.
+
 ## Rules
 
+- The event `toggle` of a Disclosure is a native event and does not bubble. Listen on the element. If the app has the `ClientRouter`, add the listener in `astro:page-load`: with no `ClientRouter`, that event does not occur.
 - Find an element at the time of the event, not at the start of the script.
 - Give the app its own `id` or `data-` attribute. Do not search for a `ui-` class or a `data-part`: a new version can change them.
 - To keep a part open after a wrong value, call `event.preventDefault()`. The table "Events" says which events allow it. Call it before the first `await`.

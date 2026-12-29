@@ -1,0 +1,34 @@
+---
+import '../styles/theme.css';
+import { mode } from '@odere-pro/ui-components-kit-core';
+import AppNav from '@odere-pro/ui-components-kit-astro/AppNav.astro';
+import Frame from '@odere-pro/ui-components-kit-astro/Frame.astro';
+import ModeSwitch from '@odere-pro/ui-components-kit-astro/ModeSwitch.astro';
+import PageTitle from '@odere-pro/ui-components-kit-astro/PageTitle.astro';
+
+const { title, lead, path } = Astro.props;
+const pages = [
+  { label: 'Orders', href: '/', icon: 'folder', current: path === '/' },
+  { label: 'Stores', href: '/stores/', icon: 'folder', current: path === '/stores/' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title}</title>
+    <script is:inline set:html={mode.prePaint} />
+  </head>
+  <body>
+    <Frame leftLabel="Pages" skipLabel="Skip to the content">
+      <Fragment slot="left">
+        <AppNav label="Pages" appName="Store desk" menuLabel="List of pages" items={pages} />
+        <ModeSwitch dark="Dark" light="Light" toDark="Switch to dark" toLight="Switch to light" />
+      </Fragment>
+      <PageTitle slot="header" title={title} lead={lead} />
+      <slot />
+    </Frame>
+  </body>
+</html>

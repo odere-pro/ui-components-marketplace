@@ -1,0 +1,7 @@
+[project]
+name = "store-orders"
+version = "0.4.0"
+requires-python = ">=3.12"
+
+[project.scripts]
+store-orders = "store_orders.cli:main"

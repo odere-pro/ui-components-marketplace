@@ -29,6 +29,17 @@ Bottom line: an event changes `$state`, and the props of the other parts follow 
 <Toast {message} closeLabel="Close the message" ondismiss={() => (message = undefined)} />
 ```
 
+## Who owns the state
+
+Read the headings "Needs" and "Events" of each part. They say if the page or the part keeps the state.
+
+| What the facts say | Who owns the state | What the page does after the event |
+|---|---|---|
+| The page owns the list, or the part keeps no state, such as the Pager | The page | Changes its `$state`, and the props of the part follow it |
+| The part adds or removes the entry itself, such as the TagField | The part | Nothing. To save first, it cancels the event, and then gives the saved list to the function that "Needs" names |
+
+If a press changes nothing on the screen, the page owns the state and has no listener.
+
 ## Rules
 
 - Write `on` and the exact name of the event: `confirm` is `onconfirm`, and `summaryToggle` is `onsummaryToggle`.
@@ -36,6 +47,7 @@ Bottom line: an event changes `$state`, and the props of the other parts follow 
 - Set the `message` of a Toast back to `undefined` in `ondismiss`. The same text can then show a second time.
 - To keep a part open after a wrong value, call `event.preventDefault()`. The table "Events" says which events allow it. Call it before the first `await`.
 - An event bubbles. If 1 element holds 20 cards, put 1 listener on each card and give it the order: `onopen={() => open(order)}`.
+- The event `toggle` of a Disclosure is a native event and does not bubble. Listen on the Disclosure, not on a parent.
 - A text of a user or an agent goes into the page as `{text}`, never with `{@html}`.
 - A script that must open a part calls the function of `@odere-pro/ui-components-kit-core` that the heading "Needs" names. Get the element with `{@attach}`.
 - Keep the state of 1 user in the component. A `$state` in a `.svelte.ts` module lives on the server too, and all users share it there.

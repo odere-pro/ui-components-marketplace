@@ -32,6 +32,7 @@ PYTHONPATH=src python3 -m ui_react.audit --root tests/fixtures/shop-clean
 
 - `react-compose-trigger`
 - `react-compose-behaviour`
+- `react-compose-document`
 - `react-compose-plan` in `tests/evals/` of the repo, with `design-principles`
 - `react-compose-no-trigger`
 

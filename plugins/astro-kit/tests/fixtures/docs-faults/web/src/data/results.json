@@ -1,0 +1,25 @@
+{
+  "results": [
+    {
+      "name": "Right totals",
+      "value": 0.98,
+      "goal": 0.95,
+      "verdict": "Goal met",
+      "source": "make eval"
+    },
+    {
+      "name": "Orders checked",
+      "value": 1250,
+      "goal": 1000,
+      "verdict": "Goal met",
+      "source": "make eval"
+    },
+    {
+      "name": "Slowest answer",
+      "value": "1.4 s",
+      "goal": "2 s",
+      "verdict": "Goal met",
+      "source": "make eval"
+    }
+  ]
+}

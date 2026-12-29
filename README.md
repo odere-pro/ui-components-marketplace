@@ -12,7 +12,7 @@ A Claude Code marketplace with 5 plugins for work on user interfaces. Add the ma
 
 | Plugin | What it gives |
 |---|---|
-| `astro-kit` | Skills to build an Astro app with the `@odere-pro` components: set up, build, compose, theme, check, test, debug and upgrade. It brings `design-principles` and `storybook-kit` |
+| `astro-kit` | Skills to build an Astro app with the `@odere-pro` components: set up, build, compose, theme, check, test, debug and upgrade. 1 more skill makes a docs site from the code of a project. It brings `design-principles` and `storybook-kit` |
 | `svelte-kit` | The same for a Svelte or SvelteKit app: set up, build, compose, theme, review, test, debug and upgrade. It brings `design-principles` and `storybook-kit` |
 | `react-kit` | The same for a React app: set up, build, compose, theme, review, test, debug and upgrade. It brings `design-principles` and `storybook-kit` |
 | `design-principles` | Skills to design and review an interface, with a source for each principle. For any framework |

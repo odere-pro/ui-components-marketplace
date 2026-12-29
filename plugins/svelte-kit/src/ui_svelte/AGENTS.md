@@ -32,6 +32,7 @@ The facts of a component live in its npm package, because each app can have anot
 | `catalog.py` | `catalog`: the components of the installed facts, with their props, values, snippets, events and heading level |
 | `app.py` | `load` and `pages`: the files of the app with their imports, the document of the app, and the script of the mode |
 | `facts.py` | The command `facts` |
+| `served.py` | `served`: the scripts in `public` and `static`, which the app serves as files. `facts` looks there for the 2 scripts of the `head` |
 | `rule.py` | `Finding` and `at` |
 | `rules_markup.py` | The rules `SV-01` and `SV-04` to `SV-08` for the markup |
 | `rules_style.py` | The rules `SV-02`, `SV-03`, `SV-04` and `SV-10` for the styles |
@@ -42,10 +43,11 @@ The facts of a component live in its npm package, because each app can have anot
 | `audit.py` | The command `audit` |
 
 - **Requirements:** `SS-01` facts, `SS-02` audit, `SS-03` theme, `SS-04` text readers, `SS-05` colours, `SS-06` cascade, `SS-07` the rules for Svelte, `SS-10` the examples of the skills.
-- **Twin modules:** 13 modules are the same as in the Astro plugin, except for the names. The list `TWINS` in `tests/test_marketplace.py` names them, and a test compares them. Change both copies in 1 change.
+- **Twin modules:** 14 modules are the same as in the Astro and React plugins, except for the names. The list `TWINS` in `tests/test_marketplace.py` names them, and a test compares them. A second test compares the tables of `rules_markup.py` for plain HTML. Change all 3 copies in 1 change.
 - **No facts:** the commands `audit` and `facts` exit 1. Nothing was checked, so it is not a pass.
 - **Not read:** a `<style lang="scss">` block gets a line `not read` and exit 1.
 - **Not known is not a pass:** `theme` prints `?` for a ratio that it cannot compute, and a finding with the reason.
+- **Sizes:** `TH-03` is only for a colour that a mode sets or a pair reads. A size on 1 part of the page, such as `--ui-width-text`, changes no ratio.
 - **Two light modes:** the table of `theme` has 4 columns. `TH-05` compares all 6 states.
 - **The document:** `src/app.html` of SvelteKit or `index.html` of Vite. A `data-mode` with a place such as `%mode%` is not fixed, because a hook writes it.
 - **The theme and the layouts:** 2 root layouts can each import the theme, because a page has only 1 of them. A second import below a layout with the theme is a finding.
@@ -54,10 +56,12 @@ The facts of a component live in its npm package, because each app can have anot
 - **A binding that the library allows:** `SV-13` finds a `bind:` only when the facts of that prop do not name it. If another prop of the part takes a `bind:`, the finding names it.
 - **A quoted place:** `SV-14` finds `{word}` when the facts of the prop name that place, or when the file does not name the word.
 - **Plain HTML that is not a finding:** a `ul` or an `ol`, because it can hold links or cards. A `fieldset`, because an Option needs one. A `button` with `hidden`, because Enter sends a form of 2 or more text fields only when the form has a submit button.
+- **Roles and navigations:** `ROLES` in `rules_markup.py` names the component for a role. `NAVS` names it for a `nav` whose label has the word "breadcrumb" or "pagination". A `separator` that takes the focus is a control and not a line, so it gives no finding. A `separator` on an `li` is a line of a menu, so it gives none.
 - **Parts of 1 component:** `SV-01` gives 1 finding for a `tablist` and none for its tabs. A `kbd` that holds more `kbd` elements also gives 1 finding. If the facts have no Tabs, a `button` with the role `tab` gets the Button.
 - **Older facts:** a rule offers only a component that the installed facts name. If the Field has the prop `options`, a plain `select` gets the Field.
 - **A prop in lower case:** `SV-08` reports it when a different component has the prop. `NATIVE` in `rules_markup.py` holds the HTML attributes that are always correct.
 - **A removed prop:** the facts give it the type `Removed`, with no code marks. `catalog.py` keeps it in `removed` and not in `props`, so no rule reads it as a valid prop. `SV-08` gives the text of the last column, which names the replacement. `SV-13` then gives no second finding. A snippet with the name of a removed prop gets `SV-12`.
+- **Two scripts in the `head`:** `mode.prePaint` and `sideColumns.prePaint` have the same second word. `app.py` tells them apart. `facts` asks for the second one when a component has `sideControls`.
 - **The fixture facts:** `make facts` copies them from the built `packages/svelte`. Do not change them by hand.
 - **Examples of the facts:** `audit` gives no finding for the example of each component and each pattern. A test runs all of them.
 - **Browser proof:** on 2026-12-25, a built SvelteKit app with 18 pages in Chromium gave each result behind `SV-08`, `SV-10`, `SV-12`, `SV-13` and `SV-14`.

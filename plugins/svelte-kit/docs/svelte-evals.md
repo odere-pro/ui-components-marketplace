@@ -8,9 +8,24 @@ timestamp: 2026-12-25T13:30:00Z
 
 Bottom line: the skills do their work. Each of the 17 trigger cases and near cases scored 1.00, and the lowest mean of the 18 other cases is 0.88. Most lost points came from checks that refused a right answer. No run without the plugin exists, so the gain is not measured.
 
+## Version 1.0.1: the changed and the new cases
+
+Model: `claude-sonnet-5-6`, on 2026-12-29, 1 run of each case, with the facts of version 1.0.0. The limit was 5 USD, and the runs cost 3.66 USD. 1 run shows that a case works. It does not measure the skill.
+
+| Case | What is new | Score |
+|---|---|---|
+| `svelte-upgrade-removed` | New: the 4 old props of the ModeSwitch | 1.00 |
+| `svelte-compose-document` | New: a document page | 1.00 |
+| `svelte-setup-behaviour` | It asks for the `label` of the ModeSwitch | 1.00 |
+| `svelte-debug-options` | It accepts a Button with `submit` | 1.00 |
+| `svelte-review-controls` | The judge accepts a Button with `submit` | 1.00 |
+| `svelte-test-behaviour` | It finds the switch by its label | 0.88 |
+
+In `svelte-test-behaviour` only the judge refused. The answer does not say that the test finds the page by role and name. The test file does so, and a check of the file proves it.
+
 ## Version 0.6.2: which component the skills pick
 
-Model: `claude-sonnet-5-6`, on 2026-12-29, with the facts of the next package version from the `main` branch of the component repo. The 170 needs of `cases.json` ran 2 times: before and after the change of `svelte-build`. 1 run answers 10 needs, and it cannot read `cases.json`.
+Model: `claude-sonnet-5-6`, on 2026-12-29, with the facts of version 1.0.0 before its release. The 170 needs of `cases.json` ran 2 times: before and after the change of `svelte-build`. 1 run answers 10 needs, and it cannot read `cases.json`.
 
 | Skill | Before | After |
 |---|---|---|
@@ -26,6 +41,7 @@ The change has no measured gain. In the 3 library plugins together, 505 of 510 p
 
 - Need 140 is about jobs of assistants. The facts of the TaskCard ask for a branch and a diff, and the need has none. The text of the facts is the cause, not the skill.
 - The change has 2 parts. The skill now sends the model to the tables "Choose by need" of the index. It also says to pick the component that makes a place before the parts in it.
+- Version 1.0.0 has a new text for need 140 and for the TaskCard. These results are for the old text.
 - The needs and the facts have the same author, so the rate of real requests can be lower.
 - The 34 runs of this plugin cost 14.67 USD at list price. `make picks PLUGIN=svelte-kit` runs the needs again. Ask the owner first.
 

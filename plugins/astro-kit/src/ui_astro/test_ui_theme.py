@@ -117,6 +117,17 @@ def test_a_colour_of_another_element_that_no_pair_reads_is_no_finding(run: Run) 
     assert (code, _rules(out)) == (0, [])
 
 
+@pytest.mark.parametrize("name", ["--ui-width-text", "--ui-space-4"])
+def test_a_size_on_a_part_of_the_page_is_no_finding(run: Run, name: str) -> None:
+    code, out = run(f".prose {{ {name}: var(--ui-width-measure) }}")
+    assert (code, _rules(out), out[1]) == (0, [], f"changed: {name}")
+
+
+def test_a_colour_of_a_mode_that_no_pair_reads_still_needs_a_judge(run: Run) -> None:
+    code, out = run(".card { --ui-color-focus: #000 }")
+    assert (code, _rules(out)) == (1, ["TH-03"])
+
+
 def test_a_variable_of_the_app_is_followed_to_its_place(run: Run) -> None:
     code, out = run(f":root {{\n  {ON}: var(--brand);\n  --brand: #fff;\n  --other: oklch(1 0 0);\n}}")
     assert (code, _rules(out)) == (1, ["TH-01"])

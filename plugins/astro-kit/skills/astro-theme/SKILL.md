@@ -1,6 +1,6 @@
 ---
 name: astro-theme
-description: "Change the colours, spaces, corners and type of the @odere-pro components with the --ui- variables, for the dark and the light mode, and compute each contrast ratio in code. Use when asked to brand, recolour or restyle an app that uses @odere-pro, to change its accent colour, or to check if its colours have enough contrast."
+description: "Change the colours, spaces, corners, widths and type of the @odere-pro components with the --ui- variables, for the dark and the light mode, and compute each contrast ratio in code. Use when asked to brand, recolour or restyle an app that uses @odere-pro, to change its accent colour, or to check if its colours have enough contrast."
 allowed-tools: Read, Glob, Grep, Edit, Write, Bash(PYTHONPATH=* python3 -m ui_astro.facts*), Bash(PYTHONPATH=* python3 -m ui_astro.theme*)
 ---
 
@@ -14,7 +14,7 @@ Change the `--ui-` variables in 1 file of the app, for both modes, and prove the
 2. If it finds no package or no facts, stop and tell the owner. Offer the skill `astro-setup`. Do not guess a prop.
 3. Read `theme.md` beside `index.md`. Find each variable by its role, not by its value.
 4. Change the smallest set of variables. Never write a style for a `ui-` class: a new version can change it.
-5. Put the values in 1 CSS file of the app, with the 3 blocks of references/modes-and-layers.md. Give each colour for both modes.
+5. Put the values in 1 CSS file of the app, with the 3 blocks of references/modes-and-layers.md. Give each colour for both modes. A space, a corner or a width needs 1 value.
 6. Change `--ui-color-focus` together with `--ui-color-seal`. Check the text on the seal too.
 7. Import the file in the layout, after the theme.
 8. Run the `theme` command with `--css` for that file. Repeat `--css` for each file that sets a variable.

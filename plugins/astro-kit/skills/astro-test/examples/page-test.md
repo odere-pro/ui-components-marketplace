@@ -48,7 +48,10 @@ for (const colorScheme of ['dark', 'light'] as const) {
 
     test('the switch changes the mode and the next visit keeps it', async ({ page }) => {
       const before = await ground(page)();
-      await page.getByRole('button', { name: 'Switch to' }).press('Enter');
+      const dark = page.getByRole('button', { name: 'Dark mode' });
+      await expect(dark).toHaveAttribute('aria-pressed', String(colorScheme === 'dark'));
+      await dark.press('Enter');
+      await expect(dark).toHaveAttribute('aria-pressed', String(colorScheme === 'light'));
       await expect.poll(ground(page)).not.toBe(before);
       const after = await ground(page)();
       await page.reload();

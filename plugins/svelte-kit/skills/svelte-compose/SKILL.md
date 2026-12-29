@@ -15,15 +15,15 @@ Build the screen from the pattern of the installed version, then join its parts 
 3. Start the skill `design-principles:design-screen` and get its plan, before you open `index.md` or write code. A short plan of your own does not replace it. If the user gave a plan, use that one.
 4. Read `index.md` at the path that `facts` prints. Pick the pattern by the work of the user, and read its file.
 5. If no pattern fits, say so. Then pick the layout component that fits: the screen of an app or a page to read.
-6. Read the facts file of each part that the pattern names. If the plan needs more than the facts give, follow references/gaps.md.
-7. Put the layout and the navigation in `+layout.svelte`. Give the title and the data of each page from its `load` function. With few pages, the navigation can go at the top, if the facts of the layout allow it.
+6. Read the facts file of each part that the pattern names. If its heading "Needs" asks for more than the example of the pattern shows, do what "Needs" says. If the plan needs more than the facts give, follow references/gaps.md.
+7. Put the layout and the navigation in `+layout.svelte`. Give the title and the data of each page from its `load` function. With few pages, the navigation can go at the top, if the facts of the layout allow it. Put each script that a heading "Needs" wants in the `head` there too.
 8. Write the page with fixed data first. Show the empty state and the error state in the place of the data.
 9. List the events of the parts from their tables "Events". For each one, write what the page does.
 10. Join the events with references/events.md. An event changes `$state`, and the props of the parts follow it.
 11. If a route has a parameter, such as `[id]`, do references/page-changes.md. SvelteKit keeps the components of the last page.
 12. Give the `seal` to 1 button: the main action. Count the layout and the page together.
 13. Run `audit` on the app and correct each finding. Then run the type check and the build.
-14. Open the page at 390 px. `scrollWidth` of the document must not be more than `clientWidth`. Each column of the main task must be in view (references/gaps.md).
+14. Open the page at 390 px. `scrollWidth` of the document must not be more than `clientWidth`. Each column of the main task must be in view (references/gaps.md). Open a document page at 320 px, 1200 px and 1280 px too: the outline shows 1 time.
 15. Do the whole task on the page with the keyboard only and in both modes. Say which check of steps 14 and 15 you did not do.
 16. Report who made the plan of step 3, the components of the page by name, the main action, the states and the gaps. Then list the checks that did not run.
 

@@ -16,7 +16,8 @@ STYLES = (".css",)
 DOCUMENTS = ("app.html", "index.html")
 STATIC = "static"
 HEAD = "svelte:head"
-PRE_PAINT = re.compile(r"\bprePaint\b")
+PRE_PAINT = re.compile(r"(?<!sideColumns\.)\bprePaint\b")
+SIDE_PAINT = re.compile(r"\bsideColumns\.prePaint\b")
 SETS_MODE = re.compile(r"dataset\.mode|data-mode")
 CHANGES_PAGE = "transformPageChunk"
 
@@ -69,6 +70,12 @@ class File:
             return bool(written) and any(PRE_PAINT.search(text) for text in texts)
         code = without_comments(self.text) if CHANGES_PAGE in self.text else ""
         return PRE_PAINT.search(code) is not None
+
+    @property
+    def side_paint(self) -> bool:
+        if not self.path.endswith((SVELTE_FILE, *DOCUMENTS)):
+            return SIDE_PAINT.search(without_comments(self.text)) is not None
+        return any(SIDE_PAINT.search(text) for text in (*self._scripts(), *(item.text for item in self.page.code)))
 
 
 def _own(path: str) -> bool:

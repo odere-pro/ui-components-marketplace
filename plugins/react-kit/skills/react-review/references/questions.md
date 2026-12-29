@@ -33,6 +33,7 @@ Bottom line: the command finds the first table. You answer the second table with
 |---|---|
 | Does a part that `audit` does not follow have an `h1` or a `seal`? | A view that a router or a variable picks, a file with 2 components, and an import with a name in braces or an alias other than `@/` and `~/` |
 | Is each component the right one for its need? | The heading "Use something else when" of its facts file |
+| Does each part get what it needs? | The headings "Needs" and "Mistakes" of its facts file. An example is a text that must always show, in a column that the user can hide |
 | Is a plain `ul` or `ol` a list of short texts? | The facts file of the list component. A list of links or cards stays plain |
 | Can the user send each form with Enter, and does a file reach the server? | A Button with `submit` or a submit button in the form, and the heading "Needs" of the file component |
 | Does the form keep the text of the user after an error? | The `defaultValue` or the state of each control in a form with an `action` |

@@ -1,0 +1,72 @@
+schema_version: "1.0"
+name: react-compose-document
+tags: [behaviour]
+runs: 3
+context:
+  scaffold_script: scaffold.py
+execution:
+  max_turns: 40
+  allowed_tools: [Read, Glob, Grep, Skill, Bash, Edit, Write]
+  prompt: >-
+    Build the page src/pages/Guide.tsx in this React app with the @odere-pro patterns: the guide of src/data/guide.json with its 2 parts, an outline of each part, links from part to part, and the version of the text at the end. src/App.tsx draws that page already, and has no frame.
+graders:
+  - name: 'skill-used'
+    type: 'tool_used'
+    tool: 'Skill'
+    input_match: '"skill"\s*:\s*"(?:react\-kit:)?react-compose"'
+    min: 1
+  - name: 'runs-facts'
+    type: 'tool_used'
+    tool: 'Bash'
+    input_match: '-m\s+ui_react\.facts(?![\w.])'
+    min: 1
+  - name: 'runs-audit'
+    type: 'tool_used'
+    tool: 'Bash'
+    input_match: '-m\s+ui_react\.audit(?![\w.])'
+    min: 1
+  - name: 'reports-the-result'
+    type: 'regex'
+    pattern: 'DocLayout'
+  - name: 'reads-the-data'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/pages/Guide.tsx'
+    pattern: 'guide\.json'
+  - name: 'has-the-layout'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/pages/Guide.tsx'
+    pattern: '<DocLayout\b'
+  - name: 'has-the-outline-in-the-part'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/pages/Guide.tsx'
+    pattern: '<PartMenu\b'
+  - name: 'has-the-end-of-the-part'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/pages/Guide.tsx'
+    pattern: '<PartEnd\b'
+  - name: 'has-the-foot'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/pages/Guide.tsx'
+    pattern: '<PageFoot\b'
+  - name: 'has-the-outline-at-the-side'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/pages/Guide.tsx'
+    pattern: '<Toc\b'
+  - name: 'shows-the-outline-1-time'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/pages/Guide.tsx'
+    pattern: '<DocLayout\b[\s\S]*?\brightWideOnly'

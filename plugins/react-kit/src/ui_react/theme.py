@@ -101,10 +101,13 @@ def _unknown(styles: Styles, theme: Theme) -> list[str]:
     ]
 
 
+def _changed_modes(styles: Styles, theme: Theme) -> set[str]:
+    return {rule.name for rule in _overrides(styles)} & {*theme.dark, *theme.light}
+
+
 def _split_modes(styles: Styles, cascade: Cascade, theme: Theme) -> list[str]:
     out = []
-    changed = {rule.name for rule in _overrides(styles)} & {*theme.dark, *theme.light}
-    for name in sorted(changed):
+    for name in sorted(_changed_modes(styles, theme)):
         for scheme in (DARK, LIGHT):
             groups: dict[str, list[str]] = {}
             for state in STATES:
@@ -127,7 +130,7 @@ def _unread(cascade: Cascade) -> list[str]:
 
 def report(styles: Styles, theme: Theme) -> tuple[list[str], list[str]]:
     wanted = {name for pair in theme.pairs for name in pair.names}
-    cascade = Cascade(styles, wanted | {rule.name for rule in _overrides(styles) if rule.name in theme.names})
+    cascade = Cascade(styles, wanted | _changed_modes(styles, theme))
     lists = [_worst(pair, cascade) for pair in theme.pairs]
     cells = [cell for found in lists for cell in found]
     rows = [_row(found) for found in lists]

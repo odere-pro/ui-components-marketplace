@@ -9,6 +9,8 @@ import pytest
 
 from ui_react import facts
 from ui_react.conftest import Write, package
+from ui_react.files import MAX_BYTES
+from ui_react.served import served
 
 pytestmark = pytest.mark.req("RS-01")
 
@@ -265,6 +267,35 @@ def test_the_mode_of_a_page_that_react_draws(app: Write, capsys: Capture, shell:
     assert all(part in finding for part, finding in zip(wanted, findings, strict=True))
 
 
+FRAME = "import Frame from '@odere-pro/ui-components-kit-react/Frame';\n"
+SIDES = FRAME + "export default () => <Frame leftLabel='a' sideControls>x</Frame>;\n"
+SIDE_SCRIPT = SCRIPT.replace("mode.", "sideColumns.")
+NO_SIDES = "no file has the script sideColumns.prePaint"
+
+
+@pytest.mark.parametrize(
+    ("files", "wanted"),
+    [
+        ({"root.tsx": SHELL % (SCRIPT + SIDE_SCRIPT)}, []),
+        ({"root.tsx": SHELL % SIDE_SCRIPT}, ["no pre-paint script"]),
+        ({"root.tsx": SHELL % SCRIPT}, [NO_SIDES]),
+        ({"root.tsx": f"// sideColumns.prePaint\n{SHELL % SCRIPT}"}, [NO_SIDES]),
+        ({"root.tsx": SHELL % SCRIPT, "head.mjs": "write(sideColumns.prePaint);"}, []),
+        ({"root.tsx": SHELL % SCRIPT, "public/head.js": "r.style.setProperty('--ui-side-now-'+s,w)"}, []),
+        ({"public/mode.js": "root.dataset.mode=m", "root.tsx": SHELL % SIDE_SCRIPT}, []),
+        ({"index.html": HTML}, []),
+        ({"root.tsx": SHELL % SCRIPT, "a.tsx": SIDES.replace("sideControls", "sideControls={false}")}, []),
+        ({"root.tsx": SHELL % SCRIPT, "a.tsx": "export default () => <Own sideControls />;"}, []),
+    ],
+)
+def test_the_mode_and_the_side_columns_each_need_their_script(
+    app: Write, capsys: Capture, files: dict[str, str], wanted: list[str]
+) -> None:
+    _, _, findings = _run(app({"m.tsx": SWITCH, "a.tsx": SIDES, "t.ts": THEME, **files}), capsys)
+    assert len(findings) == len(wanted)
+    assert all(part in finding for part, finding in zip(wanted, findings, strict=True))
+
+
 def test_a_folder_that_is_not_there_is_bad_input(tmp_path: Path, capsys: Capture) -> None:
     assert facts.main(["--root", str(tmp_path / "no")]) == 2
     captured = capsys.readouterr()
@@ -285,3 +316,10 @@ def test_each_command_runs_with_the_plugin_folder_only(module: str, fixtures: Pa
     )
     assert (done.returncode, done.stderr) == (0, "")
     assert done.stdout.splitlines()[-1].startswith(f"{module}: ")
+
+
+def test_a_large_file_that_the_app_serves_is_not_read(tmp_path: Path) -> None:
+    (tmp_path / "public").mkdir()
+    (tmp_path / "public/a.js").write_text("a", encoding="utf-8")
+    (tmp_path / "public/b.js").write_text("b" * (MAX_BYTES + 1), encoding="utf-8")
+    assert served(tmp_path) == "a"

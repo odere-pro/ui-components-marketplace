@@ -70,3 +70,8 @@ A `<script>` that a component draws in the browser does not run. So do not put t
 1. Run `facts`. The line `page:` shows the language, the `data-mode` and the script.
 2. Set the system to light, and open the page with no saved mode. The page is light.
 3. Change the mode with the switch, and load the page again. The page keeps the mode.
+
+## Two mistakes
+
+- A label that names an action or the light mode. The switch is a button that is pressed in the dark mode, so its label names the dark mode.
+- 1 script for 2 jobs. On a page that a server renders, a layout with side columns that the user can change needs its own script in the `head`. The heading "Needs" of the layout names it, and `facts` prints a finding when the app does not have it.

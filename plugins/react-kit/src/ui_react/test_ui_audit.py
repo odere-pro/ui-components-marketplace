@@ -16,7 +16,19 @@ from ui_react.rules_style import RULES as STYLE_RULES
 pytestmark = pytest.mark.req("RS-02")
 
 Capture = pytest.CaptureFixture[str]
-NAMES = ("Button", "Card", "DataTable", "DocLayout", "EmptyState", "Field", "PageTitle", "Part", "Section", "Table")
+NAMES = (
+    "Button",
+    "Card",
+    "DataTable",
+    "DocLayout",
+    "EmptyState",
+    "Field",
+    "Markdown",
+    "PageTitle",
+    "Part",
+    "Section",
+    "Table",
+)
 IMPORTS = "".join(f"import {name} from '@odere-pro/ui-components-kit-react/{name}';\n" for name in NAMES)
 IMPORTED = re.compile(r"@odere-pro/ui-components-kit-react/(?!Icon\b)(\w+)")
 EXAMPLE = re.compile(r"```tsx\n(.*?)```", re.S)
@@ -56,6 +68,15 @@ HITS = {
         "<details><summary>x</summary><p>y</p></details>",
         "<p>Press <kbd>Ctrl</kbd></p>",
         '<div role="tablist"><button role="tab">x</button></div>',
+        '<nav aria-label="Breadcrumb"><a href="/a/">a</a></nav>',
+        '<nav aria-label="Pagination"><a href="/2/">2</a></nav>',
+        '<meter value="4" max="9" />',
+        '<div role="progressbar">x</div>',
+        '<div role="dialog">x</div>',
+        '<div role="alertdialog">x</div>',
+        '<span role="tooltip">x</span>',
+        '<div role="separator" />',
+        '<nav popover="auto" aria-label="Main">x</nav>',
         '<Card title="a" actions={<button>x</button>} />',
     ],
     "RK-02": [
@@ -87,6 +108,8 @@ HITS = {
         '<h1>a</h1><Card title="b" level={4} />',
         '<DocLayout title="a" leftLabel="b"><h1>c</h1></DocLayout>',
         '<PageTitle title="a" /><Part id="a" number="1" kicker="b" title="c" />',
+        '<PageTitle title="a" /><Markdown text="# b" texts={t} />',
+        '<PageTitle title="a" /><Markdown text="# b" texts={t} omitTitle={false} />',
     ],
     "RK-06": [
         '<input type="color" name="a" />',
@@ -142,6 +165,10 @@ MISSES = [
     '<form><button type="submit" hidden /></form><button role="menuitem">x</button><Own popover role="menu" />',
     "<ul><li><a href='/a/'>a</a></li></ul><fieldset><legend>a</legend></fieldset><p role={role}>x</p>",
     '<button role="tab">x</button><section role="tabpanel">x</section><Own role="tablist" /><summary>x</summary>',
+    '<nav aria-label="Main"><a href="/a/">a</a></nav><nav aria-label={path}>x</nav><nav>x</nav>',
+    '<li role="separator" /><div role="separator" tabIndex={0} aria-valuenow="4" /><Own role="dialog" />',
+    '<DocLayout title="a" leftLabel="b"><Markdown text="# b" texts={t} omitTitle /></DocLayout>',
+    '<PageTitle title="a" /><Markdown text="# b" texts={t} omitTitle={shown} /><h2>c</h2>',
     "<p>{'<details>'}</p>{/* <kbd>x</kbd> */}",
     '<Button label="a" seal /><Button label="b" seal={false} />',
     '{a ? <Button label="a" seal /> : <Button label="b" seal />}',
@@ -149,7 +176,7 @@ MISSES = [
     '<Button label={label} variant={look} key="a" tabIndex={0} /><Field label="a" name="b" type="email" />',
     '<Button label="a" popoverTarget="b" formNoValidate autoFocus suppressHydrationWarning />',
     "<Own onClick={go} variant='x' options={list} />",
-    '<Button label="a" name="b" value="c" type="button" title="d" disabled role="tab" />',
+    '<Button label="a" name="b" value="c" type="button" title="d" disabled size="1" role="tab" />',
     '<input type="color" id={`${uid}-a`} /><label htmlFor={`${uid}-a`}>a</label>',
     '{levels.map((level) => <Card key={level} title="a" text="b" level={level} />)}',
 ]
@@ -190,6 +217,14 @@ def test_a_wrong_import_is_a_fault(app: Write, capsys: Capture, line: str, advic
         ("<kbd><kbd>Ctrl</kbd> <kbd>K</kbd></kbd>", "use Kbd"),
         ("<ul role='tablist'><li role='tab'>x</li></ul>", "use Tabs"),
         ("<div popover='auto'>x</div>", "use Popover or Menu"),
+        ("<div popover='auto' role='dialog'>x</div>", "use Popover"),
+        ("<nav aria-label='You are here: breadcrumbs'>x</nav>", "use Breadcrumbs"),
+        ("<nav aria-label='Pagination of the orders'>x</nav>", "use Pager"),
+        ("<meter />", "use BarList or BulletChart"),
+        ("<p role='progressbar'>x</p>", "use ProgressBar"),
+        ("<p role='alertdialog'>x</p>", "use Dialog"),
+        ("<p role='tooltip'>x</p>", "use Tooltip"),
+        ("<p role='separator'>x</p>", "use Divider"),
         ("<input aria-label='q' type='checkbox' />", "use Checkbox"),
         ("<input aria-label='q' />", "use Field"),
     ],

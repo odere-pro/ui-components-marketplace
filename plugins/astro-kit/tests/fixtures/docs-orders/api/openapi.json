@@ -1,0 +1,79 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Store orders",
+    "version": "0.4.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Say if the service runs",
+        "responses": {
+          "200": {
+            "description": "See the status codes"
+          }
+        }
+      }
+    },
+    "/orders": {
+      "get": {
+        "summary": "List the open orders",
+        "responses": {
+          "200": {
+            "description": "See the status codes"
+          }
+        }
+      },
+      "post": {
+        "summary": "Add an order",
+        "responses": {
+          "201": {
+            "description": "See the status codes"
+          },
+          "422": {
+            "description": "See the status codes"
+          }
+        }
+      }
+    },
+    "/orders/{id}": {
+      "get": {
+        "summary": "Give 1 order",
+        "responses": {
+          "200": {
+            "description": "See the status codes"
+          },
+          "404": {
+            "description": "See the status codes"
+          }
+        }
+      }
+    },
+    "/orders/{id}/returns": {
+      "post": {
+        "summary": "Start a return",
+        "responses": {
+          "201": {
+            "description": "See the status codes"
+          },
+          "404": {
+            "description": "See the status codes"
+          },
+          "409": {
+            "description": "See the status codes"
+          }
+        }
+      }
+    },
+    "/stores": {
+      "get": {
+        "summary": "List the stores",
+        "responses": {
+          "200": {
+            "description": "See the status codes"
+          }
+        }
+      }
+    }
+  }
+}
