@@ -10,6 +10,19 @@ This file lists the changes of each plugin release. The owner sets the tags.
 
 ## Not released
 
+### astro-kit 1.0.3: input that stopped a command
+
+- `docs check` stopped with an error when `results.json` had the value `NaN`. It now prints `not checked: LD-28`.
+- `facts` stopped when `public` or `static` had a folder or a lost link with a name such as `chart.js`. It now reads files only.
+
+### react-kit 1.0.2: input that stopped a command
+
+- The same change in `facts`.
+
+### svelte-kit 1.0.2: input that stopped a command
+
+- The same change in `facts`.
+
 ### astro-kit 1.0.2: the skill astro-docs
 
 - The new skill `astro-docs` makes or checks a live docs site for a project, with each fact from its code. It needs version 1.0.0 of the packages.
