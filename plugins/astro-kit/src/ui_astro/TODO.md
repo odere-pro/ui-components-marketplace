@@ -6,7 +6,7 @@ timestamp: 2026-12-23T12:00:00Z
 
 # TODO: ui_astro
 
-**Bottom line:** 14 open items. Remove an item when it is done.
+**Bottom line:** 13 open items. Remove an item when it is done.
 
 | Item | Why it is open | Who decides |
 |---|---|---|
@@ -23,4 +23,3 @@ timestamp: 2026-12-23T12:00:00Z
 | `site-parts.md` of `astro-docs` holds the parts and the checks of a docs site | They belong in a pattern `live-docs` of the package, which does not exist yet | owner |
 | No skill makes a docs site with Svelte or React | Add `svelte-docs` or `react-docs` when a user asks for it | owner |
 | `docs check` proves 8 of the 40 checks | The others need a browser or a running service | owner |
-| 7 eval cases of versions 1.0.1 and 1.0.2 did not run. `docs/astro-evals.md` names them | The runs reached the limit of 5 USD | owner |

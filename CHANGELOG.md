@@ -10,6 +10,20 @@ This file lists the changes of each plugin release. The owner sets the tags.
 
 ## Not released
 
+### astro-kit 1.0.4: the proof with version 1.0.0 from npm
+
+- No skill and no command changes. `shop-clean` passes the type check, the build and its page tests with the packages from npm.
+- The record has the 7 eval cases that did not run before.
+
+### react-kit 1.0.3: the proof with version 1.0.0 from npm
+
+- No skill and no command changes. `shop-clean` passes as in `astro-kit`.
+
+### svelte-kit 1.0.3: the proof with version 1.0.0 from npm
+
+- No skill and no command changes. `shop-clean` passes as in `astro-kit`.
+- The test app has a `tsconfig.json`. Without it, `svelte-check` finds no package.
+
 ### astro-kit 1.0.3: input that stopped a command
 
 - `docs check` stopped with an error when `results.json` had the value `NaN`. It now prints `not checked: LD-28`.
