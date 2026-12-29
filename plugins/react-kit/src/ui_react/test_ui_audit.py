@@ -53,6 +53,9 @@ HITS = {
         "<p>a</p><hr /><p>b</p>",
         '<div id="a" popover="auto">x</div>',
         '<ul role="menu"><li>x</li></ul>',
+        "<details><summary>x</summary><p>y</p></details>",
+        "<p>Press <kbd>Ctrl</kbd></p>",
+        '<div role="tablist"><button role="tab">x</button></div>',
         '<Card title="a" actions={<button>x</button>} />',
     ],
     "RK-02": [
@@ -110,6 +113,7 @@ IMPORT_FAULTS = {
     "import Pie from '@odere-pro/ui-components-kit-react/Button.js';": "Button.js is not a component",
     "import { Button as B } from '@odere-pro/ui-components-kit-react';": "import Button from",
 }
+PLAIN = "<select aria-label='x' /><hr /><details /><kbd>x</kbd><p role='tablist' />"
 MISSES = [
     "{/* <button>x</button> <table></table> */}",
     "<p>{'<button>'}</p>",
@@ -137,6 +141,8 @@ MISSES = [
     '<Own><input type="color" /></Own><img alt="" /><img {...rest} />',
     '<form><button type="submit" hidden /></form><button role="menuitem">x</button><Own popover role="menu" />',
     "<ul><li><a href='/a/'>a</a></li></ul><fieldset><legend>a</legend></fieldset><p role={role}>x</p>",
+    '<button role="tab">x</button><section role="tabpanel">x</section><Own role="tablist" /><summary>x</summary>',
+    "<p>{'<details>'}</p>{/* <kbd>x</kbd> */}",
     '<Button label="a" seal /><Button label="b" seal={false} />',
     '{a ? <Button label="a" seal /> : <Button label="b" seal />}',
     '<Button {...rest} /><Button label="a" onClick={go} data-x="1" className={clsx("a", on && "b")} ref={note} />',
@@ -180,6 +186,9 @@ def test_a_wrong_import_is_a_fault(app: Write, capsys: Capture, line: str, advic
         ("<input aria-label='q' type='radio' />", "use OptionGroup or Option"),
         ("<input aria-label='q' type='date' />", "use Field"),
         ("<input aria-label='q' role='combobox' />", "use Autocomplete"),
+        ("<details><summary>x</summary></details>", "use Disclosure"),
+        ("<kbd><kbd>Ctrl</kbd> <kbd>K</kbd></kbd>", "use Kbd"),
+        ("<ul role='tablist'><li role='tab'>x</li></ul>", "use Tabs"),
         ("<div popover='auto'>x</div>", "use Popover or Menu"),
         ("<input aria-label='q' type='checkbox' />", "use Checkbox"),
         ("<input aria-label='q' />", "use Field"),
@@ -291,13 +300,23 @@ def test_a_style_in_another_language_is_not_a_pass(app: Write, capsys: Capture) 
 
 
 def test_a_component_that_the_installed_version_does_not_have_is_not_offered(app: Write, capsys: Capture) -> None:
-    root = app({"a.tsx": _page("<progress /><textarea aria-label='x' /><select aria-label='x' /><hr />")})
+    root = app({"a.tsx": _page(f"<progress /><textarea aria-label='x' />{PLAIN}")})
     (root / "a.tsx").write_text((root / "a.tsx").read_text().removeprefix(IMPORTS))
     (root / "node_modules").unlink()
     index = "facts of version 1.0.0.\n\n| Card | A block. | `Card.md` |\n"
     app({f"{PACKAGE}/package.json": '{"version": "1.0.0"}', f"{PACKAGE}/dist/facts/index.md": index})
     assert audit.main(["--root", str(root)]) == 0
     assert capsys.readouterr().out.startswith("checked with the facts of @odere-pro/ui-components-kit-react 1.0.0\n")
+
+
+def test_a_tab_is_a_plain_button_when_the_installed_version_has_no_tabs(app: Write, capsys: Capture) -> None:
+    root = app({"a.tsx": "export const A = () => <button role='tab'>x</button>;\n"})
+    (root / "node_modules").unlink()
+    place = "node_modules/@odere-pro/ui-components-kit-react"
+    index = "facts of version 1.0.0.\n\n| Button | A button. | `Button.md` |\n"
+    app({f"{place}/package.json": '{"version": "1.0.0"}', f"{place}/dist/facts/index.md": index})
+    assert audit.main(["--root", str(root)]) == 1
+    assert "<button> is plain HTML: use Button" in capsys.readouterr().out
 
 
 def test_a_version_whose_field_holds_the_options_gets_the_field(app: Write, capsys: Capture) -> None:

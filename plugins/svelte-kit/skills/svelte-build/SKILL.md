@@ -12,16 +12,17 @@ Pick the component that fits the need, write it with the props of the installed 
 
 1. Run the `facts` command on the app. It prints the installed versions, the path of the facts, the theme imports, the language and the mode.
 2. If it finds no package or no facts, stop and tell the owner. Offer the skill `svelte-setup`. Do not guess a prop.
-3. Read `index.md` at the path that `facts` prints. Pick the component by its line "What it is for".
-4. Read the file of that component. If its heading "Use something else when" names a better one, read that file instead.
-5. If no component fits, say so. Write plain HTML with the `--ui-` variables of `theme.md`.
-6. Do each item under the heading "Needs". Copy each prop name and each value from the table "Props".
-7. Write the content, the events and the classes with references/syntax.md. Svelte drops a wrong one, and the page shows no error.
-8. Give the part its states with references/states.md: no data, an error, a wait and a long text.
-9. Give each text in the language of the page. A component holds no text of its own.
-10. Read the heading "Mistakes" and compare each line with your code.
-11. Run `audit` with `--file` for each file that you changed. Correct each finding.
-12. Run the type check, such as `svelte-kit sync && svelte-check --fail-on-warnings`. It finds a wrong prop and a wrong event. Then run the build, which finds neither.
+3. Read `index.md` at the path that `facts` prints. Find the need in the tables under "Choose by need", and compare the rows near it. If the index has no such tables, pick by the line "What it is for".
+4. If the need names a place for other parts, pick the component that makes that place. Such a place is the columns of a screen, or a panel next to a control. Then pick the parts in it.
+5. Read the file of that component. If its heading "Use something else when" names a better one, read that file instead.
+6. If no component fits, say so. Write plain HTML with the `--ui-` variables of `theme.md`.
+7. Do each item under the heading "Needs". Copy each prop name and each value from the table "Props".
+8. Write the content, the events and the classes with references/syntax.md. Svelte drops a wrong one, and the page shows no error.
+9. Give the part its states with references/states.md: no data, an error, a wait and a long text.
+10. Give each text in the language of the page. A component holds no text of its own.
+11. Read the heading "Mistakes" and compare each line with your code.
+12. Run `audit` with `--file` for each file that you changed. Correct each finding.
+13. Run the type check, such as `svelte-kit sync && svelte-check --fail-on-warnings`. It finds a wrong prop and a wrong event. Then run the build, which finds neither.
 
 ## Commands
 

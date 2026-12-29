@@ -45,7 +45,7 @@ def silent_listeners(file: File, facts: Catalog) -> Iterator[Finding]:
     for tag, name in file.used():
         known = facts.get(name)
         for item in tag.attributes if known else ():
-            wanted = _event(item, known) if known else ""
+            wanted = _event(item, known) if known and item.name not in known.removed else ""
             if wanted:
                 yield at("SV-13", file, tag.offset, f"<{tag.name}> has {item.name}, and it never runs: write {wanted}")
 
@@ -55,7 +55,7 @@ def silent_bindings(file: File, facts: Catalog) -> Iterator[Finding]:
         known = facts.get(name)
         ways = ", ".join(f"{BINDS}{prop}" for prop in sorted(known.binds)) if known else ""
         advice = f"write {ways}" if ways else "read it from the form or an event"
-        allowed = {THIS} | {f"{BINDS}{prop}" for prop in known.binds} if known else set()
+        allowed = {THIS} | {f"{BINDS}{prop}" for prop in known.binds | known.removed.keys()} if known else set()
         for item in tag.attributes if known else ():
             if item.name.startswith(BINDS) and item.name not in allowed:
                 message = f"<{tag.name}> has {item.name}, and no value comes back: {advice}"

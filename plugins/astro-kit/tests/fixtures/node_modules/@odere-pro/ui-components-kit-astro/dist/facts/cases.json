@@ -1,0 +1,2698 @@
+[
+  {
+    "need": "A shop has a screen with a list of orders. The links to stock and settings must stay at the side.",
+    "use": "Frame",
+    "not": [
+      {
+        "name": "DocLayout",
+        "why": "The page is a place to work, not a text to read."
+      },
+      {
+        "name": "CardGrid",
+        "why": "It places blocks in the content, not the columns of the screen."
+      }
+    ]
+  },
+  {
+    "need": "An app needs its layout file: links at the side, the work in the middle and details of the open order on the right.",
+    "use": "Frame",
+    "not": [
+      {
+        "name": "DocLayout",
+        "why": "It is for a document, with a title and an outline."
+      },
+      {
+        "name": "Card",
+        "why": "It holds 1 item, not a screen."
+      }
+    ]
+  },
+  {
+    "need": "A shop publishes its rules for returns as 1 long text with links to its topics.",
+    "use": "DocLayout",
+    "not": [
+      {
+        "name": "Frame",
+        "why": "It gives only the columns, with no title and no outline."
+      },
+      {
+        "name": "PageTitle",
+        "why": "It is the title of an app screen."
+      }
+    ]
+  },
+  {
+    "need": "The settings of an account are 1 page with groups of fields that the user reads from top to bottom.",
+    "use": "DocLayout",
+    "not": [
+      {
+        "name": "Frame",
+        "why": "It is for a screen such as a list or a queue."
+      },
+      {
+        "name": "Part",
+        "why": "It is 1 topic in such a page."
+      }
+    ]
+  },
+  {
+    "need": "The screen \"Orders\" opens with its name in large letters and the sentence \"Pack the orders of today\".",
+    "use": "PageTitle",
+    "not": [
+      {
+        "name": "DocLayout",
+        "why": "The screen is not a document."
+      },
+      {
+        "name": "Part",
+        "why": "It names 1 topic of a long page."
+      }
+    ]
+  },
+  {
+    "need": "The start page of a site with guides needs a large first area that tells what the site is.",
+    "use": "PageTitle",
+    "not": [
+      {
+        "name": "DocLayout",
+        "why": "It writes the title of a guide, not a start area."
+      },
+      {
+        "name": "Section",
+        "why": "It is a small topic inside a document."
+      }
+    ]
+  },
+  {
+    "need": "A handbook has 6 large topics, and each one needs a number, a title and an opening sentence.",
+    "use": "Part",
+    "not": [
+      {
+        "name": "Section",
+        "why": "It is the smaller level inside such a topic."
+      },
+      {
+        "name": "PageTitle",
+        "why": "It is for the screen of an app."
+      }
+    ]
+  },
+  {
+    "need": "The list at the side of a guide goes to \"Install\", \"Use\" and \"Repair\". Each target needs its heading.",
+    "use": "Part",
+    "not": [
+      {
+        "name": "Section",
+        "why": "The list at the side names the large topics."
+      },
+      {
+        "name": "Divider",
+        "why": "It has no name to go to."
+      }
+    ]
+  },
+  {
+    "need": "Under the large topic \"Returns\", a guide has the smaller topics \"Pack it\" and \"Send it\".",
+    "use": "Section",
+    "not": [
+      {
+        "name": "Part",
+        "why": "It is the level above."
+      },
+      {
+        "name": "Card",
+        "why": "The topics are not items with actions."
+      }
+    ]
+  },
+  {
+    "need": "A colleague wants to send a link that opens a guide at the text about refunds.",
+    "use": "Section",
+    "not": [
+      {
+        "name": "Part",
+        "why": "The text is 1 small topic, not a large one."
+      },
+      {
+        "name": "Divider",
+        "why": "A link cannot go to a topic with no name."
+      },
+      {
+        "name": "Callout",
+        "why": "It is a note, not a topic."
+      }
+    ]
+  },
+  {
+    "need": "A letter to the buyers ends its story and then adds a last remark. The remark gets no title.",
+    "use": "Divider",
+    "not": [
+      {
+        "name": "Section",
+        "why": "It needs a title."
+      }
+    ]
+  },
+  {
+    "need": "Two thoughts in 1 text have nothing to do with each other, and a title for the second would look odd.",
+    "use": "Divider",
+    "not": [
+      {
+        "name": "Section",
+        "why": "It needs a title."
+      },
+      {
+        "name": "Part",
+        "why": "It is a large topic with a number."
+      }
+    ]
+  },
+  {
+    "need": "A screen shows 1 supplier with a name, a short text and the actions \"Call\" and \"Edit\".",
+    "use": "Card",
+    "not": [
+      {
+        "name": "Table",
+        "why": "There is only 1 item, and nobody compares it."
+      },
+      {
+        "name": "Section",
+        "why": "It is a topic of a document."
+      }
+    ]
+  },
+  {
+    "need": "Next to a list of reports, 1 report shows its title, its summary and a button to open it.",
+    "use": "Card",
+    "not": [
+      {
+        "name": "TaskCard",
+        "why": "The report is not a task of an agent."
+      },
+      {
+        "name": "StatTiles",
+        "why": "The report is not a number."
+      },
+      {
+        "name": "ChangePreview",
+        "why": "There is no change to decide on."
+      }
+    ]
+  },
+  {
+    "need": "The start screen of a shop has a chart, a short table and a list next to each other, and each user puts them in their own order.",
+    "use": "CardGrid",
+    "not": [
+      {
+        "name": "Frame",
+        "why": "It sets the columns of the screen, not blocks in the content."
+      },
+      {
+        "name": "Table",
+        "why": "The blocks do not have the same values."
+      }
+    ]
+  },
+  {
+    "need": "A page shows 6 product blocks of the same width next to each other.",
+    "use": "CardGrid",
+    "not": [
+      {
+        "name": "Card",
+        "why": "It is 1 of the blocks."
+      },
+      {
+        "name": "List",
+        "why": "Each item is a block, not a short text."
+      }
+    ]
+  },
+  {
+    "need": "You build your own heading for a campaign, and the word \"Summer\" must stand above it in small letters.",
+    "use": "Kicker",
+    "not": [
+      {
+        "name": "Lead",
+        "why": "It is a sentence under the heading."
+      },
+      {
+        "name": "Badge",
+        "why": "The word is not a result."
+      }
+    ]
+  },
+  {
+    "need": "Your own title \"Send it back\" needs the group \"Returns\" above it.",
+    "use": "Kicker",
+    "not": [
+      {
+        "name": "Lead",
+        "why": "It tells the point, not the group."
+      },
+      {
+        "name": "Card",
+        "why": "There is no block with content and actions."
+      }
+    ]
+  },
+  {
+    "need": "You build your own opening for a page, and 1 larger sentence must say what the shop sells.",
+    "use": "Lead",
+    "not": [
+      {
+        "name": "Kicker",
+        "why": "It is a short label above the heading."
+      },
+      {
+        "name": "Callout",
+        "why": "The sentence is not a warning or a note."
+      }
+    ]
+  },
+  {
+    "need": "Under a title of your own, the reader needs the point of the page before the text starts.",
+    "use": "Lead",
+    "not": [
+      {
+        "name": "Kicker",
+        "why": "It tells the place, not the point."
+      },
+      {
+        "name": "Quote",
+        "why": "The words are your own."
+      }
+    ]
+  },
+  {
+    "need": "A guide is made from files, and the reader asks \"Is this still true?\" at the end.",
+    "use": "PageFoot",
+    "not": [
+      {
+        "name": "StatusBar",
+        "why": "It tells what runs in an app now."
+      },
+      {
+        "name": "PartEnd",
+        "why": "It leads to the next topic."
+      }
+    ]
+  },
+  {
+    "need": "Each page of a site with guides ends with the name of the site, the commit and a way back to the top.",
+    "use": "PageFoot",
+    "not": [
+      {
+        "name": "StatusBar",
+        "why": "It is for the state of an app."
+      },
+      {
+        "name": "PartEnd",
+        "why": "It has the topic before and the topic after."
+      }
+    ]
+  },
+  {
+    "need": "A page lists 5 parcel sizes with their price, and you type the values yourself.",
+    "use": "Table",
+    "not": [
+      {
+        "name": "DataTable",
+        "why": "No data file gives the rows."
+      },
+      {
+        "name": "List",
+        "why": "Each item has 2 values."
+      },
+      {
+        "name": "BarList",
+        "why": "Nobody compares the prices with bars."
+      }
+    ]
+  },
+  {
+    "need": "A screen lists 12 orders, and each row has a button to print the label.",
+    "use": "Table",
+    "not": [
+      {
+        "name": "DataTable",
+        "why": "Its cells hold only text or a result."
+      },
+      {
+        "name": "CardGrid",
+        "why": "The rows have the same values."
+      },
+      {
+        "name": "List",
+        "why": "Each order has several values."
+      }
+    ]
+  },
+  {
+    "need": "A job writes 300 results to a CSV file, and a page must show them.",
+    "use": "DataTable",
+    "not": [
+      {
+        "name": "Table",
+        "why": "You would write each cell by hand."
+      },
+      {
+        "name": "BarChart",
+        "why": "The reader needs the rows, not a comparison."
+      }
+    ]
+  },
+  {
+    "need": "An export of the stock has 5 columns and 800 lines. The words \"Pass\" and \"Fail\" must stand out in it.",
+    "use": "DataTable",
+    "not": [
+      {
+        "name": "Table",
+        "why": "The rows come from a file."
+      },
+      {
+        "name": "Badge",
+        "why": "It is the mark of 1 cell, and the table draws it."
+      },
+      {
+        "name": "StatTiles",
+        "why": "There are more than 6 values."
+      }
+    ]
+  },
+  {
+    "need": "A manager wants to see which of 14 stores has the most orders, and open that store.",
+    "use": "BarList",
+    "not": [
+      {
+        "name": "BarChart",
+        "why": "Its bars have an order such as days, and they are no links."
+      },
+      {
+        "name": "Table",
+        "why": "There is 1 number for each store, and the size matters."
+      },
+      {
+        "name": "LineChart",
+        "why": "The stores are not times."
+      }
+    ]
+  },
+  {
+    "need": "Each team has its own storage limit, and the user asks which team is almost full.",
+    "use": "BarList",
+    "not": [
+      {
+        "name": "BulletChart",
+        "why": "All rows have the same unit, and the target is a limit."
+      },
+      {
+        "name": "ProgressBar",
+        "why": "It shows 1 task."
+      },
+      {
+        "name": "StatTiles",
+        "why": "It has no bars to compare."
+      }
+    ]
+  },
+  {
+    "need": "The user asks which day of this week had the most orders, with the number of each day.",
+    "use": "BarChart",
+    "not": [
+      {
+        "name": "LineChart",
+        "why": "It shows the direction, and only the last number."
+      },
+      {
+        "name": "BarList",
+        "why": "Days have an order."
+      },
+      {
+        "name": "Table",
+        "why": "The peak must stand out."
+      }
+    ]
+  },
+  {
+    "need": "A job has 5 steps with a time for each, and all of them together have a budget of 2 minutes.",
+    "use": "BarChart",
+    "not": [
+      {
+        "name": "BulletChart",
+        "why": "The steps share 1 unit and 1 budget."
+      },
+      {
+        "name": "BarList",
+        "why": "The steps have an order."
+      },
+      {
+        "name": "StatTiles",
+        "why": "It shows no bars."
+      }
+    ]
+  },
+  {
+    "need": "Did the time to pack an order get better in the last 30 days?",
+    "use": "LineChart",
+    "not": [
+      {
+        "name": "BarChart",
+        "why": "The question is the direction, not the peak."
+      },
+      {
+        "name": "StatTiles",
+        "why": "It shows only the value of now."
+      },
+      {
+        "name": "BulletChart",
+        "why": "There is no target."
+      }
+    ]
+  },
+  {
+    "need": "A screen shows how the number of returns moves over the weeks, with the number of today at the end.",
+    "use": "LineChart",
+    "not": [
+      {
+        "name": "BarList",
+        "why": "The values are 1 thing over time."
+      },
+      {
+        "name": "BarChart",
+        "why": "The reader does not need the number of each week."
+      }
+    ]
+  },
+  {
+    "need": "Page weight, requests and load time each have their own maximum. Is each one inside it?",
+    "use": "BulletChart",
+    "not": [
+      {
+        "name": "BarChart",
+        "why": "The units differ."
+      },
+      {
+        "name": "BarList",
+        "why": "The rows do not have 1 unit."
+      },
+      {
+        "name": "StatTiles",
+        "why": "The reader sees no distance to the maximum."
+      }
+    ]
+  },
+  {
+    "need": "A check of a store page gives 4 measures in KB, seconds and requests, and each has a value to reach.",
+    "use": "BulletChart",
+    "not": [
+      {
+        "name": "BarList",
+        "why": "It has 1 unit for all rows."
+      },
+      {
+        "name": "LineChart",
+        "why": "Nothing changes over time."
+      },
+      {
+        "name": "ProgressBar",
+        "why": "It is not a task."
+      }
+    ]
+  },
+  {
+    "need": "At the top of a screen, the user wants 3 figures: orders today, returns and errors.",
+    "use": "StatTiles",
+    "not": [
+      {
+        "name": "Table",
+        "why": "There are only 3 figures."
+      },
+      {
+        "name": "BarChart",
+        "why": "Nobody compares orders with errors."
+      },
+      {
+        "name": "CardGrid",
+        "why": "The items are figures, not blocks with content."
+      }
+    ]
+  },
+  {
+    "need": "A report opens with \"Orders 412\" and \"Late 9\", each with the value of last week under it.",
+    "use": "StatTiles",
+    "not": [
+      {
+        "name": "LineChart",
+        "why": "The way between the 2 weeks does not matter."
+      },
+      {
+        "name": "DataTable",
+        "why": "There are only 2 values."
+      },
+      {
+        "name": "Card",
+        "why": "The item is a number, not a thing with actions."
+      }
+    ]
+  },
+  {
+    "need": "You draw your own chart with a blue line for this year and a grey line for last year. The reader must know which is which.",
+    "use": "Legend",
+    "not": [
+      {
+        "name": "Badge",
+        "why": "The words name colours, not a result."
+      },
+      {
+        "name": "LineChart",
+        "why": "It has 1 line only."
+      }
+    ]
+  },
+  {
+    "need": "Your own drawing of the sales has 3 colours, and nothing says what they mean.",
+    "use": "Legend",
+    "not": [
+      {
+        "name": "Badge",
+        "why": "It is the result of 1 item."
+      },
+      {
+        "name": "Figure",
+        "why": "It gives 1 caption, not a name for each colour."
+      }
+    ]
+  },
+  {
+    "need": "A text names the 4 things that are in the box.",
+    "use": "List",
+    "not": [
+      {
+        "name": "Table",
+        "why": "Each item has 1 text."
+      },
+      {
+        "name": "CheckboxGroup",
+        "why": "The reader changes nothing."
+      }
+    ]
+  },
+  {
+    "need": "A guide says how to pack a parcel in 5 steps, 1 after the other.",
+    "use": "List",
+    "not": [
+      {
+        "name": "ProgressLog",
+        "why": "The reader does the steps, not an agent."
+      },
+      {
+        "name": "Table",
+        "why": "A step has 1 text."
+      }
+    ]
+  },
+  {
+    "need": "A price shows on the page, and only a few buyers want to read how it was made. The text can push the rest down.",
+    "use": "Disclosure",
+    "not": [
+      {
+        "name": "Popover",
+        "why": "The text can open in its place in the page."
+      },
+      {
+        "name": "Tabs",
+        "why": "There is only 1 block."
+      }
+    ]
+  },
+  {
+    "need": "A help page has 8 questions, and an answer opens under its question.",
+    "use": "Disclosure",
+    "not": [
+      {
+        "name": "Tabs",
+        "why": "The answers are not views of the same rank in 1 place."
+      },
+      {
+        "name": "Menu",
+        "why": "The label opens a text, not actions."
+      },
+      {
+        "name": "PartMenu",
+        "why": "The label opens an answer, not a list of sections."
+      }
+    ]
+  },
+  {
+    "need": "A product page has the facts, the stock and the history. The user looks at 1 of them at a time, in the same place.",
+    "use": "Tabs",
+    "not": [
+      {
+        "name": "Disclosure",
+        "why": "There are several views, and 1 is always open."
+      },
+      {
+        "name": "Section",
+        "why": "The user does not read them 1 after the other."
+      },
+      {
+        "name": "FilterBar",
+        "why": "The views are not rows of 1 table."
+      }
+    ]
+  },
+  {
+    "need": "The settings have 4 sister pages: account, team, bills and alerts.",
+    "use": "Tabs",
+    "not": [
+      {
+        "name": "AppNav",
+        "why": "They are pages under 1 page of the app."
+      },
+      {
+        "name": "Breadcrumbs",
+        "why": "They are on the same level."
+      },
+      {
+        "name": "OptionGroup",
+        "why": "The user picks a page, not an answer."
+      }
+    ]
+  },
+  {
+    "need": "Next to the column \"Price\", the user sets a lowest and a highest price and watches the table change.",
+    "use": "Popover",
+    "not": [
+      {
+        "name": "Dialog",
+        "why": "The user must see the table behind it."
+      },
+      {
+        "name": "Menu",
+        "why": "The panel holds fields, not actions."
+      },
+      {
+        "name": "Disclosure",
+        "why": "The panel must not push the table down."
+      }
+    ]
+  },
+  {
+    "need": "A press on the name of a buyer shows the address and a link, and the list stays in use.",
+    "use": "Popover",
+    "not": [
+      {
+        "name": "Tooltip",
+        "why": "It cannot hold a link."
+      },
+      {
+        "name": "Dialog",
+        "why": "Nothing waits for an answer."
+      },
+      {
+        "name": "Menu",
+        "why": "It shows details, not actions."
+      }
+    ]
+  },
+  {
+    "need": "The user presses \"Delete the store\". This cannot be undone.",
+    "use": "Dialog",
+    "not": [
+      {
+        "name": "Toast",
+        "why": "It comes after an action, and the user must answer before it."
+      },
+      {
+        "name": "Popover",
+        "why": "The work must stop."
+      },
+      {
+        "name": "Callout",
+        "why": "The user can go on with no answer."
+      }
+    ]
+  },
+  {
+    "need": "Before the app makes a copy of an order, it asks for the new name.",
+    "use": "Dialog",
+    "not": [
+      {
+        "name": "Popover",
+        "why": "The page waits for the answer."
+      },
+      {
+        "name": "ChangePreview",
+        "why": "No agent plans a change."
+      }
+    ]
+  },
+  {
+    "need": "Each row of a list can be copied, pinned and deleted, but there is no space for 3 buttons.",
+    "use": "Menu",
+    "not": [
+      {
+        "name": "ButtonGroup",
+        "why": "It needs space for each button."
+      },
+      {
+        "name": "Popover",
+        "why": "The panel holds only actions."
+      },
+      {
+        "name": "Select",
+        "why": "The user picks an action, not a value."
+      }
+    ]
+  },
+  {
+    "need": "The top of an order has 9 rare actions, such as \"Export\" and \"Archive\".",
+    "use": "Menu",
+    "not": [
+      {
+        "name": "ButtonGroup",
+        "why": "It is for up to about 5 actions."
+      },
+      {
+        "name": "SearchDialog",
+        "why": "The actions are those of 1 order."
+      },
+      {
+        "name": "Disclosure",
+        "why": "It shows a text in the page."
+      }
+    ]
+  },
+  {
+    "need": "A button has only an icon, and a new user wants to know what it does.",
+    "use": "Tooltip",
+    "not": [
+      {
+        "name": "Popover",
+        "why": "The hint is 1 sentence with no control."
+      },
+      {
+        "name": "VisuallyHidden",
+        "why": "The user who sees the page needs the words too."
+      }
+    ]
+  },
+  {
+    "need": "The button \"Save\" has a shortcut, and it must show when the user points at the button.",
+    "use": "Tooltip",
+    "not": [
+      {
+        "name": "Popover",
+        "why": "The hint has no link and no button."
+      },
+      {
+        "name": "Field",
+        "why": "The control takes no value."
+      }
+    ]
+  },
+  {
+    "need": "An app has the places orders, stock and settings, and the user goes from one to the other all day.",
+    "use": "AppNav",
+    "not": [
+      {
+        "name": "Tabs",
+        "why": "They are the main pages, not views under 1 page."
+      },
+      {
+        "name": "PartNav",
+        "why": "They are pages, not topics of 1 text."
+      },
+      {
+        "name": "Menu",
+        "why": "They are places, not actions."
+      }
+    ]
+  },
+  {
+    "need": "On a phone, the 5 places of an app must hide behind 1 button.",
+    "use": "AppNav",
+    "not": [
+      {
+        "name": "Menu",
+        "why": "The entries are pages of the app."
+      },
+      {
+        "name": "Toc",
+        "why": "The links do not go to topics of 1 text."
+      },
+      {
+        "name": "SearchDialog",
+        "why": "All 5 places fit in a list."
+      }
+    ]
+  },
+  {
+    "need": "A buyer opens a product from a mail and does not know in which group it is.",
+    "use": "Breadcrumbs",
+    "not": [
+      {
+        "name": "AppNav",
+        "why": "It shows the main pages, not the place of this one."
+      },
+      {
+        "name": "Link",
+        "why": "There is more than 1 level."
+      }
+    ]
+  },
+  {
+    "need": "A page is 3 levels deep, and the user wants to go 1 level up.",
+    "use": "Breadcrumbs",
+    "not": [
+      {
+        "name": "Tabs",
+        "why": "The levels are not sister pages."
+      },
+      {
+        "name": "PartNav",
+        "why": "The levels are pages, not topics of 1 text."
+      },
+      {
+        "name": "Toc",
+        "why": "It lists the topics of a text."
+      }
+    ]
+  },
+  {
+    "need": "From each screen, the user presses 2 keys, types \"Lind\" and opens the order of that buyer.",
+    "use": "SearchDialog",
+    "not": [
+      {
+        "name": "FilterBar",
+        "why": "The user is not at a table."
+      },
+      {
+        "name": "Field",
+        "why": "The text is not a value of a form."
+      },
+      {
+        "name": "Autocomplete",
+        "why": "The user goes to a place, and gives no value."
+      }
+    ]
+  },
+  {
+    "need": "An app has 60 places, and its list at the side can show 8.",
+    "use": "SearchDialog",
+    "not": [
+      {
+        "name": "AppNav",
+        "why": "It cannot show all places."
+      },
+      {
+        "name": "Menu",
+        "why": "The entries are not a few actions of 1 item."
+      },
+      {
+        "name": "Pager",
+        "why": "The user knows the name."
+      }
+    ]
+  },
+  {
+    "need": "In a sentence about returns, the words \"our rules\" open another page.",
+    "use": "Link",
+    "not": [
+      {
+        "name": "Button",
+        "why": "The user goes to a place and starts no action."
+      },
+      {
+        "name": "AppNav",
+        "why": "It is 1 place in a text."
+      }
+    ]
+  },
+  {
+    "need": "A text names the site of the post office, and the user can go there.",
+    "use": "Link",
+    "not": [
+      {
+        "name": "Button",
+        "why": "It starts nothing."
+      },
+      {
+        "name": "PartNav",
+        "why": "It is another site, not a topic of the page."
+      }
+    ]
+  },
+  {
+    "need": "A handbook has 9 large topics on 1 page, and the reader wants to see which one they are in.",
+    "use": "PartNav",
+    "not": [
+      {
+        "name": "Toc",
+        "why": "It lists the small topics in 1 of them."
+      },
+      {
+        "name": "AppNav",
+        "why": "They are not pages of an app."
+      },
+      {
+        "name": "ProgressBar",
+        "why": "It says how much, not where."
+      }
+    ]
+  },
+  {
+    "need": "At the side of a long guide, the numbers 1 to 6 lead to its large topics.",
+    "use": "PartNav",
+    "not": [
+      {
+        "name": "Pager",
+        "why": "They are not pages of a list."
+      },
+      {
+        "name": "Breadcrumbs",
+        "why": "They are not levels above the page."
+      },
+      {
+        "name": "PartEnd",
+        "why": "It has only 2 neighbours."
+      }
+    ]
+  },
+  {
+    "need": "The large topic \"Returns\" has 5 smaller topics. A column on the right must show which one is in view.",
+    "use": "Toc",
+    "not": [
+      {
+        "name": "PartNav",
+        "why": "It lists the large topics."
+      },
+      {
+        "name": "PartMenu",
+        "why": "The screen has a column."
+      },
+      {
+        "name": "List",
+        "why": "The items must be links that follow the scroll."
+      }
+    ]
+  },
+  {
+    "need": "A text from a file has 7 headings, and the reader jumps between them from a side column.",
+    "use": "Toc",
+    "not": [
+      {
+        "name": "AppNav",
+        "why": "They are not pages."
+      },
+      {
+        "name": "PartMenu",
+        "why": "It is for a screen with no such column."
+      },
+      {
+        "name": "Breadcrumbs",
+        "why": "The headings are not levels above the page."
+      }
+    ]
+  },
+  {
+    "need": "On a tablet, the right column is gone, and the reader still wants the 5 topics of \"Returns\".",
+    "use": "PartMenu",
+    "not": [
+      {
+        "name": "Toc",
+        "why": "It needs a column."
+      },
+      {
+        "name": "Disclosure",
+        "why": "The block is only a list of these topics."
+      },
+      {
+        "name": "Menu",
+        "why": "The entries are places in the text."
+      }
+    ]
+  },
+  {
+    "need": "A long guide must offer the topics of each large part on a phone, closed until the reader wants them.",
+    "use": "PartMenu",
+    "not": [
+      {
+        "name": "PartNav",
+        "why": "It lists the large parts."
+      },
+      {
+        "name": "Toc",
+        "why": "It has no place on a phone."
+      },
+      {
+        "name": "Disclosure",
+        "why": "It is for more detail of any type."
+      }
+    ]
+  },
+  {
+    "need": "The reader comes to the end of \"Pack it\" and wants to go on with \"Send it\".",
+    "use": "PartEnd",
+    "not": [
+      {
+        "name": "Pager",
+        "why": "They are topics, not pages of a list of rows."
+      },
+      {
+        "name": "PartNav",
+        "why": "The reader needs only the next one."
+      },
+      {
+        "name": "ButtonGroup",
+        "why": "They are links, not steps of a form."
+      }
+    ]
+  },
+  {
+    "need": "Each guide of a list ends with the guide before it, the guide after it and the file that it comes from.",
+    "use": "PartEnd",
+    "not": [
+      {
+        "name": "PageFoot",
+        "why": "It has the version and the date."
+      },
+      {
+        "name": "Pager",
+        "why": "The guides are not rows."
+      },
+      {
+        "name": "PartNav",
+        "why": "It lists the topics of 1 page."
+      }
+    ]
+  },
+  {
+    "need": "A screen shows 25 of 1,240 orders, and the user wants the next 25.",
+    "use": "Pager",
+    "not": [
+      {
+        "name": "FilterBar",
+        "why": "The user wants all of them, not those of 1 value."
+      },
+      {
+        "name": "PartEnd",
+        "why": "They are rows, not topics of a text."
+      },
+      {
+        "name": "SearchDialog",
+        "why": "The user knows no name."
+      }
+    ]
+  },
+  {
+    "need": "Under a long list, the user goes to number 7 and picks 50 rows for each page.",
+    "use": "Pager",
+    "not": [
+      {
+        "name": "Button",
+        "why": "It is more than 1 action."
+      },
+      {
+        "name": "PartNav",
+        "why": "The numbers are not topics of a text."
+      }
+    ]
+  },
+  {
+    "need": "The user presses \"Save the order\".",
+    "use": "Button",
+    "not": [
+      {
+        "name": "Link",
+        "why": "The user stays on the page."
+      },
+      {
+        "name": "Menu",
+        "why": "There is only 1 action."
+      },
+      {
+        "name": "CopyButton",
+        "why": "It copies nothing."
+      }
+    ]
+  },
+  {
+    "need": "At the end of a form, 1 press sends it, and the control says \"Saving the order\" while the app waits.",
+    "use": "Button",
+    "not": [
+      {
+        "name": "Link",
+        "why": "It starts an action."
+      },
+      {
+        "name": "Checkbox",
+        "why": "It is no answer of the form."
+      }
+    ]
+  },
+  {
+    "need": "An order has the actions \"Send\", \"Save\" and \"Cancel\" next to each other.",
+    "use": "ButtonGroup",
+    "not": [
+      {
+        "name": "Menu",
+        "why": "All 3 have space."
+      },
+      {
+        "name": "Button",
+        "why": "The 3 belong together and need 1 name."
+      },
+      {
+        "name": "Tabs",
+        "why": "They change no view."
+      }
+    ]
+  },
+  {
+    "need": "In a tool for texts, the user turns bold and italic on and off, and the text changes at once.",
+    "use": "ButtonGroup",
+    "not": [
+      {
+        "name": "CheckboxGroup",
+        "why": "It is an answer in a form that the user sends later."
+      },
+      {
+        "name": "OptionGroup",
+        "why": "Both can be on at the same time."
+      }
+    ]
+  },
+  {
+    "need": "The user works at night and wants the full app dark, also tomorrow.",
+    "use": "ModeSwitch",
+    "not": [
+      {
+        "name": "Checkbox",
+        "why": "The change is not an answer in a form."
+      },
+      {
+        "name": "Button",
+        "why": "It does not keep the choice."
+      }
+    ]
+  },
+  {
+    "need": "At the bottom of the side column, 1 control makes the page light or dark.",
+    "use": "ModeSwitch",
+    "not": [
+      {
+        "name": "Button",
+        "why": "You would write the change and the memory yourself."
+      },
+      {
+        "name": "Checkbox",
+        "why": "It acts at once, with no form."
+      }
+    ]
+  },
+  {
+    "need": "A guide shows 6 lines of settings, and the reader puts them in a file of their own.",
+    "use": "CopyButton",
+    "not": [
+      {
+        "name": "InlineCommand",
+        "why": "It is for 1 short line in a sentence."
+      },
+      {
+        "name": "Button",
+        "why": "You would write the copy and its answer yourself."
+      }
+    ]
+  },
+  {
+    "need": "A step has a block with 3 commands, and the user wants all of them with 1 press.",
+    "use": "CopyButton",
+    "not": [
+      {
+        "name": "InlineCommand",
+        "why": "It holds 1 command of 1 line."
+      },
+      {
+        "name": "Kbd",
+        "why": "They are no keys."
+      },
+      {
+        "name": "Markdown",
+        "why": "You write this 1 block in the page."
+      }
+    ]
+  },
+  {
+    "need": "In the sentence \"Run make check first\", the reader copies the 2 middle words and pastes them in the terminal.",
+    "use": "InlineCommand",
+    "not": [
+      {
+        "name": "CopyButton",
+        "why": "It needs a block of its own."
+      },
+      {
+        "name": "Button",
+        "why": "The press starts nothing."
+      },
+      {
+        "name": "Kbd",
+        "why": "The words are a command, not keys."
+      }
+    ]
+  },
+  {
+    "need": "A table lists 12 short commands, and a press on one copies it.",
+    "use": "InlineCommand",
+    "not": [
+      {
+        "name": "CopyButton",
+        "why": "It takes a row of its own in each cell."
+      },
+      {
+        "name": "Kbd",
+        "why": "A press on it does nothing."
+      },
+      {
+        "name": "Button",
+        "why": "It would need a script for the copy."
+      }
+    ]
+  },
+  {
+    "need": "A buyer types the name of their street in an order.",
+    "use": "Field",
+    "not": [
+      {
+        "name": "TextArea",
+        "why": "It is 1 line."
+      },
+      {
+        "name": "Autocomplete",
+        "why": "No list of streets exists."
+      },
+      {
+        "name": "TagField",
+        "why": "It is 1 text."
+      }
+    ]
+  },
+  {
+    "need": "A form asks for the number of parcels and the day of the delivery.",
+    "use": "Field",
+    "not": [
+      {
+        "name": "Slider",
+        "why": "The exact number is important."
+      },
+      {
+        "name": "Select",
+        "why": "The user types the value."
+      }
+    ]
+  },
+  {
+    "need": "A buyer tells in a few lines why they send an order back.",
+    "use": "TextArea",
+    "not": [
+      {
+        "name": "Field",
+        "why": "The text has more than 1 line."
+      },
+      {
+        "name": "Composer",
+        "why": "No agent answers."
+      }
+    ]
+  },
+  {
+    "need": "A form has a place for remarks, and the text can be long.",
+    "use": "TextArea",
+    "not": [
+      {
+        "name": "Field",
+        "why": "It holds 1 line."
+      },
+      {
+        "name": "Markdown",
+        "why": "It shows a text, and the user cannot write in it."
+      }
+    ]
+  },
+  {
+    "need": "A supplier sends a price list in CSV with a form.",
+    "use": "FileField",
+    "not": [
+      {
+        "name": "TextArea",
+        "why": "The user has a file."
+      },
+      {
+        "name": "Composer",
+        "why": "The file is not for a message to an agent."
+      },
+      {
+        "name": "Field",
+        "why": "The value is not a short text."
+      }
+    ]
+  },
+  {
+    "need": "A complaint form asks for 2 photos of the broken cup.",
+    "use": "FileField",
+    "not": [
+      {
+        "name": "Field",
+        "why": "A photo is not a text."
+      }
+    ]
+  },
+  {
+    "need": "In a form, the buyer can choose to get a copy of the order by mail, yes or no.",
+    "use": "Checkbox",
+    "not": [
+      {
+        "name": "OptionGroup",
+        "why": "There is 1 thing to turn on."
+      },
+      {
+        "name": "Button",
+        "why": "The form sends it later."
+      },
+      {
+        "name": "CheckboxGroup",
+        "why": "There is only 1 answer."
+      }
+    ]
+  },
+  {
+    "need": "Before the order goes out, the buyer says that they read the rules.",
+    "use": "Checkbox",
+    "not": [
+      {
+        "name": "Button",
+        "why": "It sends the form, and this is an answer in it."
+      },
+      {
+        "name": "Option",
+        "why": "The user must be able to clear it."
+      }
+    ]
+  },
+  {
+    "need": "A form asks for 1 of 3 ways of delivery, and the prices must all be in view.",
+    "use": "OptionGroup",
+    "not": [
+      {
+        "name": "Select",
+        "why": "It hides the other 2."
+      },
+      {
+        "name": "CheckboxGroup",
+        "why": "Only 1 answer is permitted."
+      },
+      {
+        "name": "ButtonGroup",
+        "why": "The form sends the answer later."
+      }
+    ]
+  },
+  {
+    "need": "A form asks \"Small, medium or large?\", and the page has much space.",
+    "use": "OptionGroup",
+    "not": [
+      {
+        "name": "Select",
+        "why": "The user must open it to see 3 answers."
+      },
+      {
+        "name": "Slider",
+        "why": "The steps are few and have names."
+      },
+      {
+        "name": "Checkbox",
+        "why": "There are 3 answers."
+      }
+    ]
+  },
+  {
+    "need": "You build your own question. Under the answer \"Another day\" there must be a field for the day.",
+    "use": "Option",
+    "not": [
+      {
+        "name": "OptionGroup",
+        "why": "It draws a plain list with no field in it."
+      },
+      {
+        "name": "Checkbox",
+        "why": "Only 1 of the answers is permitted."
+      }
+    ]
+  },
+  {
+    "need": "A form has 3 answers with a long text of your own between them, and the user takes 1.",
+    "use": "Option",
+    "not": [
+      {
+        "name": "OptionGroup",
+        "why": "No text goes between its answers."
+      }
+    ]
+  },
+  {
+    "need": "A form asks for the language, and there are 24 of them. The user knows the list and has little space.",
+    "use": "Select",
+    "not": [
+      {
+        "name": "OptionGroup",
+        "why": "24 answers do not fit."
+      },
+      {
+        "name": "MultiSelect",
+        "why": "Only 1 language is permitted."
+      },
+      {
+        "name": "Autocomplete",
+        "why": "The user can read the list."
+      }
+    ]
+  },
+  {
+    "need": "The buyer picks 1 of 12 stores in a narrow form.",
+    "use": "Select",
+    "not": [
+      {
+        "name": "OptionGroup",
+        "why": "The page has no space for 12 answers."
+      },
+      {
+        "name": "Menu",
+        "why": "A store is a value, not an action."
+      },
+      {
+        "name": "FilterBar",
+        "why": "The value goes with a form."
+      }
+    ]
+  },
+  {
+    "need": "A report can be about North, South and West, and the user takes 1 or more of the 3.",
+    "use": "CheckboxGroup",
+    "not": [
+      {
+        "name": "OptionGroup",
+        "why": "More than 1 answer is permitted."
+      },
+      {
+        "name": "MultiSelect",
+        "why": "There is space for 3 answers."
+      },
+      {
+        "name": "FilterBar",
+        "why": "It is an answer in a form."
+      }
+    ]
+  },
+  {
+    "need": "A form asks which of 4 days are good for the delivery, and all days are in view.",
+    "use": "CheckboxGroup",
+    "not": [
+      {
+        "name": "MultiSelect",
+        "why": "It hides the days."
+      },
+      {
+        "name": "TagField",
+        "why": "The user adds no day of their own."
+      },
+      {
+        "name": "Checkbox",
+        "why": "There are 4 answers to 1 question."
+      }
+    ]
+  },
+  {
+    "need": "In a narrow row above a report, the user takes 5 of 30 countries.",
+    "use": "MultiSelect",
+    "not": [
+      {
+        "name": "CheckboxGroup",
+        "why": "30 answers do not fit."
+      },
+      {
+        "name": "Select",
+        "why": "More than 1 is permitted."
+      },
+      {
+        "name": "TagField",
+        "why": "The list is fixed."
+      }
+    ]
+  },
+  {
+    "need": "A form has space for 1 line, and the user must give several groups of a product from a list of 18.",
+    "use": "MultiSelect",
+    "not": [
+      {
+        "name": "CheckboxGroup",
+        "why": "It needs a line for each group."
+      },
+      {
+        "name": "Autocomplete",
+        "why": "It gives 1 value."
+      },
+      {
+        "name": "Popover",
+        "why": "The panel would hold only check boxes."
+      }
+    ]
+  },
+  {
+    "need": "A form asks for a city. There are 2,000, and the user knows how theirs starts.",
+    "use": "Autocomplete",
+    "not": [
+      {
+        "name": "Select",
+        "why": "Nobody reads 2,000 names."
+      },
+      {
+        "name": "Field",
+        "why": "It suggests nothing."
+      },
+      {
+        "name": "MultiSelect",
+        "why": "It is 1 city."
+      }
+    ]
+  },
+  {
+    "need": "The user gives the name of a supplier. Most are known, and a new one is permitted.",
+    "use": "Autocomplete",
+    "not": [
+      {
+        "name": "Select",
+        "why": "It takes no new name."
+      },
+      {
+        "name": "TagField",
+        "why": "It is 1 name."
+      },
+      {
+        "name": "Field",
+        "why": "The known names must show."
+      }
+    ]
+  },
+  {
+    "need": "A writer gives an article the subjects \"tea\", \"cups\" and 1 that nobody used before.",
+    "use": "TagField",
+    "not": [
+      {
+        "name": "MultiSelect",
+        "why": "It takes no new word."
+      },
+      {
+        "name": "Field",
+        "why": "There are several texts."
+      },
+      {
+        "name": "FilterBar",
+        "why": "The words belong to the article."
+      }
+    ]
+  },
+  {
+    "need": "The user adds the names of 4 colleagues to an order, 1 after the other, and can take each one away.",
+    "use": "TagField",
+    "not": [
+      {
+        "name": "Autocomplete",
+        "why": "It gives 1 text."
+      },
+      {
+        "name": "TextArea",
+        "why": "Each name is a value of its own."
+      },
+      {
+        "name": "CheckboxGroup",
+        "why": "There is no fixed list."
+      }
+    ]
+  },
+  {
+    "need": "The user moves a control to make a picture lighter or darker, and looks at the picture.",
+    "use": "Slider",
+    "not": [
+      {
+        "name": "Field",
+        "why": "The exact number does not matter."
+      },
+      {
+        "name": "ProgressBar",
+        "why": "The user sets the value."
+      },
+      {
+        "name": "OptionGroup",
+        "why": "The scale has many steps."
+      }
+    ]
+  },
+  {
+    "need": "In a form, a user says how important the price is for them, from 0 to 100.",
+    "use": "Slider",
+    "not": [
+      {
+        "name": "Field",
+        "why": "The exact number is not important."
+      },
+      {
+        "name": "OptionGroup",
+        "why": "100 steps are no short list."
+      }
+    ]
+  },
+  {
+    "need": "Above a list of 200 orders, 1 press must leave only the late ones.",
+    "use": "FilterBar",
+    "not": [
+      {
+        "name": "Tabs",
+        "why": "It is the same list with fewer rows."
+      },
+      {
+        "name": "Select",
+        "why": "It is a value of a form."
+      },
+      {
+        "name": "Pager",
+        "why": "The user does not want all of them."
+      }
+    ]
+  },
+  {
+    "need": "The page has 30 product blocks, and the user wants to see only the ones with the word \"tea\" in the name.",
+    "use": "FilterBar",
+    "not": [
+      {
+        "name": "SearchDialog",
+        "why": "It goes to another place of the app."
+      },
+      {
+        "name": "CheckboxGroup",
+        "why": "It is an answer in a form."
+      }
+    ]
+  },
+  {
+    "need": "In the middle of a guide, the reader must learn that the next step deletes the old prices.",
+    "use": "Callout",
+    "not": [
+      {
+        "name": "Dialog",
+        "why": "Nothing waits for an answer."
+      },
+      {
+        "name": "ErrorNote",
+        "why": "Nothing failed."
+      },
+      {
+        "name": "Toast",
+        "why": "The text belongs to the guide."
+      }
+    ]
+  },
+  {
+    "need": "A guide has 1 hint that saves the reader an hour, and it must stand out from the text.",
+    "use": "Callout",
+    "not": [
+      {
+        "name": "Quote",
+        "why": "The words are your own."
+      },
+      {
+        "name": "Lead",
+        "why": "It does not open the page."
+      },
+      {
+        "name": "Section",
+        "why": "It is no topic with a title."
+      }
+    ]
+  },
+  {
+    "need": "The user archives an order, and the row goes away. They must be able to get it back.",
+    "use": "Toast",
+    "not": [
+      {
+        "name": "Dialog",
+        "why": "The action can be undone, so no question is needed."
+      },
+      {
+        "name": "Callout",
+        "why": "The message is not a part of the text."
+      },
+      {
+        "name": "StatusBar",
+        "why": "The message does not last."
+      }
+    ]
+  },
+  {
+    "need": "After \"Copy the address\", nothing on the page changes, so the user needs a sign that it worked.",
+    "use": "Toast",
+    "not": [
+      {
+        "name": "ErrorNote",
+        "why": "Nothing failed."
+      }
+    ]
+  },
+  {
+    "need": "The list of orders does not load, and the user can try again.",
+    "use": "ErrorNote",
+    "not": [
+      {
+        "name": "EmptyState",
+        "why": "Nobody knows if there are orders."
+      },
+      {
+        "name": "Toast",
+        "why": "The message must stay."
+      },
+      {
+        "name": "Callout",
+        "why": "It is a fault, not a note."
+      }
+    ]
+  },
+  {
+    "need": "A payment service gives no answer, and the page must say it where the price is.",
+    "use": "ErrorNote",
+    "not": [
+      {
+        "name": "ErrorSummary",
+        "why": "No value of a form is wrong."
+      },
+      {
+        "name": "StatusBar",
+        "why": "The user must act at this place."
+      }
+    ]
+  },
+  {
+    "need": "A form with 14 fields comes back with 3 wrong values, and 2 of them are out of view.",
+    "use": "ErrorSummary",
+    "not": [
+      {
+        "name": "ErrorNote",
+        "why": "The request worked, and the values are wrong."
+      },
+      {
+        "name": "Callout",
+        "why": "It has no links to the fields."
+      },
+      {
+        "name": "Field",
+        "why": "It shows only its own error."
+      }
+    ]
+  },
+  {
+    "need": "The user presses \"Send\" and sees nothing, because the wrong address is far up.",
+    "use": "ErrorSummary",
+    "not": [
+      {
+        "name": "ErrorNote",
+        "why": "It is for a request that failed."
+      }
+    ]
+  },
+  {
+    "need": "A new shop has no orders yet, and the page must say how to get the first one.",
+    "use": "EmptyState",
+    "not": [
+      {
+        "name": "ErrorNote",
+        "why": "Nothing failed."
+      },
+      {
+        "name": "Callout",
+        "why": "It stands next to content, and there is none."
+      },
+      {
+        "name": "Table",
+        "why": "It has no rows to show."
+      }
+    ]
+  },
+  {
+    "need": "The user looks for late orders, and there are none. 1 press must show all orders again.",
+    "use": "EmptyState",
+    "not": [
+      {
+        "name": "ErrorNote",
+        "why": "The list did load."
+      },
+      {
+        "name": "DataTable",
+        "why": "It has no rows to show."
+      }
+    ]
+  },
+  {
+    "need": "On each screen, the user must see that the copy of the stock stopped.",
+    "use": "StatusBar",
+    "not": [
+      {
+        "name": "Toast",
+        "why": "The state lasts."
+      },
+      {
+        "name": "ErrorNote",
+        "why": "It is at 1 place of 1 page."
+      },
+      {
+        "name": "Badge",
+        "why": "It is not the result of 1 row."
+      }
+    ]
+  },
+  {
+    "need": "An app does 3 imports in the background, and this must show quietly at the bottom of all pages.",
+    "use": "StatusBar",
+    "not": [
+      {
+        "name": "AgentState",
+        "why": "No agent does it."
+      },
+      {
+        "name": "PageFoot",
+        "why": "It tells how old a text is."
+      },
+      {
+        "name": "ProgressBar",
+        "why": "It is about the app, not the share of 1 task."
+      }
+    ]
+  },
+  {
+    "need": "The app sends 9 files, and 3 of them are there.",
+    "use": "ProgressBar",
+    "not": [
+      {
+        "name": "ProgressLog",
+        "why": "No agent works."
+      },
+      {
+        "name": "BarList",
+        "why": "It is 1 task."
+      },
+      {
+        "name": "StatusBar",
+        "why": "The share is known."
+      }
+    ]
+  },
+  {
+    "need": "The reader of a very long page wants to know how much is left.",
+    "use": "ProgressBar",
+    "not": [
+      {
+        "name": "PartNav",
+        "why": "It says where, not how much."
+      },
+      {
+        "name": "BulletChart",
+        "why": "There is no target."
+      },
+      {
+        "name": "Slider",
+        "why": "The reader sets nothing."
+      }
+    ]
+  },
+  {
+    "need": "In a list of checks, each row must show at a glance if it passed.",
+    "use": "Badge",
+    "not": [
+      {
+        "name": "AgentState",
+        "why": "It is a result, not what an agent does."
+      },
+      {
+        "name": "StatusBar",
+        "why": "It is about 1 row."
+      }
+    ]
+  },
+  {
+    "need": "A price list is not final, and the word \"Draft\" must stand next to its title.",
+    "use": "Badge",
+    "not": [
+      {
+        "name": "Kicker",
+        "why": "The word is a state, not a place."
+      },
+      {
+        "name": "ProvenanceBadge",
+        "why": "It does not name a writer."
+      }
+    ]
+  },
+  {
+    "need": "A row shows only a green arrow, and a user who cannot see it must hear \"more than last week\".",
+    "use": "VisuallyHidden",
+    "not": [
+      {
+        "name": "Tooltip",
+        "why": "It shows the words to all users."
+      }
+    ]
+  },
+  {
+    "need": "A short \"+12%\" is clear on the screen, but a screen reader must say \"12 percent more orders\".",
+    "use": "VisuallyHidden",
+    "not": [
+      {
+        "name": "Tooltip",
+        "why": "Only a screen reader needs the words."
+      }
+    ]
+  },
+  {
+    "need": "Under a chat, the user writes \"Order more cups\" and sends it to an assistant that does it.",
+    "use": "Composer",
+    "not": [
+      {
+        "name": "TextArea",
+        "why": "The text is not a value of a form."
+      },
+      {
+        "name": "Field",
+        "why": "The user sends it to an agent."
+      },
+      {
+        "name": "SearchDialog",
+        "why": "The user does not look for a place."
+      }
+    ]
+  },
+  {
+    "need": "While the assistant works on an answer, the user must be able to stop it from the place where they write.",
+    "use": "Composer",
+    "not": [
+      {
+        "name": "AgentAura",
+        "why": "It cannot stop the agent."
+      },
+      {
+        "name": "ChangePreview",
+        "why": "There is no change to decide on."
+      }
+    ]
+  },
+  {
+    "need": "In a talk with an assistant, the words of the user must look different from the answers.",
+    "use": "ChatBubble",
+    "not": [
+      {
+        "name": "ProvenanceBadge",
+        "why": "It marks a text of an agent."
+      },
+      {
+        "name": "Callout",
+        "why": "The words are no note."
+      },
+      {
+        "name": "Quote",
+        "why": "The words are from this chat."
+      }
+    ]
+  },
+  {
+    "need": "The user scrolls up to find the question that they asked an hour ago.",
+    "use": "ChatBubble",
+    "not": [
+      {
+        "name": "ProvenanceBadge",
+        "why": "It is above the answers."
+      },
+      {
+        "name": "Quote",
+        "why": "It repeats another text."
+      }
+    ]
+  },
+  {
+    "need": "A summary of an order was written by an assistant, and the reader must know that before they read it.",
+    "use": "ProvenanceBadge",
+    "not": [
+      {
+        "name": "AgentLabel",
+        "why": "It names the agent of a log, not the writer of a text."
+      },
+      {
+        "name": "ChatBubble",
+        "why": "The user did not write it."
+      },
+      {
+        "name": "Badge",
+        "why": "It is no result."
+      }
+    ]
+  },
+  {
+    "need": "On a product page, 1 text is from a colleague and 1 is from an assistant. The second one needs a mark.",
+    "use": "ProvenanceBadge",
+    "not": [
+      {
+        "name": "Badge",
+        "why": "The mark names a writer."
+      },
+      {
+        "name": "AgentLabel",
+        "why": "It is for a log or a review."
+      }
+    ]
+  },
+  {
+    "need": "Two assistants worked last night, and each record of steps must start with who did it.",
+    "use": "AgentLabel",
+    "not": [
+      {
+        "name": "ProvenanceBadge",
+        "why": "It marks a text, not a record of steps."
+      },
+      {
+        "name": "AgentState",
+        "why": "The page asks who, not how it goes."
+      },
+      {
+        "name": "AgentLine",
+        "why": "It gives the state and the time."
+      }
+    ]
+  },
+  {
+    "need": "A review must say in normal text that agent-2 made the changes.",
+    "use": "AgentLabel",
+    "not": [
+      {
+        "name": "TaskCard",
+        "why": "The item is no task in a list."
+      },
+      {
+        "name": "AgentState",
+        "why": "The state does not matter here."
+      }
+    ]
+  },
+  {
+    "need": "A block with a finished summary must say in a quiet line that an assistant did it in 48 seconds.",
+    "use": "AgentLine",
+    "not": [
+      {
+        "name": "AgentState",
+        "why": "The state is not the main fact."
+      },
+      {
+        "name": "AgentLabel",
+        "why": "It gives no state and no time."
+      }
+    ]
+  },
+  {
+    "need": "Above the title of a block of your own, small words must say that the assistant waits for an answer.",
+    "use": "AgentLine",
+    "not": [
+      {
+        "name": "AgentState",
+        "why": "Its colour is too strong here."
+      },
+      {
+        "name": "TaskCard",
+        "why": "The block is your own and has no branch."
+      }
+    ]
+  },
+  {
+    "need": "In a row, the user must see at a glance that agent-1 waits for them.",
+    "use": "AgentState",
+    "not": [
+      {
+        "name": "Badge",
+        "why": "It is no result."
+      },
+      {
+        "name": "AgentLine",
+        "why": "The state is the main fact."
+      },
+      {
+        "name": "ProgressBar",
+        "why": "The share is not known."
+      }
+    ]
+  },
+  {
+    "need": "The page says what the assistant does at this moment: \"Reads the order list\".",
+    "use": "AgentState",
+    "not": [
+      {
+        "name": "ProgressLog",
+        "why": "The user wants only the step of now."
+      },
+      {
+        "name": "StatusBar",
+        "why": "It is 1 agent, not the app."
+      },
+      {
+        "name": "WorkSummary",
+        "why": "The work is not done."
+      }
+    ]
+  },
+  {
+    "need": "An assistant writes the title of an order for the user, and the user must see which field changes.",
+    "use": "AgentAura",
+    "not": [
+      {
+        "name": "AgentState",
+        "why": "It does not point at the field."
+      },
+      {
+        "name": "ProgressLog",
+        "why": "The user does not ask for the steps."
+      }
+    ]
+  },
+  {
+    "need": "A button starts an assistant, and while it works, the light must be around this button.",
+    "use": "AgentAura",
+    "not": [
+      {
+        "name": "AgentState",
+        "why": "It is a text, not a sign at the control."
+      },
+      {
+        "name": "Composer",
+        "why": "It is no chat."
+      },
+      {
+        "name": "AgentLine",
+        "why": "It is for a card."
+      }
+    ]
+  },
+  {
+    "need": "A screen lists what 4 assistants did in the code, each with its branch and its size. 1 press opens the check.",
+    "use": "TaskCard",
+    "not": [
+      {
+        "name": "Card",
+        "why": "The item has a branch and a diff."
+      },
+      {
+        "name": "ReviewPanel",
+        "why": "It is the check itself."
+      },
+      {
+        "name": "DataTable",
+        "why": "The user opens 1 to review it."
+      }
+    ]
+  },
+  {
+    "need": "The user watches 6 jobs of assistants and picks the one that waits for them.",
+    "use": "TaskCard",
+    "not": [
+      {
+        "name": "AgentState",
+        "why": "It shows only the state."
+      },
+      {
+        "name": "AgentLine",
+        "why": "The state is the main fact."
+      },
+      {
+        "name": "Card",
+        "why": "The item is a job of an agent."
+      }
+    ]
+  },
+  {
+    "need": "Under an answer, 1 quiet line says how long the assistant worked and how many files it read. A press shows more.",
+    "use": "WorkSummary",
+    "not": [
+      {
+        "name": "ProgressLog",
+        "why": "The user wants the totals first."
+      },
+      {
+        "name": "StatTiles",
+        "why": "The totals are not the main content."
+      },
+      {
+        "name": "AgentState",
+        "why": "The work is done."
+      }
+    ]
+  },
+  {
+    "need": "A long record of an assistant must stay closed under a line with its totals.",
+    "use": "WorkSummary",
+    "not": [
+      {
+        "name": "StatTiles",
+        "why": "It opens nothing."
+      },
+      {
+        "name": "AgentState",
+        "why": "It tells what happens now."
+      }
+    ]
+  },
+  {
+    "need": "The user wants to know what the assistant did, 1 step after the other, and open the third one.",
+    "use": "ProgressLog",
+    "not": [
+      {
+        "name": "WorkSummary",
+        "why": "It has only the totals."
+      },
+      {
+        "name": "AgentState",
+        "why": "It has only the step of now."
+      },
+      {
+        "name": "List",
+        "why": "The reader does not do the steps."
+      }
+    ]
+  },
+  {
+    "need": "A run took 12 steps, and each has a state and a time.",
+    "use": "ProgressLog",
+    "not": [
+      {
+        "name": "ProgressBar",
+        "why": "The steps have names."
+      },
+      {
+        "name": "ToolCallCard",
+        "why": "It is 1 call."
+      },
+      {
+        "name": "Disclosure",
+        "why": "The block holds the steps of an agent."
+      }
+    ]
+  },
+  {
+    "need": "1 step of the assistant ran a command. The user wants to see the command and what came back.",
+    "use": "ToolCallCard",
+    "not": [
+      {
+        "name": "AgentState",
+        "why": "It shows only the state."
+      },
+      {
+        "name": "Markdown",
+        "why": "The text is the output of a tool."
+      }
+    ]
+  },
+  {
+    "need": "A step has the state \"error\", and the user reads the answer of the server to find out why.",
+    "use": "ToolCallCard",
+    "not": [
+      {
+        "name": "AgentState",
+        "why": "It does not show the answer."
+      },
+      {
+        "name": "Markdown",
+        "why": "The text is not a file."
+      }
+    ]
+  },
+  {
+    "need": "The assistant wants to change 2 lines of a setting. The user says yes or no before it happens.",
+    "use": "ChangePreview",
+    "not": [
+      {
+        "name": "Dialog",
+        "why": "The user must read the diff."
+      },
+      {
+        "name": "InlineDiff",
+        "why": "It is 1 decision, before the change."
+      },
+      {
+        "name": "ReviewPanel",
+        "why": "There is no commit."
+      }
+    ]
+  },
+  {
+    "need": "In a chat, the assistant shows a new text for 1 file, and nothing is written before the user agrees.",
+    "use": "ChangePreview",
+    "not": [
+      {
+        "name": "InlineDiff",
+        "why": "The change did not happen yet."
+      },
+      {
+        "name": "Composer",
+        "why": "The user decides and does not write."
+      },
+      {
+        "name": "Card",
+        "why": "There is a change to decide on."
+      }
+    ]
+  },
+  {
+    "need": "The assistant changed 1 file in 5 places. The user keeps 3 and throws 2 away.",
+    "use": "InlineDiff",
+    "not": [
+      {
+        "name": "ChangePreview",
+        "why": "It takes all or nothing."
+      },
+      {
+        "name": "ReviewPanel",
+        "why": "There is 1 file and no commit."
+      },
+      {
+        "name": "Markdown",
+        "why": "The user decides on the lines."
+      }
+    ]
+  },
+  {
+    "need": "After a change in 1 file, the user wants to take back their decision on 1 part.",
+    "use": "InlineDiff",
+    "not": [
+      {
+        "name": "ChangePreview",
+        "why": "It has no parts."
+      },
+      {
+        "name": "ReviewPanel",
+        "why": "It is for a full task."
+      }
+    ]
+  },
+  {
+    "need": "A job of an assistant touched 7 files. The user goes through them and then makes the commit.",
+    "use": "ReviewPanel",
+    "not": [
+      {
+        "name": "InlineDiff",
+        "why": "It is 1 file."
+      },
+      {
+        "name": "ChangePreview",
+        "why": "The work is done, and there are several files."
+      },
+      {
+        "name": "TaskCard",
+        "why": "It is the item in the list that opens the check."
+      }
+    ]
+  },
+  {
+    "need": "From a list of jobs, the user opens 1 and must see its files, its changes and a last button.",
+    "use": "ReviewPanel",
+    "not": [
+      {
+        "name": "TaskCard",
+        "why": "It is the item in the list."
+      },
+      {
+        "name": "ChangePreview",
+        "why": "It has no list of files."
+      }
+    ]
+  },
+  {
+    "need": "A page must show the file README.md with its titles, lists and code.",
+    "use": "Markdown",
+    "not": [
+      {
+        "name": "Section",
+        "why": "You do not write the page yourself."
+      },
+      {
+        "name": "CopyButton",
+        "why": "It is for 1 block of code."
+      },
+      {
+        "name": "List",
+        "why": "The text has more than a list."
+      }
+    ]
+  },
+  {
+    "need": "An assistant sends an answer with titles, a table and code, and the page must show it in a safe way.",
+    "use": "Markdown",
+    "not": [
+      {
+        "name": "ToolCallCard",
+        "why": "It is an answer, not the output of a tool."
+      },
+      {
+        "name": "Callout",
+        "why": "It is more than 1 note."
+      },
+      {
+        "name": "Quote",
+        "why": "It is not the words of a person in a text."
+      }
+    ]
+  },
+  {
+    "need": "A drawing shows the way of a parcel, and a line under it says what to look at.",
+    "use": "Figure",
+    "not": [
+      {
+        "name": "StatTiles",
+        "why": "It is a picture, not a row of numbers."
+      },
+      {
+        "name": "Markdown",
+        "why": "You write the page yourself."
+      }
+    ]
+  },
+  {
+    "need": "A drawing with small words is not readable, and the user wants to open it on the full screen.",
+    "use": "Figure",
+    "not": [
+      {
+        "name": "Markdown",
+        "why": "The drawing is not in a file of text."
+      }
+    ]
+  },
+  {
+    "need": "A page shows what a buyer said about a cup, in their own words.",
+    "use": "Quote",
+    "not": [
+      {
+        "name": "Callout",
+        "why": "The words are not a note of the writer."
+      },
+      {
+        "name": "ChatBubble",
+        "why": "They are not from a chat with an agent."
+      }
+    ]
+  },
+  {
+    "need": "A guide repeats 2 sentences of a law.",
+    "use": "Quote",
+    "not": [
+      {
+        "name": "Callout",
+        "why": "They are not a tip or a warning."
+      },
+      {
+        "name": "Lead",
+        "why": "They do not open the page."
+      }
+    ]
+  },
+  {
+    "need": "A help page lists what the user can press on the keyboard: 1 for \"Save\" and 1 for \"Find\".",
+    "use": "Kbd",
+    "not": [
+      {
+        "name": "InlineCommand",
+        "why": "Nobody copies them."
+      },
+      {
+        "name": "Button",
+        "why": "A press on the sign does nothing."
+      },
+      {
+        "name": "Badge",
+        "why": "They are no result."
+      }
+    ]
+  },
+  {
+    "need": "At the end of a row, small signs must teach the user the faster way with the keyboard.",
+    "use": "Kbd",
+    "not": [
+      {
+        "name": "Button",
+        "why": "The sign starts nothing."
+      },
+      {
+        "name": "CopyButton",
+        "why": "There is nothing to copy."
+      }
+    ]
+  },
+  {
+    "need": "The user talks with an assistant at the left, and at the right they see the change that it plans.",
+    "use": "patterns/agent-chat",
+    "not": [
+      {
+        "name": "patterns/agent-task-view",
+        "why": "There is 1 talk, not a list of tasks."
+      },
+      {
+        "name": "patterns/app-screen",
+        "why": "It has no place for the messages."
+      }
+    ]
+  },
+  {
+    "need": "You build a full screen where people ask an assistant, see that it works and stop it.",
+    "use": "patterns/agent-chat",
+    "not": [
+      {
+        "name": "Composer",
+        "why": "It is only the field at the bottom."
+      },
+      {
+        "name": "patterns/agent-task-view",
+        "why": "The user writes and does not review a list."
+      }
+    ]
+  },
+  {
+    "need": "A person watches 5 assistants, opens the work of 1 and decides on each change.",
+    "use": "patterns/agent-task-view",
+    "not": [
+      {
+        "name": "patterns/agent-chat",
+        "why": "There are several tasks and no talk."
+      },
+      {
+        "name": "TaskCard",
+        "why": "It is 1 item of the screen."
+      }
+    ]
+  },
+  {
+    "need": "You build a full screen with the jobs of assistants at the left and the check of 1 job at the right.",
+    "use": "patterns/agent-task-view",
+    "not": [
+      {
+        "name": "patterns/filter-a-table",
+        "why": "The jobs have a review each."
+      },
+      {
+        "name": "ReviewPanel",
+        "why": "It is only the right part."
+      }
+    ]
+  },
+  {
+    "need": "You build the first screen of an app: links at the side, a title, 3 figures and a table.",
+    "use": "patterns/app-screen",
+    "not": [
+      {
+        "name": "patterns/document-page",
+        "why": "The user works here."
+      },
+      {
+        "name": "Frame",
+        "why": "It is only the columns."
+      }
+    ]
+  },
+  {
+    "need": "An app needs a full screen for its queue of orders, with 1 title and the work under it.",
+    "use": "patterns/app-screen",
+    "not": [
+      {
+        "name": "patterns/document-page",
+        "why": "It is not a text."
+      },
+      {
+        "name": "PageTitle",
+        "why": "It is only the title."
+      }
+    ]
+  },
+  {
+    "need": "You build a complete guide page: links at the left, the text with large and small topics, and an outline.",
+    "use": "patterns/document-page",
+    "not": [
+      {
+        "name": "patterns/app-screen",
+        "why": "The user reads and does not work."
+      },
+      {
+        "name": "DocLayout",
+        "why": "It is only the frame of the page."
+      }
+    ]
+  },
+  {
+    "need": "A complete page of rules needs a way to the next topic, and the outline must also work on a phone.",
+    "use": "patterns/document-page",
+    "not": [
+      {
+        "name": "patterns/app-screen",
+        "why": "It has no outline."
+      },
+      {
+        "name": "PartEnd",
+        "why": "It is only the last row of a topic."
+      }
+    ]
+  },
+  {
+    "need": "You build a list of 400 results together with the chips that leave only the rows of 1 value.",
+    "use": "patterns/filter-a-table",
+    "not": [
+      {
+        "name": "FilterBar",
+        "why": "It is only the chips."
+      },
+      {
+        "name": "patterns/app-screen",
+        "why": "It is the full screen around the list."
+      }
+    ]
+  },
+  {
+    "need": "A list has a button in each row, and the user also wants to see only the open orders. You need both parts to work together.",
+    "use": "patterns/filter-a-table",
+    "not": [
+      {
+        "name": "DataTable",
+        "why": "Its rows hold no button."
+      },
+      {
+        "name": "patterns/agent-task-view",
+        "why": "The rows are no tasks of an agent."
+      }
+    ]
+  }
+]

@@ -54,8 +54,10 @@ The facts of a component live in its npm package, because each app can have anot
 - **The theme:** 2 imports are right only when each one is in the start file of a different `index.html`.
 - **A `return` is a page of its own:** `RK-05` and `RK-07` count in 1 `return`, and 2 branches of a condition do not add up.
 - **A state with no `onChange`:** `RK-13` reports it only for a name of `useState` in the same file. A value from a prop or a fixed value can be right.
-- **A quoted place:** `RK-14` finds `{word}` when the file has a variable with that name. A place that the facts of the prop name is right.
+- **A quoted place:** `RK-14` finds `{word}` when the file has a variable with that name. A place that the facts of the component name before the example is right, such as `{page}` of the Pager.
 - **Plain HTML that is not a finding:** a `ul` or an `ol`, because it can hold links or cards. A `fieldset`, because an Option needs one. A `button` with `hidden`, because Enter sends a form of 2 or more text fields only when the form has a submit button.
+- **Parts of 1 component:** `RK-01` gives 1 finding for a `tablist` and none for its tabs. A `kbd` that holds more `kbd` elements also gives 1 finding. If the facts have no Tabs, a `button` with the role `tab` gets the Button.
+- **A removed prop:** the facts give it the type `Removed`, with no code marks. `catalog.py` keeps it in `removed` and not in `props`, so no rule reads it as a valid prop. `RK-08` gives the text of the last column, which names the replacement. `RK-12` and `RK-13` then give no second finding, and `RK-13` offers no removed prop.
 - **The fixture facts:** `make facts` copies them from the built `packages/react`. Do not change them by hand.
 - **Examples of the facts:** `audit` gives no finding for the example of each component and each pattern. A test runs all of them.
 - **Browser proof:** on 2026-12-27, a page in Chromium gave each result behind `RK-08` and `RK-10` to `RK-14`, with React 19.3.1. The packages came from a local build of version 0.5.0. On 2026-12-28, a page with version 0.6.0 from npm gave each result behind the FilterBar part of `RK-11`.

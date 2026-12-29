@@ -4,12 +4,7 @@ import Orders from './pages/Orders.tsx';
 export default function App() {
   return (
     <>
-      <ModeSwitch
-        dark="Dark"
-        light="Light"
-        toDark="Switch to dark mode"
-        toLight="Switch to light mode"
-      />
+      <ModeSwitch label="Dark mode" />
       <main>
         <Orders />
       </main>

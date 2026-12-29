@@ -19,7 +19,7 @@ Bottom line: the command finds the first table. You answer the second table with
 | `RK-05` | A heading level that skips, or a second `h1` | A screen reader user gets a wrong outline |
 | `RK-06` | A field with no label, or an image with no `alt` | A screen reader user does not know the field |
 | `RK-07` | A second `seal` in 1 view, with its parts | The user does not see the main action |
-| `RK-08` | A prop, a value or a component that the installed version does not know | An empty page, or a prop with no effect |
+| `RK-08` | A prop, a value or a component that the installed version does not know. For a removed prop, the finding names the replacement | An empty page, or a prop with no effect |
 | `RK-09` | An import of an `@odere-pro` package that `package.json` does not name | A build that stops on a different machine |
 | `RK-10` | A grid that grows with a table inside one of its items | A page that scrolls sideways on a phone |
 | `RK-11` | A FilterBar whose `table`, `list` or `searchField` is the `id` of no element in the app. Also a FilterBar with no target, or with 2 | A filter that does not show or a search that does nothing, with no error. With no target or 2, the page stops |

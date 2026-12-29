@@ -43,7 +43,7 @@ def lost_content(file: File, facts: Catalog) -> Iterator[Finding]:
             message = f"has content between its tags, and {name} does not show it: it knows {_names(known.slots)}"
             yield at("RK-12", file, tag.offset, f"<{tag.name}> {message}")
         for item in tag.attributes:
-            if item.markup and item.name not in known.content and not item.name.startswith("on"):
+            if item.markup and item.name not in known.listed and not item.name.startswith("on"):
                 message = f"{name} has no prop {item.name}, so its content is lost: it knows {_names(known.slots)}"
                 yield at("RK-12", file, tag.offset, message)
 
@@ -64,7 +64,7 @@ def silent_listeners(file: File, facts: Catalog) -> Iterator[Finding]:
             continue
         for item in tag.attributes:
             wanted = _listener(item.name, known) if item.name.startswith("on") else item.name
-            if wanted != item.name and item.name not in (known.content if known else ()):
+            if wanted != item.name and item.name not in (known.listed if known else ()):
                 yield at("RK-13", file, tag.offset, f"<{tag.name}> has {item.name}, and it never runs: write {wanted}")
 
 
@@ -97,7 +97,7 @@ def _text_place(file: File, known: Component, item: Attribute) -> str:
     prop = known.props.get(item.name)
     if prop is None or item.kind != TEXT:
         return ""
-    words = (word for word in PLACE.findall(item.value) if f"{{{word}}}" not in prop.help)
+    words = (word for word in PLACE.findall(item.value) if word not in known.places)
     return next((word for word in words if _written(file, word)), "")
 
 

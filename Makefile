@@ -8,7 +8,7 @@ COV_MIN ?= 85
 COV_FILE_MIN ?= 80
 TEST_WORKERS ?= 4
 
-.PHONY: help setup kit fmt lint type test coverage-files lint-kit lint-sources skills-lint skill-new skill-standard pii-scan secrets validate check facts facts-astro facts-react facts-svelte evals tag
+.PHONY: help setup kit fmt lint type test coverage-files lint-kit lint-sources skills-lint skill-new skill-standard pii-scan secrets validate check facts facts-astro facts-react facts-svelte evals picks tag
 
 help: ## List targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-14s %s\n", $$1, $$2}'
@@ -112,6 +112,21 @@ evals: kit ## Opt-in, uses tokens: make evals PLUGIN=astro-kit|react-kit|svelte-
 	  --max-cost-usd $(MAX_USD) --no-publish --trust-plugin $(if $(CASE),--case $(CASE)) \
 	  $(if $(SCAFFOLD),--scaffold --allow-tools Bash Edit Write) \
 	  --output-dir out/evals/$(PLUGIN) --json out/evals/$(PLUGIN)/result.json
+
+PICK_MODEL ?= claude-sonnet-5-6
+PICK_JOBS ?= 4
+PICK_OUT ?= out/picks/$(PLUGIN)
+PICK_USD ?= 10
+
+picks: kit ## Opt-in, uses tokens: which component the skills pick for the cases of the facts: make picks PLUGIN=astro-kit|react-kit|svelte-kit [RUNS=1] [CASE=<glob>] [PICK_OUT=<folder>]
+	@mkdir -p $(PICK_OUT)
+	@rm -f $(PICK_OUT)/result.json $(PICK_OUT)/picks.json
+	@$(KIT) devkit_lints.eval_copy plugins/$(PLUGIN) out/pick-plugins/$(PLUGIN) > /dev/null
+	@$(UV) python scripts/pick_evals.py write plugins/$(PLUGIN) out/pick-plugins/$(PLUGIN)
+	-@claude plugin eval ./out/pick-plugins/$(PLUGIN) --tag pick --runs $(RUNS) --ablation none --concurrency $(PICK_JOBS) \
+	  --model $(PICK_MODEL) --max-cost-usd $(PICK_USD) --no-publish --trust-plugin --keep-temp $(if $(CASE),--case $(CASE)) \
+	  --scaffold --allow-tools Bash --output-dir $(PICK_OUT) --json $(PICK_OUT)/result.json
+	@$(UV) python scripts/pick_evals.py report plugins/$(PLUGIN) $(PICK_OUT)/result.json
 
 tag: ## Tag each plugin at its manifest version, as <plugin>--v<version>
 	@for p in plugins/*/; do n=$$(basename $$p); \

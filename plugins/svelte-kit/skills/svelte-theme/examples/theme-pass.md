@@ -18,6 +18,18 @@ need | system dark | system light | data-mode dark | data-mode light | pair
  4.5 |        5.54 |         6.08 |           5.54 |            6.08 | muted on page
  4.5 |        5.09 |         5.61 |           5.09 |            5.61 | muted on surface
  4.5 |        5.83 |         5.61 |           5.83 |            5.61 | muted on side
+ 4.5 |       10.17 |        11.06 |          10.17 |           11.06 | code option on page
+ 4.5 |        9.35 |        10.20 |           9.35 |           10.20 | code option on surface
+ 4.5 |       10.71 |        10.20 |          10.71 |           10.20 | code option on side
+ 4.5 |       11.07 |        11.06 |          11.07 |           11.06 | code name on page
+ 4.5 |       10.18 |        10.20 |          10.18 |           10.20 | code name on surface
+ 4.5 |       11.66 |        10.20 |          11.66 |           10.20 | code name on side
+ 4.5 |        6.36 |         5.14 |           6.36 |            5.14 | code string on page
+ 4.5 |        5.85 |         4.74 |           5.85 |            4.74 | code string on surface
+ 4.5 |        6.70 |         4.74 |           6.70 |            4.74 | code string on side
+ 4.5 |        5.54 |         6.08 |           5.54 |            6.08 | code comment on page
+ 4.5 |        5.09 |         5.61 |           5.09 |            5.61 | code comment on surface
+ 4.5 |        5.83 |         5.61 |           5.83 |            5.61 | code comment on side
  4.5 |        6.35 |         7.46 |           6.35 |            7.46 | on-seal on seal
  4.5 |       13.78 |        15.25 |          13.78 |           15.25 | text on the quiet fill on page
  4.5 |       12.45 |        14.09 |          12.45 |           14.09 | text on the quiet fill on surface
@@ -43,7 +55,7 @@ need | system dark | system light | data-mode dark | data-mode light | pair
    3 |        4.13 |         3.00 |           4.13 |            3.00 | chart context on surface
    3 |        4.25 |         3.00 |           4.25 |            3.00 | chart context on side
    3 |        7.05 |         9.56 |           7.05 |            9.56 | filled part on track
-theme: 31 pairs in 4 states, 0 findings
+theme: 43 pairs in 4 states, 0 findings
 ```
 
 Exit code: 0.

@@ -18,6 +18,18 @@ need | system dark | system light | data-mode dark | data-mode light | pair
  4.5 |           ? |            ? |              ? |               ? | muted on page
  4.5 |           ? |            ? |              ? |               ? | muted on surface
  4.5 |           ? |            ? |              ? |               ? | muted on side
+ 4.5 |       10.17 |        11.06 |          10.17 |           11.06 | code option on page
+ 4.5 |        9.35 |        10.20 |           9.35 |           10.20 | code option on surface
+ 4.5 |       10.71 |        10.20 |          10.71 |           10.20 | code option on side
+ 4.5 |       11.07 |        11.06 |          11.07 |           11.06 | code name on page
+ 4.5 |       10.18 |        10.20 |          10.18 |           10.20 | code name on surface
+ 4.5 |       11.66 |        10.20 |          11.66 |           10.20 | code name on side
+ 4.5 |        6.36 |         5.14 |           6.36 |            5.14 | code string on page
+ 4.5 |        5.85 |         4.74 |           5.85 |            4.74 | code string on surface
+ 4.5 |        6.70 |         4.74 |           6.70 |            4.74 | code string on side
+ 4.5 |        5.54 |         6.08 |           5.54 |            6.08 | code comment on page
+ 4.5 |        5.09 |         5.61 |           5.09 |            5.61 | code comment on surface
+ 4.5 |        5.83 |         5.61 |           5.83 |            5.61 | code comment on side
  4.5 |        4.37 |         4.37 |           4.37 |            8.02 | on-seal on seal
  4.5 |       13.78 |        15.25 |          13.78 |           15.25 | text on the quiet fill on page
  4.5 |       12.45 |        14.09 |          12.45 |           14.09 | text on the quiet fill on surface
@@ -47,7 +59,7 @@ TH-01 src/styles/theme.css:3, src/styles/theme.css:2 on-seal on seal is 4.37 and
 TH-02 src/styles/theme.css:4 cannot read the value `lab(70% 0 0)` of --ui-color-muted, so there is no ratio for edge of a swatch on the done wash, edge of a swatch on the error wash, lead on mesh-spot, muted icon on the quiet fill on surface, muted on page, muted on side, muted on surface
 TH-04 src/styles/theme.css:5 --ui-color-acent is not a variable of the installed theme
 TH-05 --ui-color-seal has 2 values for the light mode: #7a5cff in system light; #4b2bd6 in data-mode light, data-mode light with the system in dark
-theme: 31 pairs in 4 states, 4 findings
+theme: 43 pairs in 4 states, 4 findings
 ```
 
 Exit code: 1.
