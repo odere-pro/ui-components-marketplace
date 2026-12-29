@@ -8,9 +8,9 @@
     "start": "node dist/server/server.js"
   },
   "dependencies": {
-    "@odere-pro/ui-components-kit-core": "0.6.0",
-    "@odere-pro/ui-components-kit-css": "0.6.0",
-    "@odere-pro/ui-components-kit-react": "0.6.0",
+    "@odere-pro/ui-components-kit-core": "1.0.0",
+    "@odere-pro/ui-components-kit-css": "1.0.0",
+    "@odere-pro/ui-components-kit-react": "1.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

@@ -9,7 +9,7 @@ timestamp: 2026-12-25T13:30:00Z
 An app with 3 faults. A test runs this command from the plugin folder and compares the output with this page.
 
 ```text
-packages: core 0.6.0, css 0.6.0, icons 0.6.0, markdown 0.6.0, svelte 0.6.0, tokens 0.6.0
+packages: core 1.0.0, css 1.0.0, icons 1.0.0, markdown 1.0.0, svelte 1.0.0, tokens 1.0.0
 framework: svelte 5.63.0, kit 3.7.0
 mismatch: none
 facts: ../node_modules/@odere-pro/ui-components-kit-svelte/dist/facts/index.md

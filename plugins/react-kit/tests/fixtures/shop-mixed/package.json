@@ -8,10 +8,10 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@odere-pro/ui-components-kit-core": "0.6.0",
-    "@odere-pro/ui-components-kit-css": "0.7.0",
-    "@odere-pro/ui-components-kit-icons": "0.6.0",
-    "@odere-pro/ui-components-kit-react": "0.6.0",
+    "@odere-pro/ui-components-kit-core": "1.0.0",
+    "@odere-pro/ui-components-kit-css": "1.1.0",
+    "@odere-pro/ui-components-kit-icons": "1.0.0",
+    "@odere-pro/ui-components-kit-react": "1.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

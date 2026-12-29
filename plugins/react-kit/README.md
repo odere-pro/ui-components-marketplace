@@ -14,7 +14,7 @@ This section is the only place that names the needed versions. Change it here af
 
 - **React:** 19, for `react` and for `react-dom`. The facts of the library are the source.
 - **The packages:** `@odere-pro/ui-components-kit-react` and `@odere-pro/ui-components-kit-css`. Use version 0.6.0 or newer. It is the first version of the React package.
-- **The facts of the tests:** version 0.6.0, from the package on npm.
+- **The facts of the tests:** version 1.0.0, from the package on npm.
 - **Python:** 3.11 or newer, and no Python package. The `python3` of macOS is 3.9, so install a newer one.
 
 ## Install
