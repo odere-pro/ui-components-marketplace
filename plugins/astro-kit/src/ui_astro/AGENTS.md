@@ -1,12 +1,12 @@
 ---
-description: "Checks of an Astro app that uses the @odere-pro components: the commands facts, audit, theme and docs."
+description: "Checks of an Astro app that uses the @odere-pro components: the commands facts, audit and theme."
 tags: [agents, ui_astro]
 timestamp: 2026-12-23T12:00:00Z
 ---
 
 # ui_astro
 
-**Bottom line:** This package has 4 commands: `facts`, `audit`, `theme` and `docs`. Each one reads files only, prints plain text and exits 0 on pass, 1 on a finding and 2 on bad input.
+**Bottom line:** This package has 3 commands: `facts`, `audit` and `theme`. Each one reads files only, prints plain text and exits 0 on pass, 1 on a finding and 2 on bad input.
 
 ## Why
 
@@ -40,20 +40,10 @@ The facts of a component live in its npm package, because each app can have anot
 | `rules_page.py` | `second_marks`: the rules `AK-05` and `AK-07` for a page together with its layout and its parts. It follows each local import that the page uses as a tag. A tag in a branch or in the content of a `slot` does not count. A second mark in the same file is the work of `rules_markup.py` |
 | `rules_package.py` | The rule `AK-09`: an import of a package that the nearest `package.json` does not name |
 | `audit.py` | The command `audit` |
-| `docs.py` | The command `docs`: `sources` lists the sources of facts of a project, and `check` checks a built docs site |
-| `docs_sources.py` | `sources`: the tasks, the commands, the API schema, the results, the tests and the documents, each with its count |
-| `docs_site.py` | `load`: the built pages as nodes with their attributes, text and line |
-| `docs_rules.py` | The checks `LD-1`, `LD-16`, `LD-18` and `LD-33` for 1 page, and `LD-33` for the styles |
-| `docs_links.py` | The checks `LD-29` for the links and `LD-34` for the size of the scripts |
-| `docs_facts.py` | The checks `LD-28` against `results.json` and `LD-30` against the commit in `.git` |
 
-- **Requirements:** `AS-01` facts, `AS-02` audit, `AS-03` theme, `AS-04` text readers, `AS-05` colours, `AS-06` cascade, `AS-10` the examples of the skills, `AS-11` docs.
+- **Requirements:** `AS-01` facts, `AS-02` audit, `AS-03` theme, `AS-04` text readers, `AS-05` colours, `AS-06` cascade, `AS-10` the examples of the skills.
 - **Twin modules:** 14 modules are the same as in the Svelte and React plugins, except for the names. The list `TWINS` in `tests/test_marketplace.py` names them, and a test compares them. A second test compares the tables of `rules_markup.py` for plain HTML. Change all 3 copies in 1 change.
 - **No facts:** the commands `audit` and `facts` exit 1. Nothing was checked, so it is not a pass.
-- **Not checked:** `docs check` names `LD-28` with no `--data` and `LD-30` with no `--root`. If the option is given and the check cannot run, the exit code is 1.
-- **Results:** `LD-28` reads the value next to the name: the first `dd`, the cells of the same row or the next element. It accepts a rounded number, a share as a percentage and a separator in the thousands.
-- **Paths:** `LD-29` compares the case of each letter, because GitHub Pages does. A file system on macOS does not.
-- **Size of the scripts:** `LD-34` follows the static imports and the scripts of an `astro-island`. It does not count a script that `import()` loads later.
 - **Not read:** a `<style lang="scss">` block gets a line `not read` and exit 1.
 - **Not known is not a pass:** `theme` prints `?` for a ratio that it cannot compute, and a finding with the reason.
 - **Sizes:** `TH-03` is only for a colour that a mode sets or a pair reads. A size on 1 part of the page, such as `--ui-width-text`, changes no ratio.

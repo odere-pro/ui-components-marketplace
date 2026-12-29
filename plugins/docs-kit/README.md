@@ -1,12 +1,12 @@
 ---
-description: "The guide to the plugin docs-kit: skills to make, check and publish a live docs site with the @odere-pro components."
+description: "The guide to the plugin docs-kit: skills and commands to make, check and publish a live docs site with the @odere-pro components."
 tags: [readme, docs-kit]
 timestamp: 2026-12-29T22:27:02Z
 ---
 
 # docs-kit
 
-Bottom line: docs-kit gives an agent the method to make a live docs site for any repository, to check it and to publish it. This version holds the plugin only. The skills and the commands come with the next changes.
+Bottom line: docs-kit gives an agent the method to make a live docs site for any repository, to check it and to publish it. Each fact of the site comes from the code of the project.
 
 ## Install
 
@@ -17,6 +17,34 @@ claude plugin install docs-kit@ui-components-marketplace --scope project
 
 The install also brings `design-principles` and `astro-kit`, because Astro is the default library of a site.
 
+The commands need Python 3.11 or newer and no package. The `python3` of macOS is 3.9, so install a newer one.
+
+## Skills
+
+| Skill | Use it to |
+|---|---|
+| [`live-docs`](skills/live-docs/README.md) | Make or check a docs site that takes each fact from the code of a project |
+
+Ask in your own words. The request starts the skill.
+
+## Commands
+
+| Command | What it gives |
+|---|---|
+| `python3 -m ui_docs sources --root <project>` | Each source of facts for a docs site, with its count |
+| `python3 -m ui_docs check --site <dist>` | Each fault of a built docs site with a code, a page and a line |
+
+Run each one with `PYTHONPATH=<plugin>/src`. They read files only. They open no network. Exit code 0 is a pass, 1 is a finding and 2 is bad input.
+
+## Where the facts come from
+
+A skill holds no list of props. It reads the facts of the library package that the app has, such as `node_modules/@odere-pro/ui-components-kit-astro/dist/facts/`.
+
+## Evals
+
+The cases are in `evals/`. [docs/docs-evals.md](docs/docs-evals.md) holds the results of each version.
+
 ## Limits
 
 - The plugin holds the name of each component, and no prop. A skill reads each prop from the facts of the installed packages.
+- The skill needs version 1.0.0 or newer of the packages.

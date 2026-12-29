@@ -118,6 +118,18 @@ def test_the_twin_modules_of_the_libraries_are_equal(name: str, plugin: str) -> 
     assert _shape(_module("astro-kit", name)) == _shape(_module(plugin, name))
 
 
+def _facts(plugin: str, library: str) -> dict[str, bytes]:
+    name = f"ui-components-kit-{library.removesuffix('-kit')}"
+    folder = ROOT / "plugins" / plugin / "tests" / "fixtures" / "node_modules" / "@odere-pro" / name
+    return {path.relative_to(folder).as_posix(): path.read_bytes() for path in folder.rglob("*") if path.is_file()}
+
+
+@pytest.mark.parametrize("library", LIBRARIES)
+def test_the_docs_plugin_has_the_same_facts_as_the_plugin_of_the_library(library: str) -> None:
+    assert len(_facts(library, library)) > 50
+    assert _facts(DOCS, library) == _facts(library, library)
+
+
 TABLES = ("PLAIN", "INPUTS", "ROLES", "NAVS", "PARTS", "NATIVE")
 
 

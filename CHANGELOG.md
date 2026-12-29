@@ -13,6 +13,11 @@ This file lists the changes of each plugin release. The owner sets the tags.
 ### docs-kit 0.1.0: the plugin
 
 - The new plugin `docs-kit` is the home of the skills for a live docs site in each library ([ADR 0005](docs/adr/0005-a-plugin-for-live-docs-in-each-library.md)). It needs `design-principles` and `astro-kit`.
+- The skill `astro-docs` of `astro-kit` is here now, with the name `live-docs`. Its commands are `python3 -m ui_docs sources` and `python3 -m ui_docs check`.
+
+### astro-kit 1.0.5: the docs skill leaves
+
+- The skill `astro-docs` and the command `docs` are in the plugin `docs-kit` now. Install `docs-kit` to make a live docs site.
 
 ### astro-kit 1.0.4: the proof with version 1.0.0 from npm
 

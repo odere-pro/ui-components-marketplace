@@ -35,7 +35,7 @@ select = ["E", "F", "I", "B", "UP", "SIM", "S", "RUF", "C901", "BLE001"]
 max-complexity = 10
 
 [tool.ruff.lint.isort]
-known-first-party = ["check_sources", "devkit_storybook", "pick_evals", "ui_astro", "ui_principles", "ui_react", "ui_svelte"]
+known-first-party = ["check_sources", "devkit_storybook", "pick_evals", "ui_astro", "ui_docs", "ui_principles", "ui_react", "ui_svelte"]
 
 [tool.ruff.lint.per-file-ignores]
 "**/test_*.py" = ["S101", "S105", "S106", "S603", "S607"]
@@ -49,7 +49,7 @@ strict = true
 python_version = "3.12"
 files = ["plugins", "scripts", "tests"]
 explicit_package_bases = true
-mypy_path = ["scripts", "plugins/astro-kit/src", "plugins/design-principles/src", "plugins/react-kit/src", "plugins/storybook-kit/src", "plugins/svelte-kit/src"]
+mypy_path = ["scripts", "plugins/astro-kit/src", "plugins/design-principles/src", "plugins/docs-kit/src", "plugins/react-kit/src", "plugins/storybook-kit/src", "plugins/svelte-kit/src"]
 exclude = ["/evals/", "/fixtures/"]
 
 [tool.pytest.ini_options]
@@ -57,7 +57,7 @@ testpaths = ["plugins", "tests"]
 norecursedirs = [".*", "build", "dist", "node_modules", "__pycache__", "evals", "fixtures"]
 python_files = ["test_*.py"]
 addopts = "--strict-markers -p no:cacheprovider --import-mode=importlib"
-pythonpath = ["scripts", "plugins/astro-kit/src", "plugins/design-principles/src", "plugins/react-kit/src", "plugins/storybook-kit/src", "plugins/svelte-kit/src"]
+pythonpath = ["scripts", "plugins/astro-kit/src", "plugins/design-principles/src", "plugins/docs-kit/src", "plugins/react-kit/src", "plugins/storybook-kit/src", "plugins/svelte-kit/src"]
 markers = ["req(id): the requirement id this test verifies"]
 
 [tool.coverage.run]
