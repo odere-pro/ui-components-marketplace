@@ -2,7 +2,7 @@
 SHELL := /bin/bash
 UV := uv run
 DEVKIT ?= $(CURDIR)/../agentic-dev-kit
-PLUGIN_SRC := $(CURDIR)/plugins/astro-kit/src:$(CURDIR)/plugins/design-principles/src:$(CURDIR)/plugins/react-kit/src:$(CURDIR)/plugins/storybook-kit/src:$(CURDIR)/plugins/svelte-kit/src
+PLUGIN_SRC := $(CURDIR)/plugins/astro-kit/src:$(CURDIR)/plugins/design-principles/src:$(CURDIR)/plugins/docs-kit/src:$(CURDIR)/plugins/react-kit/src:$(CURDIR)/plugins/storybook-kit/src:$(CURDIR)/plugins/svelte-kit/src
 KIT := PYTHONPATH=$(PLUGIN_SRC):$(DEVKIT)/plugins/house-rules/src:$(DEVKIT)/plugins/pii-guard/src $(UV) python -m
 COV_MIN ?= 85
 COV_FILE_MIN ?= 80
@@ -103,7 +103,7 @@ TAG ?= trigger
 RUNS ?= 1
 MAX_USD ?= 5
 
-evals: kit ## Opt-in, uses tokens: make evals PLUGIN=astro-kit|design-principles|react-kit|storybook-kit|svelte-kit|joined [TAG=trigger] [RUNS=1] [CASE=<glob>] [SCAFFOLD=1]
+evals: kit ## Opt-in, uses tokens: make evals PLUGIN=astro-kit|design-principles|docs-kit|react-kit|storybook-kit|svelte-kit|joined [TAG=trigger] [RUNS=1] [CASE=<glob>] [SCAFFOLD=1]
 	@mkdir -p out/evals/$(PLUGIN)
 	@for folder in plugins/*/; do name=$$(basename $$folder); \
 	  $(KIT) devkit_lints.eval_copy plugins/$$name out/eval-plugins/$$name > /dev/null || exit 2; done

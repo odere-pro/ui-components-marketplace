@@ -10,6 +10,10 @@ This file lists the changes of each plugin release. The owner sets the tags.
 
 ## Not released
 
+### docs-kit 0.1.0: the plugin
+
+- The new plugin `docs-kit` is the home of the skills for a live docs site in each library ([ADR 0005](docs/adr/0005-a-plugin-for-live-docs-in-each-library.md)). It needs `design-principles` and `astro-kit`.
+
 ### astro-kit 1.0.4: the proof with version 1.0.0 from npm
 
 - No skill and no command changes. `shop-clean` passes the type check, the build and its page tests with the packages from npm.
