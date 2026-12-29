@@ -222,7 +222,7 @@ def test_the_value_of_a_result_stands_next_to_its_name(body: str, hits: int, bar
     assert _found(root, capsys, "--data", str(root / "web/src/data")) == ["LD-28"] * hits
 
 
-@pytest.mark.parametrize("text", [None, "{", '{"a": 1}', "[]"])
+@pytest.mark.parametrize("text", [None, "{", '{"a": 1}', "[]", '[{"name": "Totals", "value": NaN}]'])
 def test_a_data_folder_with_no_readable_results_is_not_a_pass(text: str | None, bare: Write, capsys: Capture) -> None:
     files = {} if text is None else {"web/src/data/results.json": text}
     root = bare({HOME: _page(""), "web/src/data/other.json": "{}", **files})

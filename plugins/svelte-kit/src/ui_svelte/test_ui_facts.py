@@ -272,3 +272,10 @@ def test_a_large_file_that_the_app_serves_is_not_read(tmp_path: Path) -> None:
     (tmp_path / "public/a.js").write_text("a", encoding="utf-8")
     (tmp_path / "public/b.js").write_text("b" * (MAX_BYTES + 1), encoding="utf-8")
     assert served(tmp_path) == "a"
+
+
+def test_a_folder_and_a_lost_link_with_the_name_of_a_script_are_not_read(tmp_path: Path) -> None:
+    (tmp_path / "public/chart.js").mkdir(parents=True)
+    (tmp_path / "public/lost.js").symlink_to(tmp_path / "nothing.js")
+    (tmp_path / "public/mode.js").write_text("a", encoding="utf-8")
+    assert served(tmp_path) == "a"

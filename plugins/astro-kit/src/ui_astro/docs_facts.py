@@ -20,8 +20,12 @@ class NotChecked(ValueError):
     pass
 
 
+def _refuse(name: str) -> None:
+    raise ValueError(name)
+
+
 def rows(text: str) -> list[dict[str, object]]:
-    data = json.loads(text)
+    data = json.loads(text, parse_constant=_refuse)
     lists = [data] if isinstance(data, list) else list(data.values()) if isinstance(data, dict) else []
     for found in lists:
         if isinstance(found, list) and found and all(isinstance(row, dict) and "name" in row for row in found):
