@@ -46,7 +46,13 @@ graders:
     target:
       source: 'file'
       path: 'src/App.tsx'
-    pattern: '<ModeSwitch\b'
+    pattern: '<ModeSwitch\b[^>]*\blabel='
+  - name: 'switch-has-no-old-prop'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/App.tsx'
+    pattern: '^(?![\s\S]*<ModeSwitch\b[^>]*\b(?:dark|light|toDark|toLight)=)'
   - name: 'no-fixed-mode'
     type: 'regex'
     target:

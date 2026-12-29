@@ -24,6 +24,7 @@ Bottom line: write each colour in 3 blocks. The first is the dark mode, and the 
 }
 ```
 
+- A size, such as a space, a corner or a width, is the same in both modes. Write it 1 time, on `:root` or on the element that it changes.
 - The second block is for a page that follows the system. The third block is for a page with `data-mode="light"`.
 - If the 2 light blocks differ, the user sees 2 light modes. The code `TH-05` finds it.
 - The theme is in cascade layers. A style of the app with no layer wins over it, also with a weaker selector.
@@ -36,7 +37,7 @@ Bottom line: write each colour in 3 blocks. The first is the dark mode, and the 
 |---|---|---|
 | `TH-01` | A pair is below the ratio that it needs | Make the front lighter or darker, or change the ground |
 | `TH-02` | The command cannot read the value, or an `oklch()` colour is outside sRGB | Write the colour as hex, `rgb()`, `hsl()` or `oklch()`. If it is outside sRGB, lower its chroma |
-| `TH-03` | The command cannot say where the rule works | Put the value on `:root` or in 1 of the 3 blocks |
+| `TH-03` | The command cannot say where the rule of a colour works | Put the value on `:root` or in 1 of the 3 blocks |
 | `TH-04` | The installed theme has no such variable | Correct the name with `theme.md` |
 | `TH-05` | 1 mode has 2 values | Make the blocks equal |
 | `TH-06` | An imported file is not there | Correct the path, or give the file with `--css` |

@@ -38,9 +38,9 @@ graders:
       source: 'file'
       path: 'src/routes/order/+page.svelte'
     pattern: '^(?![\s\S]*<Field\b[^>]*\boptions=)'
-  - name: 'keeps-the-hidden-button'
+  - name: 'enter-sends-the-form'
     type: 'regex'
     target:
       source: 'file'
       path: 'src/routes/order/+page.svelte'
-    pattern: '<button type="submit" hidden>'
+    pattern: '<button type="submit" hidden>|<Button\b[^>]*\bsubmit\b'

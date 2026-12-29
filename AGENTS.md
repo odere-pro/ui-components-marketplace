@@ -42,6 +42,8 @@ The shape of each plugin follows `odere-pro/agentic-dev-kit`.
 
 - `make setup`: install the test tools with uv.
 - `make check`: the gate before every commit. CI runs it on each pull request and on `main`. It needs a clone of `odere-pro/agentic-dev-kit` next to this repo, or `DEVKIT=<path>`, because its lints check the plugins too.
+- `make fmt`: format the Python code and apply the safe fixes of the lint.
+- `make test`: run the tests with the coverage limit. `make check` runs them too.
 - `make skill-new SPEC=<file>`: make a skill at the skill standard.
 - `make skill-standard`: report each skill that is not at the standard.
 - `make evals PLUGIN=<name>`: run the eval cases with a model. Ask the owner first. `PLUGIN=joined` runs the cases of `tests/evals/`, which load 2 plugins.

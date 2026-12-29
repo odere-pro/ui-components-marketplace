@@ -38,6 +38,10 @@ class Tag:
     def get(self, name: str) -> Attribute | None:
         return next((item for item in self.attributes if item.name == name), None)
 
+    def given(self, name: str) -> bool:
+        item = self.get(name)
+        return item is not None and not (item.kind == CODE and item.value == "false")
+
     @property
     def spread(self) -> bool:
         return any(item.kind == SPREAD for item in self.attributes)

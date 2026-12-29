@@ -32,6 +32,7 @@ PYTHONPATH=src python3 -m ui_svelte.audit --root tests/fixtures/shop-clean
 
 - `svelte-compose-trigger`
 - `svelte-compose-behaviour`
+- `svelte-compose-document`
 - `svelte-compose-plan` in `tests/evals/` of the repo, with `design-principles`
 - `svelte-compose-no-trigger`
 

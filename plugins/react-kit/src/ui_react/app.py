@@ -16,7 +16,8 @@ SCRIPTS = (".ts", ".js", ".mts", ".mjs")
 STYLES = (".css",)
 DOCUMENT = "index.html"
 RAW_HTML = "dangerouslySetInnerHTML"
-PRE_PAINT = re.compile(r"\bprePaint\b")
+PRE_PAINT = re.compile(r"(?<!sideColumns\.)\bprePaint\b")
+SIDE_PAINT = re.compile(r"\bsideColumns\.prePaint\b")
 SETS_MODE = re.compile(r"dataset\.mode|data-mode")
 WRITES_PAGE = re.compile(r"\btransformIndexHtml\b|<script\b")
 SERVER = "react-dom/server"
@@ -86,6 +87,10 @@ class File:
         if any(tag.name == "script" and tag.get(RAW_HTML) for tag in self.page.tags):
             return bool(PRE_PAINT.search(self.code) or SETS_MODE.search(self.code))
         return bool(WRITES_PAGE.search(self.code) and PRE_PAINT.search(self.code))
+
+    @property
+    def side_paint(self) -> bool:
+        return SIDE_PAINT.search(self.code) is not None
 
 
 def _own(path: str) -> bool:

@@ -198,6 +198,49 @@ def test_the_mode_of_a_page_with_a_switch(
     assert all(part in finding for part, finding in zip(wanted, findings, strict=True))
 
 
+SIDES = '<Frame leftLabel="a" sideControls>x</Frame>'
+FRAME = "import Frame from '@odere-pro/ui-components-kit-astro/Frame.astro';"
+SIDE_PAINT = PRE_PAINT.replace("mode.", "sideColumns.")
+NO_SIDES = "no file has the script sideColumns.prePaint"
+
+
+@pytest.mark.parametrize(
+    ("head", "wanted"),
+    [
+        (PRE_PAINT + SIDE_PAINT, []),
+        (SIDE_PAINT, ["no pre-paint script"]),
+        (PRE_PAINT, [NO_SIDES]),
+        (f"{PRE_PAINT}<!-- sideColumns.prePaint -->", [NO_SIDES]),
+    ],
+)
+def test_the_mode_and_the_side_columns_each_need_their_script(
+    app: Write, capsys: Capture, head: str, wanted: list[str]
+) -> None:
+    page = _page(f"{SWITCH}\n{FRAME}", body=f"<ModeSwitch />{SIDES}", head=head)
+    code, _, findings = _run(app({"a.astro": page}), capsys)
+    assert (code, len(findings)) == (len(wanted), len(wanted))
+    assert all(part in finding for part, finding in zip(wanted, findings, strict=True))
+
+
+@pytest.mark.parametrize(
+    ("files", "wanted"),
+    [
+        ({"a.astro": _page(FRAME, body=SIDES)}, ["a.astro:5 has sideControls"]),
+        ({"a.astro": _page(FRAME, body=SIDES), "head.mjs": "write(sideColumns.prePaint);"}, []),
+        ({"a.astro": _page(FRAME, body=SIDES), "head.mjs": "// sideColumns.prePaint"}, [NO_SIDES]),
+        ({"a.astro": _page(f"{FRAME}\nconst early = sideColumns.prePaint;", body=SIDES)}, []),
+        ({"a.astro": _page(FRAME, body=SIDES.replace("sideControls", "sideControls={false}"))}, []),
+        ({"a.astro": _page(FRAME, body='<Frame leftLabel="a" /><Own sideControls />')}, []),
+    ],
+)
+def test_the_side_columns_need_a_script_when_the_user_can_change_them(
+    app: Write, capsys: Capture, files: dict[str, str], wanted: list[str]
+) -> None:
+    _, _, findings = _run(app(files), capsys)
+    assert len(findings) == len(wanted)
+    assert all(part in finding for part, finding in zip(wanted, findings, strict=True))
+
+
 def test_a_folder_that_is_not_there_is_bad_input(tmp_path: Path, capsys: Capture) -> None:
     assert facts.main(["--root", str(tmp_path / "no")]) == 2
     captured = capsys.readouterr()

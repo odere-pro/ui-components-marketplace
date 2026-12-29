@@ -19,6 +19,7 @@ PLAIN = {
     "hr": ("Divider",),
     "details": ("Disclosure",),
     "kbd": ("Kbd",),
+    "meter": ("BarList", "BulletChart"),
 }
 INPUTS = {
     "checkbox": ("Checkbox",),
@@ -26,11 +27,23 @@ INPUTS = {
     "range": ("Slider",),
     "file": ("FileField",),
 }
-ROLES = {"menu": ("Menu",), "combobox": ("Autocomplete",), "slider": ("Slider",), "tablist": ("Tabs",)}
+ROLES = {
+    "menu": ("Menu",),
+    "combobox": ("Autocomplete",),
+    "slider": ("Slider",),
+    "tablist": ("Tabs",),
+    "progressbar": ("ProgressBar",),
+    "dialog": ("Dialog",),
+    "alertdialog": ("Dialog",),
+    "tooltip": ("Tooltip",),
+    "separator": ("Divider",),
+}
+NAVS = {"breadcrumb": ("Breadcrumbs",), "pagination": ("Pager",)}
+FOCUS = ("tabindex", "tabIndex")
 PARTS = {"menuitem": "Menu", "tab": "Tabs"}
 HEADING = re.compile(r"h([1-6])")
 NO_LABEL_NEEDED = frozenset({"hidden", "submit", "button", "reset", "image"})
-NATIVE = frozenset({"disabled", "hidden", "id", "lang", "name", "open", "title", "type", "value"})
+NATIVE = frozenset({"disabled", "hidden", "id", "lang", "name", "open", "size", "title", "type", "value"})
 CONTROLS = frozenset({"input", "select", "textarea"})
 NAMES = ("aria-label", "aria-labelledby", "title")
 IMAGES = frozenset({"img", "Image", "Picture"})
@@ -63,12 +76,30 @@ def _held(tag: Tag, facts: Catalog) -> bool:
     return owner in facts.names if owner else tag.name == "kbd" and "kbd" in tag.parents
 
 
-def _wanted(tag: Tag, facts: Catalog) -> tuple[str, ...]:
+def _by_role(tag: Tag) -> tuple[str, ...] | None:
     role = tag.get("role")
-    if role and role.value in ROLES:
-        return ROLES[role.value]
+    value = role.value if role else ""
+    if value == "separator" and any(tag.get(name) for name in FOCUS):
+        return ()
+    if value == "dialog" and tag.get("popover"):
+        return ("Popover",)
+    return ROLES.get(value)
+
+
+def _nav(tag: Tag) -> tuple[str, ...]:
+    label = tag.get("aria-label")
+    text = label.value.lower() if label and label.kind == TEXT else ""
+    return next((names for word, names in NAVS.items() if word in text), ())
+
+
+def _wanted(tag: Tag, facts: Catalog) -> tuple[str, ...]:
+    by_role = _by_role(tag)
+    if by_role is not None:
+        return by_role
     if _held(tag, facts):
         return ()
+    if tag.name == "nav":
+        return _nav(tag)
     if tag.name == "input":
         return _input(tag, facts)
     if tag.name == "select":
@@ -99,6 +130,8 @@ def _component_level(tag: Tag, facts: Catalog, name: str) -> int | None:
         return None
     if known.writes_h1:
         return 1
+    if "omitTitle" in known.props and tag.given("omitTitle"):
+        return None
     given = tag.get("level")
     if given:
         return int(given.value) if given.value.isdigit() else None

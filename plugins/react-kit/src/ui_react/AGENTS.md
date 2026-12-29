@@ -44,10 +44,11 @@ The facts of a component live in its npm package, because each app can have anot
 | `audit.py` | The command `audit` |
 
 - **Requirements:** `RS-01` facts, `RS-02` audit, `RS-03` theme, `RS-04` text readers, `RS-05` colours, `RS-06` cascade, `RS-07` the rules for React, `RS-10` the examples of the skills.
-- **Twin modules:** 13 modules are the same as in the Astro and Svelte plugins, except for the names. The list `TWINS` in `tests/test_marketplace.py` names them, and a test compares them. Change all 3 copies in 1 change.
+- **Twin modules:** 14 modules are the same as in the Astro and Svelte plugins, except for the names. The list `TWINS` in `tests/test_marketplace.py` names them, and a test compares them. A second test compares the tables of `rules_markup.py` for plain HTML. Change all 3 copies in 1 change.
 - **No facts:** the commands `audit` and `facts` exit 1. Nothing was checked, so it is not a pass.
 - **Not read:** a `.scss`, `.sass`, `.less` or `.styl` file gets a line `not read` and exit 1.
 - **Not known is not a pass:** `theme` prints `?` for a ratio that it cannot compute, and a finding with the reason.
+- **Sizes:** `TH-03` is only for a colour that a mode sets or a pair reads. A size on 1 part of the page, such as `--ui-width-text`, changes no ratio.
 - **Two light modes:** the table of `theme` has 4 columns. `TH-05` compares all 6 states.
 - **The document:** `index.html`, or a component that draws the `html` element.
 - **The script of the mode:** `facts` asks for it only when the app renders on a server. With no server, the ModeSwitch sets the mode itself, and the facts of the library say so.
@@ -56,8 +57,12 @@ The facts of a component live in its npm package, because each app can have anot
 - **A state with no `onChange`:** `RK-13` reports it only for a name of `useState` in the same file. A value from a prop or a fixed value can be right.
 - **A quoted place:** `RK-14` finds `{word}` when the file has a variable with that name. A place that the facts of the component name before the example is right, such as `{page}` of the Pager.
 - **Plain HTML that is not a finding:** a `ul` or an `ol`, because it can hold links or cards. A `fieldset`, because an Option needs one. A `button` with `hidden`, because Enter sends a form of 2 or more text fields only when the form has a submit button.
+- **Roles and navigations:** `ROLES` in `rules_markup.py` names the component for a role. `NAVS` names it for a `nav` whose label has the word "breadcrumb" or "pagination". A `separator` that takes the focus is a control and not a line, so it gives no finding.
 - **Parts of 1 component:** `RK-01` gives 1 finding for a `tablist` and none for its tabs. A `kbd` that holds more `kbd` elements also gives 1 finding. If the facts have no Tabs, a `button` with the role `tab` gets the Button.
+- **Older facts:** a rule offers only a component that the installed facts name. If the Field has the prop `options`, a plain `select` gets the Field.
+- **A prop in lower case:** `RK-08` reports it when a different component has the prop. `NATIVE` in `rules_markup.py` holds the HTML attributes that are always correct.
 - **A removed prop:** the facts give it the type `Removed`, with no code marks. `catalog.py` keeps it in `removed` and not in `props`, so no rule reads it as a valid prop. `RK-08` gives the text of the last column, which names the replacement. `RK-12` and `RK-13` then give no second finding, and `RK-13` offers no removed prop.
+- **Two scripts in the `head`:** `mode.prePaint` and `sideColumns.prePaint` have the same second word. `app.py` tells them apart. `facts` asks for the second one when a component has `sideControls`, and only on a server render.
 - **The fixture facts:** `make facts` copies them from the built `packages/react`. Do not change them by hand.
 - **Examples of the facts:** `audit` gives no finding for the example of each component and each pattern. A test runs all of them.
 - **Browser proof:** on 2026-12-27, a page in Chromium gave each result behind `RK-08` and `RK-10` to `RK-14`, with React 19.3.1. The packages came from a local build of version 0.5.0. On 2026-12-28, a page with version 0.6.0 from npm gave each result behind the FilterBar part of `RK-11`.

@@ -17,7 +17,7 @@ Make a React app ready for the `@odere-pro` components, and prove it with 1 comp
 5. Read `index.md` at the path that `facts` prints. It names the layout components that import the theme for you.
 6. If the app uses no such component, import `@odere-pro/ui-components-kit-css/theme.css` 1 time in the file that starts the app, such as `src/main.tsx`.
 7. Set `lang` on the `html` element to the language of the texts. The element is in `index.html`, or in the component that draws the document on a server.
-8. Pick 1 of the 3 kinds of mode with references/modes.md. If the user must switch the mode, read the facts file of the ModeSwitch and do each item under its heading "Needs".
+8. Pick 1 of the 3 kinds of mode with references/modes.md. If the user must switch the mode, read the facts file of the ModeSwitch and do each item under its heading "Needs". Then read its "Mistakes".
 9. Put 1 component on 1 page. Copy the example from its facts file.
 10. Give the content a margin: use a layout component of step 5. If the app has its own layout, set the `padding` of its `main` with a `--ui-space-` variable.
 11. Run `facts` until it has 0 findings. Then run the type check, such as `tsc --noEmit`, and the build. The build alone does not find a wrong prop.

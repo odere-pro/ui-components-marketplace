@@ -34,7 +34,7 @@ A grid column grows with its widest content. A table inside a `Section` or a `Ca
 - The table then scrolls in its own box, and the page keeps its width.
 - A table that is a direct child of the grid is not affected. Set the column all the same, because a later change can add an element around it.
 - The command `audit` finds this fault with the code `RK-10`, also when the grid is in a CSS file. It does not find a grid of `App.tsx` around a table of the page.
-- Measured at 390 px in Chromium: the page was 460 px wide with no column, 460 px with `1fr`, and 379 px with `minmax(0, 1fr)`.
+- Measured on 2026-12-27 at 390 px in Chromium, with version 0.5.0. The page was 460 px wide with no column, 460 px with `1fr`, and 379 px with `minmax(0, 1fr)`.
 
 ## The columns of a table on a phone
 
@@ -43,4 +43,4 @@ A wide table scrolls in its own box. The page keeps its width, but the user does
 - Put the column that the user decides with, such as the status, directly after the name of the row.
 - Keep the texts of the cells and the buttons short. "24 Dec" needs less width than "24 Dec 2026".
 - Open the page at 390 px. If a column of the main task is not in view, move it to the left.
-- Measured at 390 px in Chromium, with the same table of the other packages of the library. A status in column 3 was in view. A status in column 5 was cut off or not in view.
+- Measured on 2026-12-27 at 390 px in Chromium, with the same table of the other packages of the library. A status in column 3 was in view. A status in column 5 was cut off or not in view.

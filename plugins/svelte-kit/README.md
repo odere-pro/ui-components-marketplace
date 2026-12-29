@@ -56,7 +56,7 @@ A skill holds no list of props. It reads `node_modules/@odere-pro/ui-components-
 
 ## Evals
 
-The cases are in `evals/`. [docs/svelte-evals.md](docs/svelte-evals.md) says what they measure. It also has the results of the first run with a model.
+The cases are in `evals/`. [docs/svelte-evals.md](docs/svelte-evals.md) says what they measure. It also has the results of the runs with a model.
 
 ## Limits
 

@@ -31,12 +31,20 @@ Astro 7.5.2 puts `astro preview` in the background when an agent starts it. The 
 | A dialog | Open it with its button, find the button in `getByRole('dialog')`, and assert the result on the page |
 | A form | Send a wrong value, and assert the message and the value that stays |
 | A file | `setInputFiles` on the control with a small file, then send the form and assert what the server gets |
-| A menu or a panel | Open it with Enter, use the arrow keys, close it with Escape, and assert that the focus is on its button again |
+| A menu | Open it with Enter, use the arrow keys, close it with Escape, and assert that the focus is on its button again |
+| A panel | Open it with Enter, and assert that the focus is on its first field. Escape brings it back to the button |
+| Tabs with panels | `Tab` stops 1 time in the row. The arrow keys, Home and End change the tab. If a tab can close, press Delete |
+| A part that opens in its place | Press Enter on its heading, and assert that the content is visible |
+| The note of a table row | Open it with Enter or Space on the row, and close it with Escape |
+| The pages of a list | Press the next page. Assert the rows, the text of the range and the focus |
+| A field for many entries | Write a text and press Enter. In the empty field, press Backspace 2 times, and assert that the last entry is gone |
+| Cards that the user arranges | Move 1 card with its button, and assert the order and the focus. Then remove it |
 | The keyboard | `Tab` to the control, `toBeFocused`, then `Enter` |
-| Both modes | `test.use({ colorScheme })`, and 1 press on the switch |
+| Both modes | `test.use({ colorScheme })`. Find the switch by its label and press it. Assert `aria-pressed`: it is `true` in the dark mode |
 | The mode stays | Load the page again and compare the background of the `html` element |
 | Accessibility | Run `axe-core` on the page in each mode |
 | Narrow page | At 390 px and 320 px, `scrollWidth` of the document is not more than `clientWidth` |
+| A page with an outline on the right | At 1200 px and at 1280 px, the user sees the outline 1 time. The column shows from 1266 px |
 | Page change | With the `ClientRouter`: go to another page and back, then do the action again |
 
 ## Rules

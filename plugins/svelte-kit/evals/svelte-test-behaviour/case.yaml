@@ -34,7 +34,7 @@ graders:
     target:
       source: 'file'
       path: 'tests/index.spec.ts'
-    pattern: 'colorScheme|Switch to'
+    pattern: 'colorScheme|Dark mode|aria-pressed'
   - name: 'uses-the-keyboard'
     type: 'regex'
     target:

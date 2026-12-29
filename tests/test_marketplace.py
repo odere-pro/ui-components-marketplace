@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import ast
 import json
 import re
 from pathlib import Path
@@ -92,6 +93,20 @@ def _module(plugin: str, name: str) -> str:
 @pytest.mark.parametrize("name", TWINS)
 def test_the_twin_modules_of_the_libraries_are_equal(name: str, plugin: str) -> None:
     assert _shape(_module("astro-kit", name)) == _shape(_module(plugin, name))
+
+
+TABLES = ("PLAIN", "INPUTS", "ROLES", "NAVS", "PARTS", "NATIVE")
+
+
+def _table(plugin: str, name: str) -> str:
+    found = [node for node in ast.parse(_module(plugin, "rules_markup")).body if isinstance(node, ast.Assign)]
+    return next(ast.dump(node.value) for node in found if ast.unparse(node.targets[0]) == name)
+
+
+@pytest.mark.parametrize("plugin", ["react-kit", "svelte-kit"])
+@pytest.mark.parametrize("name", TABLES)
+def test_the_tables_for_plain_html_are_equal_in_the_libraries(name: str, plugin: str) -> None:
+    assert _table("astro-kit", name) == _table(plugin, name)
 
 
 @pytest.mark.parametrize("name", ["design-principles", "storybook-kit"])

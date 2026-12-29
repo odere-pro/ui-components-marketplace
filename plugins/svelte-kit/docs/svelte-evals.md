@@ -10,7 +10,7 @@ Bottom line: the skills do their work. Each of the 17 trigger cases and near cas
 
 ## Version 0.6.2: which component the skills pick
 
-Model: `claude-sonnet-5-6`, on 2026-12-29, with the facts of the next package version from the `main` branch of the component repo. The 170 needs of `cases.json` ran 2 times: before and after the change of `svelte-build`. 1 run answers 10 needs, and it cannot read `cases.json`.
+Model: `claude-sonnet-5-6`, on 2026-12-29, with the facts of version 1.0.0 before its release. The 170 needs of `cases.json` ran 2 times: before and after the change of `svelte-build`. 1 run answers 10 needs, and it cannot read `cases.json`.
 
 | Skill | Before | After |
 |---|---|---|
@@ -26,6 +26,7 @@ The change has no measured gain. In the 3 library plugins together, 505 of 510 p
 
 - Need 140 is about jobs of assistants. The facts of the TaskCard ask for a branch and a diff, and the need has none. The text of the facts is the cause, not the skill.
 - The change has 2 parts. The skill now sends the model to the tables "Choose by need" of the index. It also says to pick the component that makes a place before the parts in it.
+- Version 1.0.0 has a new text for need 140 and for the TaskCard. These results are for the old text.
 - The needs and the facts have the same author, so the rate of real requests can be lower.
 - The 34 runs of this plugin cost 14.67 USD at list price. `make picks PLUGIN=svelte-kit` runs the needs again. Ask the owner first.
 

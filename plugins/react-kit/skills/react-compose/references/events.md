@@ -32,6 +32,17 @@ return (
 );
 ```
 
+## Who owns the state
+
+Read the headings "Needs" and "Events" of each part. They say if the page or the part keeps the state.
+
+| What the facts say | Who owns the state | What the page does after the event |
+|---|---|---|
+| The page owns the list, or the part keeps no state, such as the Pager | The page | Changes its state with a new array or object, and the props of the part follow it |
+| The part adds or removes the entry itself, such as the TagField | The part | Nothing. To save first, it cancels the event, and then gives the saved list to the function that "Needs" names |
+
+If a press changes nothing on the screen, the page owns the state and has no listener.
+
 ## Rules
 
 - Write the exact name of the column "Prop": `confirm` is `onConfirm`, and `summaryToggle` is `onSummaryToggle`.
@@ -41,6 +52,7 @@ return (
 - Set the `message` of a Toast back to `undefined` in `onDismiss`. The same text can then show a second time.
 - To keep a part open after a wrong value, call `event.preventDefault()`. The table "Events" says which events allow it. Call it before the first `await`.
 - An event bubbles. If 1 element holds 20 cards, put 1 listener on each card and give it the order: `onOpen={() => open(order)}`.
+- The event `toggle` of a Disclosure is a native event and does not bubble. Listen on the Disclosure, not on a parent.
 - Give each item of a list a `key` from its data, such as the number of the order. The index moves the state to a different item.
 - A text of a user or an agent goes into the page as `{text}`, never with `dangerouslySetInnerHTML`.
 - A script that must open a part calls the function of `@odere-pro/ui-components-kit-core` that the heading "Needs" names. Get the element with `ref`.

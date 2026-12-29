@@ -24,12 +24,17 @@ If you find no changelog, say so. Then use the difference of the facts.
 | Difference | What to do |
 |---|---|
 | A prop is gone or has a new name | Change each use of it. The code `SV-08` finds the old name |
+| A prop has the type `Removed` | Use the replacement that its row names. The code `SV-08` finds each use |
+| A new prop is `required` | Give it in each use. The code `SV-08` finds each use with no such prop |
 | A prop is gone and a new component has it | Use the new component in its place. The old prop gives no error at run time |
 | A default value is new | Look at each use that does not set the prop |
 | A snippet has another name | Change the snippet. The code `SV-12` finds the old name |
 | An event has another name | Change the `on` prop. The type check finds the old name |
 | An event has another `event.detail` | Change the listener, and test the action |
 | A `--ui-` variable is gone | Change the CSS of the app. The code `TH-04` finds the old name |
+| A `--ui-` variable has a new value | Look at the pages. If the owner wants the old look, set the old value in the CSS of the app |
+| `@odere-pro/ui-components-kit-core` has no such function or type now | Read its changelog. Only the type check finds the old import |
+| The name of a control is new, such as the name of the mode switch | Search the tests and the help pages of the app for the old name |
 | A component is new | Do nothing now. Tell the owner if it takes the place of plain HTML |
 
 ## The way back

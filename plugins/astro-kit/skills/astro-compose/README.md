@@ -32,6 +32,7 @@ PYTHONPATH=src python3 -m ui_astro.audit --root tests/fixtures/shop-clean
 
 - `astro-compose-trigger`
 - `astro-compose-behaviour`
+- `astro-compose-document`
 - `astro-compose-plan` in `tests/evals/` of the repo, with `design-principles`
 - `astro-compose-no-trigger`
 

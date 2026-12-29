@@ -11,6 +11,8 @@ from ui_astro.markup import CODE
 from ui_astro.packages import ASTRO, FRAMEWORK, SCOPE, copies, find, mismatches
 
 SWITCH = "ModeSwitch"
+SIDES = "sideControls"
+WIDTHS = "the columns change their width after each load"
 
 
 def _packages(root: Path, found: Catalog | None) -> tuple[list[str], list[str]]:
@@ -88,13 +90,27 @@ def _documents(files: list[File]) -> tuple[list[str], list[str]]:
     return rows or ["page: no file has an html element"], findings
 
 
+def _side_columns(files: list[File], found: Catalog | None) -> list[str]:
+    names = {name for file in pages(files) for _, name in file.used()}
+    known = {name for name in names if found and (item := found.get(name)) and SIDES in item.props}
+    places = [
+        file.place(tag.offset).text()
+        for file in pages(files)
+        for tag, name in file.used()
+        if name in known and tag.given(SIDES)
+    ]
+    if not places or any(file.side_paint for file in files):
+        return []
+    return [f"{', '.join(places)} has {SIDES}, and no file has the script sideColumns.prePaint: {WIDTHS}"]
+
+
 def report(root: Path) -> tuple[list[str], list[str]]:
     found, files = catalog(root), load(root)
     rows, findings = [], []
     for part, faults in (_packages(root, found), _theme(files, found), _documents(files)):
         rows += part
         findings += faults
-    return rows, findings
+    return rows, findings + _side_columns(files, found)
 
 
 def main(argv: list[str] | None = None) -> int:

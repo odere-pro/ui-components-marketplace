@@ -18,6 +18,10 @@ Bottom line: find the symptom, do the checks from top to bottom, and stop at the
 | The facts file of the part has the word "hidden" under "Mistakes" | Do what that line says. The part hides itself, and no error shows |
 | The part gets an empty list | Correct the data, or show the empty state |
 | The part is a layer, such as a Dialog or a Popover | Read its heading "Needs". A control must open it |
+| The part is in a column on the right, and the screen is below 1266 px | The layout can show that column on a wide screen only. Give the content the second place that its facts name |
+| The part is in a side column that the user collapsed | The browser keeps that choice. Open the column with its button |
+| A search has no button | Give it the opener that its heading "Needs" names |
+| The note of a table row does not open | Write the 2 texts for a screen reader that the facts of the table name. Without them, no row opens |
 | The console of the browser has an error of a script | Correct that error first. A part can wait for its script |
 
 ## A component has no style
@@ -46,6 +50,22 @@ Bottom line: find the symptom, do the checks from top to bottom, and stop at the
 | `facts` prints `pre-paint script no` | Add the script. references/modes.md of the skill `react-setup` has the code for each kind of app |
 | The script is in a component that only the browser draws | It does not run there. Put it in `index.html` or in the document of the server |
 | The script is in the `body` or after a style sheet that loads slowly | Move it to the `head` |
+
+## The side columns change their width after each load
+
+| Check | Fix |
+|---|---|
+| `facts` prints `no file has the script sideColumns.prePaint` | Add the script to the `head`, as the heading "Needs" of the layout says |
+
+## Something changed after an upgrade
+
+| Check | Fix |
+|---|---|
+| The build stops, and `audit` prints `RK-08` | Use the replacement that the finding names, and give each prop that is missing |
+| The type check finds no such export in `@odere-pro/ui-components-kit-core` | Read the changelog of that package. No command of this plugin finds it |
+| The lines of text are wider | Set the width of the text as the facts of the layout say |
+| A test does not find a control | The control can have a new name. Read the headings "Props" and "Accessibility" of its facts file |
+| A part looks different, and no check has a finding | Compare the old and the new `theme.md`. A new look is not a fault, so ask the owner |
 
 ## The page is empty, or the server answers with error 500
 
@@ -95,6 +115,7 @@ Bottom line: find the symptom, do the checks from top to bottom, and stop at the
 |---|---|
 | `audit` prints `RK-13` | Write the prop that the finding names, such as `onConfirm` |
 | The name is not in the table "Events" of the facts file | Use the name of the table |
+| The event is `toggle` of a Disclosure, and the listener is on a parent | `toggle` does not bubble. Listen on the Disclosure |
 | The page runs the function when it draws: `onConfirm={remove()}` | Give the function: `onConfirm={remove}` |
 | The Dialog closes before the check of the server ends | Call `event.preventDefault()` before the first `await` |
 | Another listener stops the event | Search the app for `stopPropagation` |

@@ -41,23 +41,27 @@ The facts of a component live in its npm package, because each app can have anot
 | `audit.py` | The command `audit` |
 
 - **Requirements:** `AS-01` facts, `AS-02` audit, `AS-03` theme, `AS-04` text readers, `AS-05` colours, `AS-06` cascade, `AS-10` the examples of the skills.
+- **Twin modules:** 14 modules are the same as in the Svelte and React plugins, except for the names. The list `TWINS` in `tests/test_marketplace.py` names them, and a test compares them. A second test compares the tables of `rules_markup.py` for plain HTML. Change all 3 copies in 1 change.
 - **No facts:** the commands `audit` and `facts` exit 1. Nothing was checked, so it is not a pass.
 - **Not read:** a `<style lang="scss">` block gets a line `not read` and exit 1.
 - **Not known is not a pass:** `theme` prints `?` for a ratio that it cannot compute, and a finding with the reason.
+- **Sizes:** `TH-03` is only for a colour that a mode sets or a pair reads. A size on 1 part of the page, such as `--ui-width-text`, changes no ratio.
 - **Two light modes:** the table of `theme` has 4 columns. `TH-05` compares all 6 states.
 - **Plain HTML that is not a finding:** a `ul` or an `ol`, because it can hold links or cards. A `fieldset`, because an Option needs one. A `button` with `hidden`, because Enter sends a form of 2 or more text fields only when the form has a submit button. Chromium and WebKit gave this result.
+- **Roles and navigations:** `ROLES` in `rules_markup.py` names the component for a role. `NAVS` names it for a `nav` whose label has the word "breadcrumb" or "pagination". A `separator` that takes the focus is a control and not a line, so it gives no finding.
 - **Parts of 1 component:** `AK-01` gives 1 finding for a `tablist` and none for its tabs. A `kbd` that holds more `kbd` elements also gives 1 finding. If the facts have no Tabs, a `button` with the role `tab` gets the Button.
 - **Older facts:** a rule offers only a component that the installed facts name. If the Field has the prop `options`, a plain `select` gets the Field.
 - **A prop in lower case:** `AK-08` reports it when a different component has the prop. `NATIVE` in `rules_markup.py` holds the HTML attributes that are always correct.
 - **A removed prop:** the facts give it the type `Removed`, with no code marks. `catalog.py` keeps it in `removed` and not in `props`, so no rule reads it as a valid prop. `AK-08` gives the text of the last column, which names the replacement.
+- **Two scripts in the `head`:** `mode.prePaint` and `sideColumns.prePaint` have the same second word. `app.py` tells them apart. `facts` asks for the second one when a component has `sideControls`.
 - **The fixture facts:** `make facts` copies them from the built `packages/astro`. Do not change them by hand.
-- **Mismatch:** a version outside the range that the app or a package declares, or 2 versions of 1 package. The packages have independent versions.
+- **Mismatch:** a version outside the range that the app or a package declares, or 2 versions of 1 package. The packages of 1 release have the same version.
 - **Examples of the facts:** `audit` gives no finding for the example of each component and each pattern. A test runs all of them.
 - **Browser proof:** Chromium 161 gave the same value for the 29 cases of `test_ui_cascade.py`.
 - **Grid proof:** 12 pages at 390 px gave the rule `AK-10`. A table inside an item of a grid made the page 805 px wide with no column and 820 px with `1fr`. A table that is a direct item, or a column of `minmax(0, 1fr)`, gave 379 px.
 
 ### Add an audit rule
 
-1. Add a function to `rules_markup.py`, `rules_style.py` or `rules_package.py`, and add it to `RULES`.
+1. Add a function to a `rules_*.py` module, and add it to `RULES`. `rules_page.py` has no `RULES`: `audit.py` calls it.
 2. Add a hit and a near miss to the tables in `test_ui_audit.py`.
 3. Add the code to `skills/astro-check/references/questions.md`.

@@ -34,6 +34,7 @@ PYTHONPATH=src python3 -m ui_svelte.theme --root tests/fixtures/shop-clean --css
 
 - `svelte-upgrade-trigger`
 - `svelte-upgrade-behaviour`
+- `svelte-upgrade-removed`
 - `svelte-upgrade-no-trigger`
 
 ## References and examples
@@ -43,6 +44,6 @@ PYTHONPATH=src python3 -m ui_svelte.theme --root tests/fixtures/shop-clean --css
 
 ## Limits
 
-- A version below 1.0.0 can break the app in a minor version. Read each changelog entry.
+- From version 1.0.0, only a new major version can break the app. An app that starts below 1.0.0 passes versions that can. Read each changelog entry between the 2 versions.
 - The commands open no network. They do not know the newest version.
 - The skill allows only its Python commands without a question. `npm`, `npx` and the build need the permission of the user.

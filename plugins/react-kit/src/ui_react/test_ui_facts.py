@@ -265,6 +265,33 @@ def test_the_mode_of_a_page_that_react_draws(app: Write, capsys: Capture, shell:
     assert all(part in finding for part, finding in zip(wanted, findings, strict=True))
 
 
+FRAME = "import Frame from '@odere-pro/ui-components-kit-react/Frame';\n"
+SIDES = FRAME + "export default () => <Frame leftLabel='a' sideControls>x</Frame>;\n"
+SIDE_SCRIPT = SCRIPT.replace("mode.", "sideColumns.")
+NO_SIDES = "no file has the script sideColumns.prePaint"
+
+
+@pytest.mark.parametrize(
+    ("files", "wanted"),
+    [
+        ({"root.tsx": SHELL % (SCRIPT + SIDE_SCRIPT)}, []),
+        ({"root.tsx": SHELL % SIDE_SCRIPT}, ["no pre-paint script"]),
+        ({"root.tsx": SHELL % SCRIPT}, [NO_SIDES]),
+        ({"root.tsx": f"// sideColumns.prePaint\n{SHELL % SCRIPT}"}, [NO_SIDES]),
+        ({"root.tsx": SHELL % SCRIPT, "head.mjs": "write(sideColumns.prePaint);"}, []),
+        ({"index.html": HTML}, []),
+        ({"root.tsx": SHELL % SCRIPT, "a.tsx": SIDES.replace("sideControls", "sideControls={false}")}, []),
+        ({"root.tsx": SHELL % SCRIPT, "a.tsx": "export default () => <Own sideControls />;"}, []),
+    ],
+)
+def test_the_mode_and_the_side_columns_each_need_their_script(
+    app: Write, capsys: Capture, files: dict[str, str], wanted: list[str]
+) -> None:
+    _, _, findings = _run(app({"m.tsx": SWITCH, "a.tsx": SIDES, "t.ts": THEME, **files}), capsys)
+    assert len(findings) == len(wanted)
+    assert all(part in finding for part, finding in zip(wanted, findings, strict=True))
+
+
 def test_a_folder_that_is_not_there_is_bad_input(tmp_path: Path, capsys: Capture) -> None:
     assert facts.main(["--root", str(tmp_path / "no")]) == 2
     captured = capsys.readouterr()
