@@ -7,10 +7,11 @@ from collections.abc import Iterator
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-from ui_astro.docs_site import Page, Site
+from ui_astro.docs_site import Node, Page, Site
 from ui_astro.rule import Finding
 
 LIMIT = 30_000
+ISLAND = ("component-url", "renderer-url", "before-hydration-url")
 IMPORT = re.compile(r"\b(?:import|from)\s*[\"'](\.{0,2}/[^\"']+)[\"']")
 
 
@@ -22,15 +23,23 @@ def _path(site: Site, page: Page, path: str) -> str | None:
     return posixpath.normpath(path[len(site.base) :] or ".")
 
 
-def _file(site: Site, path: str) -> Path | None:
-    if path.startswith(".."):
-        return None
-    choices = (site.root / path, site.root / path / "index.html", site.root / f"{path}.html")
-    return next((choice for choice in choices if choice.is_file()), None)
+def _file(site: Site, path: str) -> str | None:
+    choices = (path, posixpath.normpath(f"{path}/index.html"), f"{path}.html")
+    return next((choice for choice in choices if choice in site.files), None)
+
+
+def _lost(page: Page | None, fragment: str) -> bool:
+    name = unquote(fragment).split(":~:")[0]
+    if page is None or name in {"", "top"} or name in page.ids:
+        return False
+    return all(node.get("name") != name for node in page.tags("a"))
 
 
 def _fault(site: Site, page: Page, href: str) -> str | None:
-    parts = urlsplit(href)
+    try:
+        parts = urlsplit(href)
+    except ValueError:
+        return f"the link {href} is not an address"
     if parts.scheme or parts.netloc:
         return None
     target: Page | None = page
@@ -41,11 +50,8 @@ def _fault(site: Site, page: Page, href: str) -> str | None:
         file = _file(site, path)
         if file is None:
             return f"the link {href} has no page or file in the site"
-        target = site.page(file.relative_to(site.root).as_posix())
-    name = unquote(parts.fragment)
-    if target and name not in {"", "top"} and name not in target.ids:
-        return f"the link {href} has no target with that id"
-    return None
+        target = site.named.get(file)
+    return f"the link {href} has no target with that id" if _lost(target, parts.fragment) else None
 
 
 def links(site: Site, page: Page) -> Iterator[Finding]:
@@ -66,11 +72,19 @@ def _imports(site: Site, file: Path, seen: dict[Path, int]) -> None:
         _imports(site, path.resolve(), seen)
 
 
+def _sources(page: Page) -> Iterator[tuple[Node, str]]:
+    for node in page.tags("script", "link", "astro-island"):
+        if node.tag == "script":
+            yield node, node.get("src")
+        elif node.tag == "astro-island":
+            yield from ((node, node.get(name)) for name in ISLAND)
+        elif node.get("rel") == "modulepreload":
+            yield node, node.get("href")
+
+
 def scripts(site: Site, page: Page) -> Iterator[Finding]:
     seen: dict[Path, int] = {}
-    preloads = [node for node in page.tags("link") if node.get("rel") == "modulepreload"]
-    for node in [*page.tags("script"), *preloads]:
-        source = node.get("src") or node.get("href")
+    for node, source in _sources(page):
         parts = urlsplit(source)
         if not source or parts.scheme or parts.netloc:
             continue
@@ -79,7 +93,7 @@ def scripts(site: Site, page: Page) -> Iterator[Finding]:
         if file is None:
             yield Finding("LD-29", page.place(node), f"the script {source} is not in the site")
         else:
-            _imports(site, file.resolve(), seen)
+            _imports(site, (site.root / file).resolve(), seen)
     total = sum(seen.values())
     if total > LIMIT:
         text = f"the scripts of the page have {total / 1000:.1f} KB compressed, and the limit is {LIMIT // 1000} KB"

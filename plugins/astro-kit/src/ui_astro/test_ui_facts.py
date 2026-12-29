@@ -205,6 +205,8 @@ def test_the_mode_of_a_page_with_a_switch(
     [
         ("public/mode.js", "document.documentElement.dataset.mode=m", 0),
         ("public/other.js", "go()", 1),
+        ("public/chart.js", "if (root.dataset.mode === 'dark') go()", 1),
+        ("public/set.js", "root.setAttribute('data-mode', m)", 0),
         ("src/pages/mode.js.ts", "export const GET = () => new Response(mode.prePaint);", 0),
         ("src/pages/mode.js.ts", "// mode.prePaint", 1),
         ("src/lib/a.ts", "export const early = mode.prePaint;", 1),
@@ -221,6 +223,7 @@ def test_the_script_of_the_mode_can_be_a_file_of_the_site(
 SIDES = '<Frame leftLabel="a" sideControls>x</Frame>'
 FRAME = "import Frame from '@odere-pro/ui-components-kit-astro/Frame.astro';"
 SIDE_PAINT = PRE_PAINT.replace("mode.", "sideColumns.")
+SIDE_TAG = "`<script>${sideColumns.prePaint}</script>`"
 NO_SIDES = "no file has the script sideColumns.prePaint"
 
 
@@ -249,7 +252,8 @@ def test_the_mode_and_the_side_columns_each_need_their_script(
         ({"a.astro": _page(FRAME, body=SIDES), "head.mjs": "write(sideColumns.prePaint);"}, []),
         ({"a.astro": _page(FRAME, body=SIDES), "head.mjs": "// sideColumns.prePaint"}, [NO_SIDES]),
         ({"a.astro": _page(FRAME, body=SIDES), "public/head.js": "r.style.setProperty('--ui-side-now-'+s,w)"}, []),
-        ({"a.astro": _page(FRAME, body=SIDES, head="<Fragment set:html={sideColumns.prePaint} />")}, []),
+        ({"a.astro": _page(FRAME, body=SIDES, head="<Fragment set:html={sideColumns.prePaint} />")}, [NO_SIDES]),
+        ({"a.astro": _page(FRAME, body=SIDES, head=f"<Fragment set:html={{{SIDE_TAG}}} />")}, []),
         ({"a.astro": _page(f"{FRAME}\nconst early = sideColumns.prePaint;", body=SIDES)}, []),
         ({"a.astro": _page(FRAME, body=SIDES.replace("sideControls", "sideControls={false}"))}, []),
         ({"a.astro": _page(FRAME, body='<Frame leftLabel="a" /><Own sideControls />')}, []),

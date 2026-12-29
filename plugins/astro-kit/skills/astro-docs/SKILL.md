@@ -14,7 +14,7 @@ To make a site, do all steps. To add 1 part, do the steps 1 to 3 and 5 to 15 for
 
 1. Run `facts` on the Astro app. If it finds no package or no facts, stop and tell the owner. Offer the skill `astro-setup`.
 2. Read `index.md` at the path that `facts` prints. If it does not name the PageFoot, the version is too old: stop, say why, and offer `astro-upgrade`. If it names a pattern for live docs, read that pattern. If not, read the document page pattern and references/site-parts.md.
-3. Run `docs sources` on the project. It lists each source of facts with its count, and each kind that the project does not have.
+3. Run `docs sources` on the project. It lists each source of facts with its count. For a kind with `none found`, search the code before you say that the project does not have it.
 4. Ask the owner about the readers, the parts and the host. Ask all questions in 1 message. If the request answers them, do not ask.
 5. Write the plan: each part, its facts, and the file that each fact comes from. Start `design-principles:design-screen` for the home page. Show the plan and wait for a yes, if the request did not give it.
 6. Write the export for each fact with references/facts-from-code.md. Give each data file a strict schema.

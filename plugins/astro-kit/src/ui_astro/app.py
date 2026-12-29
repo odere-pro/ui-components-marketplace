@@ -15,7 +15,6 @@ SCRIPTS = (".ts", ".js", ".mjs", ".tsx", ".jsx", ".mdx", ".svelte", ".vue")
 STYLES = (".css",)
 PRE_PAINT = re.compile(r"(?<!sideColumns\.)\bprePaint\b")
 SIDE_PAINT = re.compile(r"\bsideColumns\.prePaint\b")
-WRITERS = ("script", "Fragment")
 ENDPOINT = re.compile(r"(?:^|/)pages/.*\.js\.[jt]s$")
 
 
@@ -52,10 +51,14 @@ class File:
     def html(self) -> Tag | None:
         return next((tag for tag in self.page.tags if tag.name == "html"), None)
 
+    def _written(self) -> list[str]:
+        tags = [tag for tag in self.page.tags if tag.name in {"script", "Fragment"}]
+        values = [(tag.name, item.value) for tag in tags for item in tag.attributes]
+        return [value for name, value in values if name == "script" or "<script" in value]
+
     @property
     def pre_paint(self) -> bool:
-        scripts = [tag for tag in self.page.tags if tag.name in WRITERS]
-        return any(PRE_PAINT.search(item.value) for tag in scripts for item in tag.attributes)
+        return any(PRE_PAINT.search(text) for text in self._written())
 
     @property
     def sends_mode(self) -> bool:
@@ -65,7 +68,7 @@ class File:
     def side_paint(self) -> bool:
         if not self.path.endswith(ASTRO_FILE):
             return SIDE_PAINT.search(without_comments(self.text)) is not None
-        values = [item.value for tag in self.page.tags if tag.name in WRITERS for item in tag.attributes]
+        values = self._written()
         return any(SIDE_PAINT.search(text) for text in (without_comments(self.text[slice(*self.page.front)]), *values))
 
 

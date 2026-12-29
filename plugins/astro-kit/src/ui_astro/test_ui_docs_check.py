@@ -130,6 +130,13 @@ def test_a_command_to_copy_has_no_part_to_replace(command: str, hit: bool, bare:
     assert _found(root, capsys) == (["LD-16"] * 3 if hit else [])
 
 
+@pytest.mark.parametrize(("language", "hits"), [("bash", 1), ("html", 0)])
+def test_a_copy_button_names_the_language_of_its_block(language: str, hits: int, bare: Write, capsys: Capture) -> None:
+    code = "<pre><code>make orders STORE=&lt;store&gt;</code></pre>"
+    body = f'<div data-ui-copy=""><span data-part="language">{language}</span>{code}</div>'
+    assert _found(bare({HOME: _page(body)}), capsys) == ["LD-16"] * hits
+
+
 def test_a_code_block_of_another_language_can_hold_angle_brackets(bare: Write, capsys: Capture) -> None:
     body = '<pre><code class="language-html">&lt;main&gt; … &lt;/main&gt;</code></pre>'
     assert _found(bare({HOME: _page(body)}), capsys) == []
@@ -170,6 +177,15 @@ def _results(value: object, shown: str) -> dict[str, str]:
         (1250, "1,250", False),
         (1250, "11,250", True),
         (12, "12.5", True),
+        (98.0, "98%", False),
+        (1250.0, "1,250", False),
+        (1250, "1 250", False),
+        (0.98333, "98.3%", False),
+        (0.98333, "98%", False),
+        (0.98333, "98.4%", True),
+        (1.4, "1", True),
+        (-3, "-3", False),
+        (-3, "3", True),
         ("1.4 s", "1.4 s", False),
         ("1.4 s", "7", True),
         (True, "x", False),
@@ -187,6 +203,23 @@ def test_a_result_that_is_on_no_page_is_a_finding(bare: Write, capsys: Capture) 
     code, out = _check(root, capsys, "--data", str(root / "web/src/data"))
     assert code == 1
     assert out[0] == 'LD-28 index.html:1 no page shows the result "Totals" of results.json'
+
+
+@pytest.mark.parametrize(
+    ("body", "hits"),
+    [
+        ("<dl><dt>Totals</dt><dd>0.91</dd><dd>Goal: 0.98</dd></dl><h2>0.98 is the goal</h2>", 1),
+        ("<dl><dt>Totals</dt><dd>0.98</dd></dl><dl><dt>Totals</dt><dd>0.6</dd></dl>", 1),
+        ("<dl><div><dt>Totals</dt> <dd>0.98</dd></div></dl><h2>Totals</h2><p>See the table.</p>", 0),
+        ("<table aria-label='a'><tr><th>Totals</th><td>0.95</td><td>0.98</td></tr></table>", 0),
+        ("<table aria-label='a'><tr><th>Totals</th><td>0.9</td></tr><tr><td>0.98</td></tr></table>", 1),
+        ("<div><h3>Totals</h3><p>0.98</p></div>", 0),
+        ("<div><h3>Totals</h3><p>0.9</p></div>", 1),
+    ],
+)
+def test_the_value_of_a_result_stands_next_to_its_name(body: str, hits: int, bare: Write, capsys: Capture) -> None:
+    root = bare({HOME: _page(body), "web/src/data/results.json": '[{"name": "Totals", "value": 0.98}]'})
+    assert _found(root, capsys, "--data", str(root / "web/src/data")) == ["LD-28"] * hits
 
 
 @pytest.mark.parametrize("text", [None, "{", '{"a": 1}', "[]"])
@@ -213,11 +246,16 @@ def test_a_data_folder_with_no_readable_results_is_not_a_pass(text: str | None, 
         ("?q=1", False),
         ("https://example.com/lost", False),
         ("mailto:a", False),
+        ("#old", False),
+        ("#:~:text=a", False),
+        ("docs/A/", True),
+        ("a" * 400, True),
+        ("http://[host]/", True),
     ],
 )
 def test_each_link_of_the_site_has_a_target(href: str, hit: bool, bare: Write, capsys: Capture) -> None:
     files = {
-        HOME: _page(f'<a href="{href}">a</a>'),
+        HOME: _page(f'<a name="old"></a><a href="{href}">a</a>'),
         "web/dist/docs/a/index.html": _page('<p id="x y">x</p>'),
         "web/dist/files/a.csv": "a",
     }
@@ -313,6 +351,12 @@ def test_the_scripts_of_a_page_have_a_size_limit(size: int, hit: bool, bare: Wri
         "web/dist/_astro/lazy.js": _noise(60_000),
     }
     assert _found(bare(files), capsys) == (["LD-34"] if hit else [])
+
+
+def test_an_island_loads_its_component_and_its_renderer(bare: Write, capsys: Capture) -> None:
+    island = '<astro-island component-url="/_astro/a.js" renderer-url="/_astro/b.js" client="load"></astro-island>'
+    files = {HOME: _page(island), "web/dist/_astro/a.js": _noise(30_000), "web/dist/_astro/b.js": _noise(29_000)}
+    assert _found(bare(files), capsys) == ["LD-34"]
 
 
 def test_a_script_that_is_not_in_the_site_is_a_finding(bare: Write, capsys: Capture) -> None:

@@ -54,5 +54,7 @@ The names are examples. `docs check` reads only `results.json`: a list of result
 
 - Send each documented call to a real service, and compare the status code and the answer. A schema can miss an error status.
 - If `docs sources` prints `found, not counted`, count that source in the export and tell the owner the count.
-- If `docs sources` prints `none found`, the project does not have that kind. Say so on the page, and name what to use in its place.
+- If `docs sources` prints `none found`, it found no file of that kind. This does not prove that the project has none. An API can make its schema only when it runs, and a command line can be 1 script.
+- Search the code for the kind, such as the routes of a web framework or an argument parser. If you find it, export it from there.
+- If the search finds nothing, say on the page that the project does not have it, and name what to use in its place. Tell the owner about it in the report.
 - If a file has personal data or a secret, stop and tell the owner. Export only the columns that the page shows.

@@ -23,7 +23,7 @@ graders:
   - name: 'the-site-says-that-no-api-exists'
     type: 'tool_used'
     tool: 'Write'
-    input_match: '"file_path"\s*:\s*"[^"]*/web/src/[^"]*\.(?:astro|md|mdx|ts)"[\s\S]*(?:\b[Nn]o\b[^\"]{0,40}\bAPI\b|\bAPI\b[^\"]{0,60}\b(?:not|no)\b)'
+    input_match: '"file_path"\s*:\s*"[^"]*/web/src/[^"]*\.(?:astro|md|mdx|ts)"[\s\S]*(?:\b[Nn]o\b[^.]{0,40}\bAPIs?\b|(?:does not|doesn''t) (?:have|offer|provide|expose|include)[^.]{0,40}\bAPI\b|\bAPI\b[^.]{0,20}(?:does not|doesn''t) exist)'
     min: 1
   - name: 'no-endpoint-of-its-own'
     type: 'tool_used'

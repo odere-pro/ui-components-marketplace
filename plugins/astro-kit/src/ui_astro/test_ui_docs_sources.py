@@ -53,6 +53,7 @@ def test_an_empty_project_is_not_a_pass(bare: Write, capsys: Capture) -> None:
     [
         ("a: b\nb:\n\techo a: c\n", "2 targets"),
         ("A := 1\nB = 2\n.PHONY: a\na:\n", "1 target"),
+        ("include a.mk\nexport A\nifdef B\nendif\na:\n", "1 target"),
         ("a b: c\n%.o: %.c\na:: d\nout/x.js: y\n", "3 targets"),
     ],
 )
@@ -73,7 +74,7 @@ def test_a_schema_and_a_task_file_that_code_cannot_read_are_found_and_not_counte
 def test_a_source_with_a_fault_is_not_a_pass(name: str, bare: Write, capsys: Capture) -> None:
     code, out = _sources(bare({name: "{", "README.md": "# A"}), capsys)
     assert code == 1
-    assert f"cannot read: {name}" in out
+    assert any(line.endswith(f": {name}, found, cannot read") for line in out)
 
 
 def test_the_commands_of_a_package_and_of_poetry_are_the_command_line(bare: Write, capsys: Capture) -> None:
@@ -91,11 +92,17 @@ def test_the_commands_of_a_package_and_of_poetry_are_the_command_line(bare: Writ
 
 
 def test_a_junit_file_counts_its_tests_and_other_xml_does_not(bare: Write, capsys: Capture) -> None:
-    junit = '<?xml version="1.0"?>\n<testsuites><testsuite><testcase name="a"/><testcase name="b"><failure/></testcase>'
+    cases = '<testcase name="a"/><testcase name="b"><failure/></testcase><testcase><error/></testcase>'
+    junit = f'<?xml version="1.0"?>\n<testsuites><testsuite>{cases}'
     _, out = _sources(bare({"test-results/a.xml": junit, "pom.xml": "<project></project>"}), capsys)
     assert [line for line in out if line.startswith("test results")] == [
-        "test results: test-results/a.xml, 2 tests with 1 failure"
+        "test results: test-results/a.xml, 3 tests with 2 failures"
     ]
+
+
+def test_the_settings_of_a_generator_are_no_schema(bare: Write, capsys: Capture) -> None:
+    _, out = _sources(bare({"openapitools.json": '{"generator-cli": {}}', "README.md": "a"}), capsys)
+    assert "API schema: none found" in out
 
 
 def test_packages_and_builds_are_no_sources(bare: Write, capsys: Capture) -> None:

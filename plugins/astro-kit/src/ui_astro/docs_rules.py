@@ -57,6 +57,8 @@ def _command(node: Node) -> bool:
     if node.tag != "pre":
         return False
     names = [f"language-{part.get('data-language')} {part.get('class')}" for part in node.walk()]
+    around = node.parent.walk() if node.parent and "data-ui-copy" in node.parent.attrs else ()
+    names += [f"language-{part.text()}" for part in around if part.get("data-part") == "language"]
     return any(SHELL.search(name) for name in names)
 
 

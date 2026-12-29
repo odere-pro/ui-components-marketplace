@@ -7,7 +7,7 @@ from ui_astro.files import MAX_BYTES, read
 
 FOLDERS = ("public", "static")
 SETS_SIDES = re.compile(r"--ui-side-now-")
-SETS_MODE = re.compile(r"dataset\.mode|data-mode")
+SETS_MODE = re.compile(r"dataset\.mode\s*=(?!=)|setAttribute\(\s*[\"']data-mode")
 
 
 def served(root: Path) -> str:

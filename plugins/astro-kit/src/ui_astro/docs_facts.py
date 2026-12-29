@@ -3,14 +3,17 @@ from __future__ import annotations
 import json
 import re
 from collections.abc import Iterator
+from decimal import Decimal
 from pathlib import Path
 
-from ui_astro.docs_site import Page, Site
+from ui_astro.docs_site import Node, Page, Site
 from ui_astro.rule import Finding
 
 RESULTS = "results.json"
 COMMIT = re.compile(r"\b(?=[a-f]*\d)[0-9a-f]{7,64}\b")
 FULL = re.compile(r"[0-9a-f]{40,64}")
+CELLS = frozenset({"td", "th"})
+NUMBER = re.compile(r"(?<![\w.,])([-\u2212]?(?:\d{1,3}(?:[,\s]\d{3})+|\d+)(?:\.\d+)?)(?![\d]|[.,]\d)(\s?%)?")
 
 
 class NotChecked(ValueError):
@@ -39,41 +42,60 @@ def _read(folder: Path) -> list[dict[str, object]]:
     return found
 
 
-def _forms(value: object) -> list[str]:
+def _equal(shown: str, value: Decimal) -> bool:
+    number = Decimal(re.sub(r"[,\s\u2212]", lambda hit: "-" if hit[0] == "\u2212" else "", shown))
+    size = abs(int(number.as_tuple().exponent))
+    exact = number == value
+    return exact or (len(number.as_tuple().digits) > 1 and abs(number - value) * 2 <= Decimal(1).scaleb(-size))
+
+
+def _shows(text: str, value: object) -> bool:
     if isinstance(value, str):
-        return [value]
-    if isinstance(value, bool) or not isinstance(value, int | float):
-        return []
-    share = [f"{value * 100:.6g}%", f"{value * 100:.6g} %"] if 0 <= value <= 1 else []
-    return [str(value), f"{value:,}", *share]
+        return re.search(rf"(?<![\d.,]){re.escape(value)}(?!\d|[.,]\d)", text) is not None
+    real = Decimal(str(value))
+    share = real * 100 if 0 <= real <= 1 else real
+    return any(_equal(hit[1], share if hit[2] else real) for hit in NUMBER.finditer(text))
 
 
-def _shows(text: str, forms: list[str]) -> bool:
-    return any(re.search(rf"(?<![\d.,]){re.escape(form)}(?!\d|[.,]\d)", text) for form in forms)
+def _beside(node: Node) -> str:
+    after = node.parent.children if node.parent else []
+    parts = [part for part in after[after.index(node) + 1 :] if isinstance(part, Node) and part.text()]
+    if node.tag == "dt":
+        return parts[0].text() if parts else ""
+    if node.tag in CELLS:
+        return " | ".join(part.text() for part in parts)
+    return parts[0].text() if parts else ""
 
 
-def _tiles(page: Page, name: str, names: set[str]) -> Iterator[tuple[int, str]]:
-    for at, (line, text) in enumerate(page.words):
-        if text == name:
-            after = [chunk for _, chunk in page.words[at + 1 :]]
-            end = next((i for i, chunk in enumerate(after) if chunk in names), len(after))
-            yield line, " ".join(after[:end])
+def _tiles(site: Site, name: str) -> list[tuple[Page, Node]]:
+    found = [
+        (page, node)
+        for page in site.pages
+        for node in page.nodes
+        if node.tag and not any(isinstance(part, Node) and part.text() == name for part in node.children)
+        if node.text() == name
+    ]
+    return [(page, node) for page, node in found if node.tag in {"dt", *CELLS}] or found
+
+
+def _result(site: Site, name: str, value: object) -> Iterator[Finding]:
+    tiles = _tiles(site, name)
+    if not tiles:
+        first = site.named.get("index.html") or site.pages[0]
+        yield Finding("LD-28", first.place(), f'no page shows the result "{name}" of {RESULTS}')
+    wrong = [(page, node) for page, node in tiles if not _shows(_beside(node), value)]
+    if tiles and tiles[0][1].tag not in {"dt", *CELLS} and len(wrong) < len(tiles):
+        return
+    for page, node in wrong:
+        text = f'the result "{name}" does not show its value {value} of {RESULTS}'
+        yield Finding("LD-28", page.place(node), text)
 
 
 def results(site: Site, folder: Path) -> Iterator[Finding]:
-    found = _read(folder)
-    names = {str(row["name"]) for row in found}
-    first = site.page("index.html") or site.pages[0]
-    for row in found:
-        name, forms = str(row["name"]), _forms(row.get("value"))
-        if not forms:
-            continue
-        shown = [(page, *tile) for page in site.pages for tile in _tiles(page, name, names)]
-        if not shown:
-            yield Finding("LD-28", first.place(), f'no page shows the result "{name}" of {RESULTS}')
-        elif not any(_shows(text, forms) for _, _, text in shown):
-            place = type(first.place())(shown[0][0].path, shown[0][1])
-            yield Finding("LD-28", place, f'the result "{name}" does not show its value {forms[0]} of {RESULTS}')
+    for row in _read(folder):
+        value = row.get("value")
+        if isinstance(value, str | int | float) and not isinstance(value, bool):
+            yield from _result(site, str(row["name"]), value)
 
 
 def _git(root: Path) -> Path | None:

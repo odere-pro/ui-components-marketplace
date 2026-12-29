@@ -14,7 +14,7 @@ from ui_astro.files import plural, read, rel
 KINDS = ("tasks", "command line", "API schema", "results", "test results", "documents")
 SKIP = frozenset(["node_modules", "dist", "build", "coverage", "target", "vendor", "venv", "__pycache__"])
 METHODS = frozenset(["get", "put", "post", "delete", "options", "head", "patch", "trace"])
-TARGET = re.compile(r"^([A-Za-z0-9][^:=#%\t]*?)\s*::?(?!=)", re.M)
+TARGET = re.compile(r"^([A-Za-z0-9][^:=#%\t\n]*?)[ ]*::?(?!=)", re.M)
 SUITE = re.compile(r"\s*(?:<\?xml[^>]*\?>\s*)?<testsuites?\b")
 Row = tuple[str, str]
 
@@ -49,7 +49,10 @@ def _python(text: str) -> Iterator[Row]:
 
 
 def _schema(text: str) -> Iterator[Row]:
-    paths = json.loads(text).get("paths", {})
+    data = json.loads(text)
+    if not {"openapi", "swagger"} & set(data):
+        return
+    paths = data.get("paths", {})
     count = sum(len(METHODS & set(path)) for path in paths.values())
     yield "API schema", f"{plural(len(paths), 'path')} with {plural(count, 'operation')}"
 
@@ -60,7 +63,7 @@ def _results(text: str) -> Iterator[Row]:
 
 def _tests(text: str) -> Iterator[Row]:
     if SUITE.match(text):
-        tests, failures = (len(re.findall(rf"<{tag}\b", text)) for tag in ("testcase", "failure"))
+        tests, failures = (len(re.findall(rf"<(?:{tags})\b", text)) for tags in ("testcase", "failure|error"))
         yield "test results", f"{plural(tests, 'test')} with {plural(failures, 'failure')}"
 
 
@@ -68,33 +71,34 @@ def _seen(kind: str) -> Callable[[str], Iterator[Row]]:
     return lambda _: iter([(kind, "found, not counted")])
 
 
-READERS: tuple[tuple[str, Callable[[str], Iterator[Row]]], ...] = (
-    (r"(GNU)?[Mm]akefile", _makefile),
-    (r"package\.json", _package),
-    (r"pyproject\.toml", _python),
-    (r".*(openapi|swagger).*\.json", _schema),
-    (r".*(openapi|swagger).*\.ya?ml", _seen("API schema")),
-    (r"[Jj]ustfile|Taskfile\.ya?ml", _seen("tasks")),
-    (r"results\.json", _results),
-    (r".*\.xml", _tests),
+READERS: tuple[tuple[str, str, Callable[[str], Iterator[Row]]], ...] = (
+    ("tasks", r"(GNU)?[Mm]akefile", _makefile),
+    ("tasks", r"package\.json", _package),
+    ("command line", r"pyproject\.toml", _python),
+    ("API schema", r".*(openapi|swagger).*\.json", _schema),
+    ("API schema", r".*(openapi|swagger).*\.ya?ml", _seen("API schema")),
+    ("tasks", r"[Jj]ustfile|Taskfile\.ya?ml", _seen("tasks")),
+    ("results", r"results\.json", _results),
+    ("test results", r".*\.xml", _tests),
 )
 
 
 def sources(root: Path) -> tuple[list[str], bool]:
     found: dict[str, list[str]] = {kind: [] for kind in KINDS}
-    faults, files = [], _files(root)
+    right, files = True, _files(root)
     for path in files:
-        for pattern, reader in READERS:
+        for of, pattern, reader in READERS:
             if not re.fullmatch(pattern, path.name):
                 continue
             try:
                 for kind, text in reader(read(path)):
                     found[kind].append(f"{rel(root, path)}, {text}")
             except (ValueError, AttributeError, TypeError):
-                faults.append(f"cannot read: {rel(root, path)}")
+                right = False
+                found[of].append(f"{rel(root, path)}, found, cannot read")
     folders = Counter(rel(root, path.parent) for path in files if path.suffix in {".md", ".mdx"})
     found["documents"] = [f"{name}, {plural(number, 'file')}" for name, number in sorted(folders.items())]
     lines = [f"{kind}: {item}" for kind in KINDS for item in found[kind] or ["none found"]]
     count, empty = sum(map(len, found.values())), sum(not items for items in found.values())
     lost = f"{plural(empty, 'kind')} with none"
-    return [*lines, *faults, f"docs sources: {plural(count, 'source')}, {lost}"], bool(count) and not faults
+    return [*lines, f"docs sources: {plural(count, 'source')}, {lost}"], bool(count) and right

@@ -25,6 +25,19 @@ def test_an_element_that_closes_itself_holds_no_text_in_a_drawing_only() -> None
     assert page.ids["b"].raw() == "yz"
 
 
+def test_a_page_can_leave_out_the_end_of_a_paragraph_and_of_a_list_item() -> None:
+    page = Page("a.html", "<ul>" + "<li><p>a" * 3000 + "</ul><dl><dt>b<dd>c<dt>d</dl><p>e<div>f</div>")
+    assert {node.parent.tag for node in page.tags("li") if node.parent} == {"ul"}
+    assert {node.parent.tag for node in page.tags("dt", "dd") if node.parent} == {"dl"}
+    assert [node.raw() for node in page.tags("p")][-1] == "e"
+
+
+def test_many_open_elements_stop_nothing() -> None:
+    page = Page("a.html", "<div>" * 3000 + "a")
+    assert page.words == ((1, "a"),)
+    assert page.nodes[0].raw() == "a"
+
+
 def test_a_lost_end_tag_changes_no_other_element() -> None:
     page = Page("a.html", "<main></p><p>a</main><footer>b</footer>")
     assert [node.raw() for node in page.tags("footer")] == ["b"]

@@ -51,7 +51,9 @@ The facts of a component live in its npm package, because each app can have anot
 - **Twin modules:** 14 modules are the same as in the Svelte and React plugins, except for the names. The list `TWINS` in `tests/test_marketplace.py` names them, and a test compares them. A second test compares the tables of `rules_markup.py` for plain HTML. Change all 3 copies in 1 change.
 - **No facts:** the commands `audit` and `facts` exit 1. Nothing was checked, so it is not a pass.
 - **Not checked:** `docs check` names `LD-28` with no `--data` and `LD-30` with no `--root`. If the option is given and the check cannot run, the exit code is 1.
-- **Size of the scripts:** `LD-34` follows the static imports. It does not count a script that `import()` loads later.
+- **Results:** `LD-28` reads the value next to the name: the first `dd`, the cells of the same row or the next element. It accepts a rounded number, a share as a percentage and a separator in the thousands.
+- **Paths:** `LD-29` compares the case of each letter, because GitHub Pages does. A file system on macOS does not.
+- **Size of the scripts:** `LD-34` follows the static imports and the scripts of an `astro-island`. It does not count a script that `import()` loads later.
 - **Not read:** a `<style lang="scss">` block gets a line `not read` and exit 1.
 - **Not known is not a pass:** `theme` prints `?` for a ratio that it cannot compute, and a finding with the reason.
 - **Sizes:** `TH-03` is only for a colour that a mode sets or a pair reads. A size on 1 part of the page, such as `--ui-width-text`, changes no ratio.

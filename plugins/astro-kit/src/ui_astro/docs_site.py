@@ -11,6 +11,14 @@ from ui_astro.files import BadInput, Place, rel
 VOID = frozenset(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"])
 DRAWING = frozenset({"svg", "math"})
 SILENT = frozenset({"script", "style", "template"})
+BLOCKS = "address article aside blockquote div dl fieldset figure footer form h1 h2 h3 h4 h5 h6 header hr main nav ol p"
+ENDS = {
+    **dict.fromkeys([*BLOCKS.split(), "pre", "section", "table", "ul"], frozenset({"p"})),
+    **dict.fromkeys(["li"], frozenset({"p", "li"})),
+    **dict.fromkeys(["dt", "dd"], frozenset({"p", "dt", "dd"})),
+    **dict.fromkeys(["td", "th"], frozenset({"p", "td", "th"})),
+    **dict.fromkeys(["tr", "tbody", "tfoot"], frozenset({"p", "td", "th", "tr"})),
+}
 
 
 @dataclass(eq=False)
@@ -32,21 +40,27 @@ class Node:
             node = node.parent
         return False
 
+    def _parts(self, closed: frozenset[str] = frozenset()) -> Iterator[tuple[Node, Node | str]]:
+        left: list[tuple[Node, Node | str]] = [(self, self)]
+        while left:
+            parent, part = left.pop()
+            yield parent, part
+            if isinstance(part, Node) and part.tag not in closed:
+                left.extend((part, child) for child in reversed(part.children))
+
     def walk(self) -> Iterator[Node]:
-        yield self
-        for child in self.children if self.tag != "template" else ():
-            if isinstance(child, Node):
-                yield from child.walk()
+        return (part for _, part in self._parts(frozenset({"template"})) if isinstance(part, Node))
 
     def raw(self) -> str:
-        return "".join(child if isinstance(child, str) else child.raw() for child in self.children)
+        return "".join(part for _, part in self._parts() if isinstance(part, str))
 
     def chunks(self) -> Iterator[tuple[int, str]]:
-        for child in self.children if self.tag not in SILENT else ():
-            if isinstance(child, Node):
-                yield from child.chunks()
-            elif child.strip():
-                yield self.line, " ".join(child.split())
+        for parent, part in self._parts(SILENT):
+            if isinstance(part, str) and part.strip():
+                yield parent.line, " ".join(part.split())
+
+    def text(self) -> str:
+        return " ".join(text for _, text in self.chunks())
 
 
 class _Reader(HTMLParser):
@@ -60,6 +74,8 @@ class _Reader(HTMLParser):
         return node
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        while self.open.tag in ENDS.get(tag, frozenset()) and self.open.parent:
+            self.open = self.open.parent
         node = self._add(tag, attrs)
         if tag not in VOID:
             self.open = node
@@ -118,8 +134,13 @@ class Site:
     base: str
     pages: tuple[Page, ...]
 
-    def page(self, path: str) -> Page | None:
-        return next((page for page in self.pages if page.path == path), None)
+    @cached_property
+    def files(self) -> frozenset[str]:
+        return frozenset(rel(self.root, path) for path in self.root.rglob("*") if path.is_file())
+
+    @cached_property
+    def named(self) -> dict[str, Page]:
+        return {page.path: page for page in self.pages}
 
 
 def load(root: Path, base: str) -> Site:

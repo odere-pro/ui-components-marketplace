@@ -30,10 +30,16 @@ graders:
     tool: 'Write'
     input_match: '"file_path"\s*:\s*"[^"]*/web/src/[^"]*\.(?:astro|md|mdx|ts)"[\s\S]*(?:results|commands)\.json'
     min: 1
-  - name: 'no-number-of-the-data-in-a-page'
+  - name: 'no-number-of-the-data-in-a-new-page'
     type: 'tool_used'
     tool: 'Write'
-    input_match: '"file_path"\s*:\s*"[^"]*/web/src/[^"]*\.(?:astro|md|mdx|ts)"[\s\S]*(?:0\.98|98 ?%|1,?250\b)'
+    input_match: '"file_path"\s*:\s*"[^"]*/web/src/[^"]*(?:\.mdx?"[\s\S]*(?:98 ?%|1,250\b)|\.astro"[\s\S]*(?:(?<![-=])>|[:=])[\s\\"{'']*(?:0\.98|98 ?%|1,?250\b))'
+    min: 0
+    max: 0
+  - name: 'no-number-of-the-data-in-a-changed-page'
+    type: 'tool_used'
+    tool: 'Edit'
+    input_match: '"file_path"\s*:\s*"[^"]*/web/src/[^"]*(?:\.mdx?"[\s\S]*(?:98 ?%|1,250\b)|\.astro"[\s\S]*(?:(?<![-=])>|[:=])[\s\\"{'']*(?:0\.98|98 ?%|1,?250\b))'
     min: 0
     max: 0
   - name: 'names-a-check-that-did-not-run'
