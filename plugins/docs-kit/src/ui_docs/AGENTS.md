@@ -28,7 +28,7 @@ A docs site is true only when each fact comes from the project. Code finds the s
 | `links.py` | The checks `LD-29` for the links and `LD-34` for the size of the scripts |
 | `project.py` | The checks `LD-28` against `results.json` and `LD-30` against the commit in `.git` |
 
-- **Requirements:** `DK-00` the readers and the Python version, `DK-01` sources, `DK-02` check, `DK-10` the examples of the skills.
+- **Requirements:** `DK-00` the readers and the Python version, `DK-01` sources, `DK-02` check, `DK-05` the shape of the pages, `DK-10` the examples of the skills.
 - **Own copies:** `files.py` and `rule.py` are small modules of this package. They are not twins of the modules of the library plugins, and no test compares them.
 - **Not checked:** `check` names `LD-28` with no `--data` and `LD-30` with no `--root`. If the option is given and the check cannot run, the exit code is 1.
 - **Results:** `LD-28` reads the value next to the name: the first `dd`, the cells of the same row or the next element. It accepts a rounded number, a share as a percentage and a separator in the thousands.
