@@ -1,0 +1,16 @@
+---
+import Markdown from '@odere-pro/ui-components-kit-astro/Markdown.astro';
+import { markdown } from '@odere-pro/ui-components-kit-core';
+import { parseMarkdown } from '@odere-pro/ui-components-kit-markdown';
+
+interface Props {
+  text: string;
+  id: string;
+}
+
+const { text, id } = Astro.props;
+const tree = parseMarkdown(text, { idPrefix: id });
+const texts = { ...markdown.fixtures.default.texts, headingLink: 'Link to {heading}' };
+---
+
+<Markdown id={id} tree={tree} texts={texts} level={2} omitTitle />

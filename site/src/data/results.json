@@ -1,0 +1,29 @@
+{
+  "results": [
+    {
+      "name": "Plugins",
+      "value": 6,
+      "source": ".claude-plugin/marketplace.json"
+    },
+    {
+      "name": "Skills",
+      "value": 39,
+      "source": "plugins/*/skills"
+    },
+    {
+      "name": "Eval cases",
+      "value": 171,
+      "source": "plugins/*/evals"
+    },
+    {
+      "name": "Plugin commands",
+      "value": 20,
+      "source": "plugins/*/src"
+    },
+    {
+      "name": "Decisions",
+      "value": 5,
+      "source": "docs/adr"
+    }
+  ]
+}

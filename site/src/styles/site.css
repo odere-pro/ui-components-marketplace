@@ -1,0 +1,155 @@
+.side {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--ui-space-5);
+  min-block-size: calc(100dvh - var(--ui-space-7) - var(--ui-space-6));
+}
+.side-name {
+  color: var(--ui-color-text);
+}
+.side-search {
+  align-self: flex-start;
+  white-space: nowrap;
+}
+.side-foot {
+  position: sticky;
+  inset-block-end: calc(-1 * var(--ui-space-6));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ui-space-4);
+  margin-block: auto calc(-1 * var(--ui-space-6));
+  padding-block: var(--ui-space-5) var(--ui-space-6);
+  background: var(--ui-color-side);
+}
+.side-bar {
+  inline-size: 100%;
+}
+.side-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--ui-space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.side [data-ui-app-nav] [data-part='link'] > span {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.side-list,
+.search-again {
+  display: none;
+}
+@container ui-frame (width >= 880px) {
+  :root[data-left-collapsed] .search-again {
+    display: inline-flex;
+  }
+}
+@container ui-frame (width < 880px) {
+  .side {
+    flex: 1;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--ui-space-4);
+    min-inline-size: 0;
+    min-block-size: 0;
+  }
+  .side-search {
+    order: 1;
+    align-self: center;
+    margin-inline-start: auto;
+  }
+  .side-foot {
+    position: static;
+    flex: none;
+    order: 2;
+    margin: 0;
+    padding: 0 var(--ui-space-5) 0 0;
+    background: none;
+  }
+  .side-name,
+  .side-parts,
+  .side-bar,
+  .side-links {
+    display: none;
+  }
+  .side-list {
+    display: inline-flex;
+  }
+}
+
+:root .docs-frame[data-ui-side-controls] > [data-part$='-toggle'] > button[aria-expanded='true'],
+:root .side .mode button[aria-pressed='true'] {
+  background: var(--ui-color-fill-quiet);
+  color: var(--ui-color-text);
+  forced-color-adjust: auto;
+}
+:root .docs-frame[data-ui-side-controls] > [data-part$='-toggle'] > button[aria-expanded='true'] > svg,
+:root .side .mode button[aria-pressed='true'] > svg {
+  color: var(--ui-color-text);
+}
+:root .docs-frame[data-ui-side-controls] > [data-part$='-toggle'] > button[aria-expanded='true'] > svg {
+  background: linear-gradient(currentcolor, currentcolor) no-repeat 3px 4px / 3px 8px;
+}
+:root .docs-frame[data-ui-side-controls] > [data-part='right-toggle'] > button[aria-expanded='true'] > svg {
+  background-position: 10px 4px;
+}
+
+.mode svg {
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+.mode .mode-moon path {
+  fill: currentcolor;
+  stroke: none;
+}
+.mode [aria-pressed='true'] .mode-moon,
+.mode [aria-pressed='false'] .mode-sun {
+  display: none;
+}
+
+.content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ui-space-8);
+}
+.block {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ui-space-5);
+}
+.block > :is(p, ul, ol) {
+  margin: 0;
+}
+.diagram {
+  block-size: auto;
+  max-inline-size: 100%;
+  font-family: var(--ui-font-sans);
+  font-size: var(--ui-type-small-size);
+  text-anchor: middle;
+}
+.diagram text {
+  fill: var(--ui-color-muted);
+}
+.diagram [data-name] {
+  fill: var(--ui-color-text);
+  font-size: var(--ui-type-body-size);
+  font-weight: var(--ui-type-label-weight);
+}
+.diagram rect {
+  fill: var(--ui-color-surface);
+  stroke: var(--ui-color-subtle);
+}
+.diagram marker path {
+  fill: var(--ui-color-subtle);
+}
+.diagram [data-part='calls'] > path {
+  fill: none;
+  stroke: var(--ui-color-subtle);
+}

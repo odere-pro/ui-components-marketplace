@@ -1,0 +1,16 @@
+---
+import Part from '@odere-pro/ui-components-kit-astro/Part.astro';
+import PartMenu from '@odere-pro/ui-components-kit-astro/PartMenu.astro';
+import { entries, part } from '../lib/page';
+
+interface Props {
+  id: string;
+}
+
+const one = part(Astro.props.id);
+---
+
+<Part id={one.id} number={one.number} kicker="" title={one.title} showNumber level={2}>
+  <PartMenu label="In this part" navLabel={`In this part: ${one.title}`} items={entries(one)} />
+  <slot />
+</Part>

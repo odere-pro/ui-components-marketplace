@@ -1,0 +1,97 @@
+---
+import '@odere-pro/ui-components-kit-css/theme.css';
+import '../styles/site.css';
+import Button from '@odere-pro/ui-components-kit-astro/Button.astro';
+import Frame from '@odere-pro/ui-components-kit-astro/Frame.astro';
+import Kicker from '@odere-pro/ui-components-kit-astro/Kicker.astro';
+import Link from '@odere-pro/ui-components-kit-astro/Link.astro';
+import PageFoot from '@odere-pro/ui-components-kit-astro/PageFoot.astro';
+import ProgressBar from '@odere-pro/ui-components-kit-astro/ProgressBar.astro';
+import SearchDialog from '@odere-pro/ui-components-kit-astro/SearchDialog.astro';
+import textFont from '../../node_modules/@odere-pro/ui-components-kit-css/fonts/geist/Geist-Variable.woff2?url';
+import { withBase } from '../lib/base';
+import { links, pageFoot, searchFor, searchId, siteName } from '../lib/page';
+
+interface Props {
+  title: string;
+  description: string;
+  isHome: boolean;
+}
+
+const { title, description, isHome } = Astro.props;
+const CSP =
+  "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'";
+const opener = { 'data-ui-search-open': searchId, 'aria-haspopup': 'dialog' } as const;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content={CSP} />
+    <script is:inline src={withBase('mode.js')}></script>
+    <script is:inline src={withBase('columns.js')}></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <link rel="preload" href={textFont} as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <Frame class="docs-frame" leftLabel="Site" rightLabel="On this page" skipLabel="Skip to the content" sideControls rightWideOnly>
+      <div slot="left" class="side">
+        <Kicker text={siteName} class="side-name" />
+        <Button label="Search" class="side-search" {...opener} />
+        <slot name="nav" />
+        <div class="side-foot">
+          {
+            isHome && (
+              <ProgressBar
+                class="side-bar"
+                label="Read so far"
+                value={0}
+                text="0%"
+                template="{percent}%"
+                variant="dotted"
+              />
+            )
+          }
+          <ul class="side-links">
+            {
+              links.map(({ label, href }) => (
+                <li>
+                  <Link href={href} label={label} external externalHint="(opens in a new tab)" />
+                </li>
+              ))
+            }
+          </ul>
+          <div class="mode" data-ui-mode>
+            <Button label="Dark mode" iconAlone pressed={false} hidden>
+              <svg class="mode-moon" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16">
+                <path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7Z"></path>
+              </svg>
+              <svg class="mode-sun" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16">
+                <circle cx="8" cy="8" r="3"></circle>
+                <path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6 13 13M3 13l1.4-1.4M11.6 4.4 13 3"></path>
+              </svg>
+            </Button>
+          </div>
+        </div>
+      </div>
+      <Fragment slot="header"><slot name="header" /></Fragment>
+      <div class="content">
+        <Button label="Search the docs" class="search-again" {...opener} />
+        <SearchDialog id={searchId} {...searchFor(isHome)} />
+        <slot />
+        <PageFoot {...pageFoot} />
+      </div>
+      <Fragment slot="right"><slot name="right" /></Fragment>
+    </Frame>
+    <script>
+      import { mode } from '@odere-pro/ui-components-kit-core';
+
+      mode.bindModeSwitches(document, mode.browserEnv(window));
+    </script>
+  </body>
+</html>
