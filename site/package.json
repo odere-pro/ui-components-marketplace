@@ -1,0 +1,24 @@
+{
+  "name": "ui-components-marketplace-docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "astro build",
+    "check": "astro check",
+    "dev": "astro dev --port 4391",
+    "preview": "astro preview --port 4391"
+  },
+  "dependencies": {
+    "@odere-pro/ui-components-kit-astro": "1.0.0",
+    "@odere-pro/ui-components-kit-core": "1.0.0",
+    "@odere-pro/ui-components-kit-css": "1.0.0",
+    "@odere-pro/ui-components-kit-icons": "1.0.0",
+    "@odere-pro/ui-components-kit-markdown": "1.0.0",
+    "astro": "7.5.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@types/node": "^22.15.3",
+    "typescript": "^5.9.3"
+  }
+}

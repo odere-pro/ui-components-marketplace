@@ -1,0 +1,55 @@
+---
+import AppNav from '@odere-pro/ui-components-kit-astro/AppNav.astro';
+import Breadcrumbs from '@odere-pro/ui-components-kit-astro/Breadcrumbs.astro';
+import Markdown from '@odere-pro/ui-components-kit-astro/Markdown.astro';
+import Toc from '@odere-pro/ui-components-kit-astro/Toc.astro';
+import { markdown } from '@odere-pro/ui-components-kit-core';
+import { parseMarkdown } from '@odere-pro/ui-components-kit-markdown';
+import DocsSite from '../../layouts/DocsSite.astro';
+import { decisions, type Decision } from '../../lib/data';
+import { documentHref, homeHref, repository, siteName } from '../../lib/page';
+
+export function getStaticPaths() {
+  return decisions.map((one) => ({ params: { slug: one.slug }, props: { one } }));
+}
+
+interface Props {
+  one: Decision;
+}
+
+const { one } = Astro.props;
+const slugs = new Set(decisions.map(({ slug }) => slug));
+const resolve = (address: string): string => {
+  const [path = '', hash = ''] = address.split('#');
+  const slug = path.replace(/\.md$/, '');
+  if (slugs.has(slug)) return `${documentHref(slug)}${hash ? `#${hash}` : ''}`;
+  if (/^[a-z][a-z0-9+.-]*:|^#/i.test(address)) return address;
+  return new URL(address, `${repository}/blob/main/docs/adr/`).href;
+};
+const tree = parseMarkdown(one.text, { resolve });
+const texts = { ...markdown.fixtures.default.texts, headingLink: 'Link to {heading}' };
+const items = decisions.map(({ slug, title }) => ({
+  label: title,
+  href: documentHref(slug),
+  ...(slug === one.slug ? { current: true } : {}),
+}));
+---
+
+<DocsSite title={`${one.title} | ${siteName} docs`} description={one.description} isHome={false}>
+  <AppNav slot="nav" label="Documents" menuLabel="List of documents" items={items} />
+  <Breadcrumbs label="Path" items={[{ label: `${siteName} docs`, href: homeHref }, { label: one.title }]} />
+  <Markdown id="document" tree={tree} texts={texts} part="1" />
+  <Toc slot="right" part="1" label={`Sections of ${one.title}`} items={tree.sections} />
+</DocsSite>
+
+<script>
+  const nameCutLabels = () => {
+    for (const link of document.querySelectorAll<HTMLElement>('.side [data-ui-app-nav] [data-part="link"]')) {
+      const text = link.querySelector('span');
+      if (text !== null && text.scrollWidth > text.clientWidth) link.title = text.textContent ?? '';
+      else link.removeAttribute('title');
+    }
+  };
+  void document.fonts.ready.then(nameCutLabels);
+  window.addEventListener('resize', nameCutLabels);
+</script>

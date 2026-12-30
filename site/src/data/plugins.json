@@ -1,0 +1,224 @@
+[
+  {
+    "name": "astro-kit",
+    "version": "1.0.5",
+    "description": "Skills to build an Astro app with the @odere-pro components: set up, build, compose, theme, check, test, debug and upgrade. They read the facts of the installed version, so the advice fits the app.",
+    "dependencies": [
+      "design-principles",
+      "storybook-kit"
+    ],
+    "skills": [
+      {
+        "name": "astro-build",
+        "description": "Pick the @odere-pro/ui-components-kit-astro component for 1 need on a page and write it with its real props, with the empty, error, loading and long-text states. Use when asked to add or change 1 part of a page in an Astro app that uses @odere-pro, such as a button, a form, a select, a file upload, a menu, a table or a dialog, or when asked which @odere-pro component or prop to use. For a whole screen, use astro-compose."
+      },
+      {
+        "name": "astro-check",
+        "description": "Review the pages of an Astro app that uses @odere-pro and report the faults first: plain HTML where a component exists, fixed colours and sizes, wrong heading levels, missing labels, wrong props and more than 1 seal. Use when asked to review, audit or check a page or an app that uses the @odere-pro components. It changes no file before the owner picks."
+      },
+      {
+        "name": "astro-compose",
+        "description": "Build a whole screen of an Astro app from the @odere-pro patterns and join the events of its parts. Use when asked for an app screen, a dashboard, a chat with an agent, an agent task view, a document page or a table with a filter in an app that uses @odere-pro, or to make the parts of a screen work together. For 1 part, use astro-build."
+      },
+      {
+        "name": "astro-debug",
+        "description": "Find the cause when a part of a page does not work in an Astro app that uses @odere-pro: a filter, a button or a table does not show, it has no style, the mode is wrong or flashes, the build stops with a message about a prop, an event does not arrive, or a part stops after a page change. Use when something on a page of such an app is missing, is broken, looks wrong or does nothing, also when the request does not name @odere-pro or a component."
+      },
+      {
+        "name": "astro-setup",
+        "description": "Install the @odere-pro packages in an Astro app, import the theme 1 time, set the language and the dark or light mode, and prove 1 component on a page. Use when asked to add, install or set up the @odere-pro components in a new or existing Astro app, or to give an app its first mode switch."
+      },
+      {
+        "name": "astro-test",
+        "description": "Test a page of an Astro app that uses the @odere-pro components: the type check and the build, a browser test, the keyboard, the accessibility rules, 2 narrow widths and both modes. Use when asked to write, add or run tests for such a page, or to test its forms, dialogs or mode switch. For the story tests of a Storybook, use a Storybook skill."
+      },
+      {
+        "name": "astro-theme",
+        "description": "Change the colours, spaces, corners, widths and type of the @odere-pro components with the --ui- variables, for the dark and the light mode, and compute each contrast ratio in code. Use when asked to brand, recolour or restyle an app that uses @odere-pro, to change its accent colour, or to check if its colours have enough contrast."
+      },
+      {
+        "name": "astro-upgrade",
+        "description": "Move an Astro app to a new version of the @odere-pro packages: read the installed and the new version, the changelogs and the changed facts, change the code and run the checks. Use when asked to update, upgrade or bump @odere-pro packages, or when an app has 2 versions of them. For the upgrade of Astro itself, use the Astro guide."
+      }
+    ],
+    "evals": 33
+  },
+  {
+    "name": "design-principles",
+    "version": "0.3.1",
+    "description": "Skills to design and review an interface: a screen, its states and words, its contrast, and an interface for an agent. Each principle has a primary source. They work with any framework.",
+    "dependencies": [],
+    "skills": [
+      {
+        "name": "design-agent-ui",
+        "description": "Design the interface around an AI agent: a chat, a task list, the activity of its tools, an approval, a result to accept or a run that failed, so that the user sees progress, keeps control, can judge the result and can undo it. Use when asked to design or improve how people start, watch, stop, approve, correct or trust the work of an agent, an assistant or a copilot, in any framework. Use it also for the question when an assistant with tools must ask before it acts, or what people see while it works. Not for the code of the agent, its prompts or its tools, and not for a screen with no AI in it (design-screen)."
+      },
+      {
+        "name": "design-colour",
+        "description": "Choose, name and check the colours of an interface by role, in light and dark mode, with a contrast ratio that code computes. Use when asked for a palette, a colour scheme, colour roles or colour variables, a dark mode, an accent or a status colour, or when asked if a colour pair has enough contrast or passes WCAG, in any framework. Not for a review of a whole screen (design-review), not for the colours of a chart, and not for the theme file of a component library that has its own theme skill."
+      },
+      {
+        "name": "design-review",
+        "description": "Review an existing interface against sourced design principles: a screen, a mock-up, a screenshot or the code of a page or a component, in any framework. It ranks the findings, the worst first, each with the place, the principle, the source, the effect on the user and a fix, and it says what it was not able to see. Use when asked to review, critique or assess a design, to check usability or accessibility, or to say what is wrong with how a page looks, reads or works. It reports and changes no file. Not for a plan of a new screen (design-screen), not for one colour pair (design-colour), not for the stories or the setup of a Storybook, and not for code quality."
+      },
+      {
+        "name": "design-screen",
+        "description": "Turn a need into a plan for one screen, page, form or flow before any code exists: the user and the job, the one main action, the content in order, the layout, each state, the words, the keyboard path and a phone width. Use when asked to plan, design, sketch or lay out a new or changed screen, or to decide what goes on it and in which order, for any framework. Not for a screen that exists and needs a judgement (design-review), not for a palette (design-colour) and not for a chat or an agent interface (design-agent-ui)."
+      }
+    ],
+    "evals": 13
+  },
+  {
+    "name": "docs-kit",
+    "version": "0.1.1",
+    "description": "Skills to make, check and publish a live docs site for any repository with the @odere-pro components: 1 scroll page with a fixed thread, each fact from the code, and a publish step for GitHub Pages. Astro is the default, and Svelte and React are variants.",
+    "dependencies": [
+      "astro-kit",
+      "design-principles"
+    ],
+    "skills": [
+      {
+        "name": "live-docs",
+        "description": "Make a live docs site for a repository in one shot with the @odere-pro components, in Astro, Svelte or React. The site is 1 scroll page: a landing area, then the parts Idea and results, How it works, Architecture, Documentation and FAQ. Each fact comes from the code. Use when asked for live docs, life docs, a docs site, a project site, a page that explains this repository, or docs that stay in step with the code, or to add or change 1 part of such a site. To check a site and change no file, use live-docs-check. To put the site online, use live-docs-publish. For 1 screen of an app, use the compose skill of the library plugin. For the docs pages of a Storybook, use a Storybook skill."
+      },
+      {
+        "name": "live-docs-check",
+        "description": "Check a live docs site against its spec file, the fixed shape and the facts of the project, and report each fault with its code, its page and its line. Use when asked to check, review or audit the live docs or a docs site, or when asked if the docs are still true. It reports and changes no file. To make or correct the site, use live-docs. For the look of 1 screen, use a design review skill. For a Storybook, use a Storybook skill."
+      },
+      {
+        "name": "live-docs-publish",
+        "description": "Publish the live docs site of a repository to GitHub Pages: the workflow, the sub-folder, 1 question to the owner, then the branch, the pull request and the check of the live address. Use when asked to publish, deploy or put online the live docs, the docs site or the project site of a repository. Not for an app or a blog that is not the live docs site: answer that request with no skill. If the repository has a Pages workflow for another site, the skill stops and asks."
+      }
+    ],
+    "evals": 21
+  },
+  {
+    "name": "react-kit",
+    "version": "1.0.3",
+    "description": "Skills to build a React app with the @odere-pro components: set up, build, compose, theme, review, test, debug and upgrade. They read the facts of the installed version, so the advice fits the app.",
+    "dependencies": [
+      "design-principles",
+      "storybook-kit"
+    ],
+    "skills": [
+      {
+        "name": "react-build",
+        "description": "Pick the @odere-pro/ui-components-kit-react component for 1 need on a page and write it with its real props, content and events, with the empty, error, loading and long-text states. Use when asked to add or change 1 part of a page in a React app that uses @odere-pro, such as a button, a form, a select, a file upload, a menu, a table or a dialog, or when asked which @odere-pro component or prop to use. For a whole screen, use react-compose."
+      },
+      {
+        "name": "react-compose",
+        "description": "Build a whole screen of a React app from the @odere-pro patterns and join its parts with state and events. Use when asked for an app screen, a dashboard, a chat with an agent, an agent task view, a document page or a table with a filter in an app that uses @odere-pro, or to make the parts of a screen work together. For 1 part, use react-build."
+      },
+      {
+        "name": "react-debug",
+        "description": "Find the cause when a part of a page does not work in a React app that uses @odere-pro: a filter, a button or a table does not show, a text in a component is gone, it has no style, the mode is wrong or flashes, the page is empty, an event does not arrive, a field does not take the text, or a part shows the data of the last page. Use when something on a page of such an app is missing, is broken, looks wrong or does nothing, also when the request does not name @odere-pro or a component."
+      },
+      {
+        "name": "react-review",
+        "description": "Review the pages of a React app that uses @odere-pro and report the faults first: plain HTML where a component exists, events, content and form values that React drops with no error, fixed colours and sizes, wrong heading levels, missing labels, wrong props and more than 1 seal. Use when asked to review, audit or check a page or a React app that uses the @odere-pro components. It changes no file before the owner picks."
+      },
+      {
+        "name": "react-setup",
+        "description": "Install the @odere-pro packages in a React app, import the theme 1 time, set the language and the dark or light mode, and prove 1 component on a page. Use when asked to add, install or set up the @odere-pro components in a new or existing React app, or to give an app its first mode switch."
+      },
+      {
+        "name": "react-test",
+        "description": "Test a page of a React app that uses the @odere-pro components: the type check and the build, a browser test, the keyboard, the accessibility rules, 2 narrow widths, both modes and a page change. Use when asked to write, add or run tests for such a page, or to test its forms, dialogs or mode switch. For the story tests of a Storybook, use a Storybook skill."
+      },
+      {
+        "name": "react-theme",
+        "description": "Change the colours, spaces, corners, widths and type of the @odere-pro components with the --ui- variables in a React app, for the dark and the light mode, and compute each contrast ratio in code. Use when asked to brand, recolour or restyle a React app that uses @odere-pro, to change its accent colour, or to check if its colours have enough contrast."
+      },
+      {
+        "name": "react-upgrade",
+        "description": "Move a React app to a new version of the @odere-pro packages: read the installed and the new version, the changelogs and the changed facts, change the code and run the checks. Use when asked to update, upgrade or bump @odere-pro packages in a React app, or when it has 2 versions of them. For the upgrade of React itself, use its guide."
+      }
+    ],
+    "evals": 34
+  },
+  {
+    "name": "storybook-kit",
+    "version": "0.3.4",
+    "description": "Skills to set up, design, write, test, debug, audit, upgrade and extend a Storybook. They use the instructions of the installed Storybook first, then dated references. Four commands give the facts of the project, a ranked audit, the prop values with no story and a source check.",
+    "dependencies": [],
+    "skills": [
+      {
+        "name": "storybook-audit",
+        "description": "Review an existing Storybook and rank what to improve, with evidence for each finding. Use when asked to review, audit, assess, clean up or improve a Storybook or its set of stories, or when asked what is missing in it. It reports first and changes files only after the owner picks findings."
+      },
+      {
+        "name": "storybook-config",
+        "description": "Set up Storybook in a project or change its configuration: framework, builder, addons, themes, viewports, docs addon, autodocs, MDX pages, monorepo and publish. Use when asked to add or install Storybook, to edit .storybook/main or preview, to add a theme switch or docs pages, to deploy a Storybook, or to finish the open items of its Guide page. Not for one story, and not for a version change."
+      },
+      {
+        "name": "storybook-debug",
+        "description": "Find the cause of a Storybook fault from its symptom and correct it. Use when a canvas is blank, a story does not render, the Storybook dev server or build fails, a story test fails or is flaky, addons or versions conflict, styles are missing or wrong in Storybook, or the static build differs from dev."
+      },
+      {
+        "name": "storybook-design",
+        "description": "Plan what a Storybook shows before anyone writes a story: which states of a component get a story, the texts and data in them, the names and the order in the sidebar, the docs page, the modes and widths, and when a whole screen or a flow gets a story. Use when asked to plan, design, choose or organise the stories of a component or a library, which stories a component needs, which prop values have no story yet, how to group the sidebar, or what each story must show. The result is a story plan, not code. Not to write the stories, not to rank the faults of a Storybook, and not to design an interface."
+      },
+      {
+        "name": "storybook-extend",
+        "description": "Extend or customise a Storybook for a project need: decorators, toolbar switches, panels, local addons, presets, custom indexers, a published addon, or a framework or renderer package. Use when asked to write a Storybook addon, to add a panel, a toolbar button or a global switch, to wrap all stories, or to support a UI framework that Storybook does not support."
+      },
+      {
+        "name": "storybook-migrate",
+        "description": "Upgrade Storybook to a new version and take it through the breaking changes: order of majors, automigrations, codemods, manual changes, check and rollback. Use when asked to upgrade, update or migrate Storybook, to move from version 8, 9 or 10 to 11, or to correct code that uses an option that a new Storybook version removed."
+      },
+      {
+        "name": "storybook-stories",
+        "description": "Write or change Storybook stories and their docs for a UI component: one story for each state, args, play functions, mocks and names. Use when asked to add a story, to cover a state or variant, or to document a component, and when a UI component is added or changed in a project that has a Storybook. Not for a story that fails."
+      },
+      {
+        "name": "storybook-test",
+        "description": "Run and extend the tests of a Storybook: story tests in Vitest, interaction, accessibility, visual snapshots, coverage, CI and speed. Use when asked to test stories, to add accessibility checks or screenshot tests to a Storybook, to run its tests in CI, or to make them faster. Not for the cause of one failed or flaky test."
+      }
+    ],
+    "evals": 27
+  },
+  {
+    "name": "svelte-kit",
+    "version": "1.0.3",
+    "description": "Skills to build a Svelte or SvelteKit app with the @odere-pro components: set up, build, compose, theme, review, test, debug and upgrade. They read the facts of the installed version, so the advice fits the app.",
+    "dependencies": [
+      "design-principles",
+      "storybook-kit"
+    ],
+    "skills": [
+      {
+        "name": "svelte-build",
+        "description": "Pick the @odere-pro/ui-components-kit-svelte component for 1 need on a page and write it with its real props, snippets and events, with the empty, error, loading and long-text states. Use when asked to add or change 1 part of a page in a Svelte or SvelteKit app that uses @odere-pro, such as a button, a form, a select, a file upload, a menu, a table or a dialog, or when asked which @odere-pro component or prop to use. For a whole screen, use svelte-compose."
+      },
+      {
+        "name": "svelte-compose",
+        "description": "Build a whole screen of a Svelte or SvelteKit app from the @odere-pro patterns and join its parts with state and events. Use when asked for an app screen, a dashboard, a chat with an agent, an agent task view, a document page or a table with a filter in an app that uses @odere-pro, or to make the parts of a screen work together. For 1 part, use svelte-build."
+      },
+      {
+        "name": "svelte-debug",
+        "description": "Find the cause when a part of a page does not work in a Svelte or SvelteKit app that uses @odere-pro: a filter, a button or a table does not show, a text in a component is gone, it has no style, the mode is wrong or flashes, the page answers with error 500, an event does not arrive, or a part shows the data of the last page. Use when something on a page of such an app is missing, is broken, looks wrong or does nothing, also when the request does not name @odere-pro or a component."
+      },
+      {
+        "name": "svelte-review",
+        "description": "Review the pages of a Svelte or SvelteKit app that uses @odere-pro and report the faults first: plain HTML where a component exists, events and snippets that Svelte drops with no error, fixed colours and sizes, wrong heading levels, missing labels, wrong props and more than 1 seal. Use when asked to review, audit or check a page or a Svelte app that uses the @odere-pro components. It changes no file before the owner picks."
+      },
+      {
+        "name": "svelte-setup",
+        "description": "Install the @odere-pro packages in a Svelte or SvelteKit app, import the theme 1 time, set the language and the dark or light mode, and prove 1 component on a page. Use when asked to add, install or set up the @odere-pro components in a new or existing Svelte or SvelteKit app, or to give an app its first mode switch."
+      },
+      {
+        "name": "svelte-test",
+        "description": "Test a page of a Svelte or SvelteKit app that uses the @odere-pro components: the type check and the build, a browser test, the keyboard, the accessibility rules, 2 narrow widths, both modes and a page change. Use when asked to write, add or run tests for such a page, or to test its forms, dialogs or mode switch. For the story tests of a Storybook, use a Storybook skill."
+      },
+      {
+        "name": "svelte-theme",
+        "description": "Change the colours, spaces, corners, widths and type of the @odere-pro components with the --ui- variables in a Svelte or SvelteKit app, for the dark and the light mode, and compute each contrast ratio in code. Use when asked to brand, recolour or restyle a Svelte app that uses @odere-pro, to change its accent colour, or to check if its colours have enough contrast."
+      },
+      {
+        "name": "svelte-upgrade",
+        "description": "Move a Svelte or SvelteKit app to a new version of the @odere-pro packages: read the installed and the new version, the changelogs and the changed facts, change the code and run the checks. Use when asked to update, upgrade or bump @odere-pro packages in a Svelte app, or when it has 2 versions of them. For the upgrade of Svelte or SvelteKit itself, use their guides."
+      }
+    ],
+    "evals": 34
+  }
+]

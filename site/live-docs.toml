@@ -1,0 +1,136 @@
+framework = "astro"
+name = "ui-components-marketplace"
+lead = "A Claude Code marketplace of plugins that teach an agent to design, build, test and document user interfaces."
+
+[covers]
+command-line = "plugin-commands"
+api = "none"
+mcp = "none"
+
+[[link]]
+label = "LinkedIn"
+href = "https://www.linkedin.com/in/oleksander-derechei/"
+
+[[link]]
+label = "Blog"
+href = "https://medium.com/@odere.pub"
+
+[[link]]
+label = "Code"
+href = "https://github.com/odere-pro/ui-components-marketplace"
+
+[[link]]
+label = "Components"
+href = "https://github.com/odere-pro/ui-components-kit"
+
+[[part]]
+kind = "landing"
+title = "ui-components-marketplace"
+
+[[part.card]]
+title = "I want to install a plugin"
+text = "Add the marketplace and install the plugin for your framework."
+target = "how-it-works"
+
+[[part.card]]
+title = "I want to find a skill"
+text = "See each plugin, each skill and what it does."
+target = "skills"
+
+[[part.card]]
+title = "I work on this repository"
+text = "Find each make target and the rules of the gate."
+target = "make-targets"
+
+[[part.card]]
+title = "I want the decisions"
+text = "Read why the plugins are split as they are."
+target = "decisions"
+
+[[part]]
+kind = "idea"
+title = "Idea and results"
+
+[[part.section]]
+title = "What the plugins do for an agent"
+id = "what"
+block = "text"
+source = "README.md"
+
+[[part.section]]
+title = "The marketplace in numbers"
+id = "counts"
+block = "result-tiles"
+source = ".claude-plugin/marketplace.json"
+accept = ["Each tile reads site/src/data/results.json, and no number is in a page file"]
+
+[[part]]
+kind = "how-it-works"
+title = "How it works"
+
+[[part.section]]
+title = "Add the marketplace and install a plugin"
+id = "install"
+block = "steps-with-commands"
+source = "README.md"
+accept = ["Each command is in a CopyButton and runs as it is, with no part to replace"]
+
+[[part.section]]
+title = "Start a skill with a request"
+id = "start"
+block = "text"
+source = "plugins"
+
+[[part]]
+kind = "architecture"
+title = "Architecture"
+
+[[part.section]]
+title = "The parts of a plugin"
+id = "parts"
+block = "diagram-with-a-key"
+source = "AGENTS.md"
+accept = ["Each row of the key links to a section of the page"]
+
+[[part.section]]
+title = "The decisions"
+id = "decisions"
+block = "text"
+source = "docs/adr"
+
+[[part]]
+kind = "docs"
+title = "Documentation"
+
+[[part.section]]
+title = "The plugins and their skills"
+id = "skills"
+block = "data-table"
+source = ".claude-plugin/marketplace.json"
+accept = ["Each skill of each plugin has 1 row, and a press on the row opens its description"]
+
+[[part.section]]
+title = "The commands of the plugins"
+id = "plugin-commands"
+block = "command-reference"
+source = "plugins"
+accept = ["Each command module has 1 row, and a press on its command copies it"]
+
+[[part.section]]
+title = "The commands of the repository"
+id = "make-targets"
+block = "command-reference"
+source = "Makefile"
+accept = ["Each make target with a text after ## has 1 row, and a press on its command copies it"]
+
+[[part.section]]
+title = "API and MCP"
+id = "api-and-mcp"
+block = "text"
+source = "AGENTS.md"
+
+[[part.section]]
+title = "Documents"
+id = "documents"
+block = "document-list"
+source = "docs/adr"

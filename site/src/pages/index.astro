@@ -1,0 +1,204 @@
+---
+import { textBulletListLtr16 } from '@odere-pro/ui-components-kit-icons';
+import Button from '@odere-pro/ui-components-kit-astro/Button.astro';
+import Callout from '@odere-pro/ui-components-kit-astro/Callout.astro';
+import Card from '@odere-pro/ui-components-kit-astro/Card.astro';
+import CardGrid from '@odere-pro/ui-components-kit-astro/CardGrid.astro';
+import FilterBar from '@odere-pro/ui-components-kit-astro/FilterBar.astro';
+import Figure from '@odere-pro/ui-components-kit-astro/Figure.astro';
+import Link from '@odere-pro/ui-components-kit-astro/Link.astro';
+import List from '@odere-pro/ui-components-kit-astro/List.astro';
+import PageTitle from '@odere-pro/ui-components-kit-astro/PageTitle.astro';
+import PartNav from '@odere-pro/ui-components-kit-astro/PartNav.astro';
+import Popover from '@odere-pro/ui-components-kit-astro/Popover.astro';
+import Section from '@odere-pro/ui-components-kit-astro/Section.astro';
+import StatTiles from '@odere-pro/ui-components-kit-astro/StatTiles.astro';
+import Table from '@odere-pro/ui-components-kit-astro/Table.astro';
+import Toc from '@odere-pro/ui-components-kit-astro/Toc.astro';
+import CodeBlock from '../components/CodeBlock.astro';
+import CommandTable from '../components/CommandTable.astro';
+import DocsPart from '../components/DocsPart.astro';
+import Prose from '../components/Prose.astro';
+import Ticks from '../components/Ticks.astro';
+import DocsSite from '../layouts/DocsSite.astro';
+import commandsFile from '../data/commands.json';
+import { decisions, makeTargets, pluginCommands, plugins, results, skills } from '../lib/data';
+import { boxes, caption, drawing } from '../lib/diagram';
+import { documentHref, entries, lead, partLinks, parts, readers, section, siteName } from '../lib/page';
+import apiAndMcp from '../text/api-and-mcp.md?raw';
+import start from '../text/start.md?raw';
+import what from '../text/what.md?raw';
+
+const tiles = results.map(({ name, value, source }) => ({ name, value: String(value), detail: `Counted in ${source}` }));
+const install = commandsFile.install;
+const skillFilters = [{ value: '', label: 'All' }, ...plugins.map(({ name }) => ({ value: name, label: name }))];
+const pluginOf = (name: string) => plugins.find((one) => one.name === name)!;
+---
+
+<DocsSite title={`${siteName} docs`} description={lead} isHome>
+  <Fragment slot="nav">
+    <Popover label="Parts" iconAlone class="side-list">
+      <Fragment slot="icon" set:html={textBulletListLtr16} />
+      <PartNav label="Parts of the docs" parts={partLinks} />
+    </Popover>
+    <div class="side-parts"><PartNav label="Parts" parts={partLinks} /></div>
+  </Fragment>
+  <PageTitle slot="header" title={siteName} lead={lead} tallMesh />
+  <CardGrid label="Start here" items={readers.map(({ value, title }) => ({ value, label: title }))}>
+    {
+      readers.map((reader) => (
+        <Card slot={reader.value} level={2} title={reader.title} text={reader.text}>
+          <Link {...reader.link} />
+        </Card>
+      ))
+    }
+  </CardGrid>
+
+  <DocsPart id="idea">
+    <Section {...section('idea', 'what')}>
+      <div class="block"><Prose id="what-text" text={what} /></div>
+    </Section>
+    <Section {...section('idea', 'counts')}>
+      <div class="block">
+        <p>The export counts each value in the files of the repository at the build. No value is a measured result of a model run.</p>
+        <StatTiles tiles={tiles} />
+      </div>
+    </Section>
+  </DocsPart>
+
+  <DocsPart id="how-it-works">
+    <Section {...section('how-it-works', 'install')}>
+      <div class="block">
+        <p>Run the commands in a terminal. The first block adds the marketplace and installs <code>astro-kit</code> for an Astro app.</p>
+        <List numbered spread>
+          <Fragment slot="itemsContent">
+            {
+              install.map(({ text, code }) => (
+                <li>
+                  {text && <p><Ticks text={text} /></p>}
+                  <CodeBlock code={code} description={text || 'Add the marketplace and install astro-kit'} />
+                </li>
+              ))
+            }
+          </Fragment>
+        </List>
+        <Callout label="Note" icon="info">
+          <p>The plugin code needs <code>python3</code> 3.11 or later. The <code>python3</code> of macOS is older, so install a newer one there.</p>
+        </Callout>
+      </div>
+    </Section>
+    <Section {...section('how-it-works', 'start')}>
+      <div class="block"><Prose id="start-text" text={start} /></div>
+    </Section>
+  </DocsPart>
+
+  <DocsPart id="architecture">
+    <Section {...section('architecture', 'parts')}>
+      <div class="block">
+        <p>A request starts a skill. The skill reads its references, runs the commands of its plugin and reads the facts of the installed package.</p>
+        <Figure caption={caption} openLabel="Open large" closeLabel="Close" wide><Fragment set:html={drawing} /></Figure>
+        <Table caption="Key of the drawing" head={['Part', 'What it holds', 'Where']} rows={[]}>
+          <Fragment slot="rowsContent">
+            <thead>
+              <tr><th scope="col">Part</th><th scope="col">What it holds</th><th scope="col">Where</th></tr>
+            </thead>
+            <tbody>
+              {
+                boxes.map(({ name, holds, where, link }) => (
+                  <tr>
+                    <th scope="row" data-short><Link href={`#${link}`} label={name} /></th>
+                    <td>{holds}</td>
+                    <td><code>{where}</code></td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </Fragment>
+        </Table>
+      </div>
+    </Section>
+    <Section {...section('architecture', 'decisions')}>
+      <div class="block">
+        <p>Each decision record has its own page in <Link href="#documents" label="the list of the documents" />.</p>
+        <List>
+          <Fragment slot="itemsContent">
+            {decisions.map(({ title, description, status }) => <li><strong>{title}</strong>: {description} ({status})</li>)}
+          </Fragment>
+        </List>
+      </div>
+    </Section>
+  </DocsPart>
+
+  <DocsPart id="docs">
+    <Section {...section('docs', 'skills')}>
+      <div class="block">
+        <p>Press a row to read the description of the skill. The plugin column gives the version of the plugin.</p>
+        <FilterBar table="skills-table" label="Filter by plugin" count="{shown} of {total} rows of {caption}" filters={skillFilters} />
+        <Table id="skills-table" caption="Skills of each plugin" head={['Skill', 'Plugin', 'Version']} rows={[]}>
+          <Fragment slot="rowsContent">
+            <thead>
+              <tr><th scope="col">Skill</th><th scope="col">Plugin</th><th scope="col">Version</th></tr>
+            </thead>
+            <tbody data-closed-label="Details closed" data-open-label="Details open">
+              {
+                skills.map((skill) => (
+                  <>
+                    <tr id={skill.id} data-values={skill.plugin}>
+                      <th scope="row" data-short><code>{`${skill.plugin}:${skill.name}`}</code></th>
+                      <td data-short>{skill.plugin}</td>
+                      <td data-short>{pluginOf(skill.plugin).version}</td>
+                    </tr>
+                    <tr data-part="detail-row">
+                      <td colspan="3">
+                        <h4>{skill.name}</h4>
+                        <p>{skill.description}</p>
+                        <Button label="Close" value="dismiss" />
+                      </td>
+                    </tr>
+                  </>
+                ))
+              }
+            </tbody>
+          </Fragment>
+        </Table>
+        <Table
+          caption="The plugins"
+          head={['Plugin', 'Version', 'Needs', 'Cases']}
+          numeric={[3]}
+          rows={plugins.map((one) => [one.name, one.version, one.dependencies.join(', ') || 'No other plugin', String(one.evals)])}
+        />
+      </div>
+    </Section>
+    <Section {...section('docs', 'plugin-commands')}>
+      <div class="block">
+        <p>Press a command to copy it, and run it from the root of a clone of the repository. Press the row for its options. A command with <code>--help</code> needs an input, and the options name it.</p>
+        <CommandTable id="plugin-commands-table" caption="Commands of the plugins" groupLabel="Plugin" rows={pluginCommands} />
+      </div>
+    </Section>
+    <Section {...section('docs', 'make-targets')}>
+      <div class="block">
+        <Callout label="Warning" icon="warning">
+          <p>Do not run <code>make evals</code> or <code>make picks</code> before the owner agrees. They call a model, and each run costs money.</p>
+        </Callout>
+        <p>Press a command to copy it. <code>make check</code> is the gate before each commit, and the group "Gate" holds its steps.</p>
+        <CommandTable id="make-targets-table" caption="Make targets" groupLabel="Group" rows={makeTargets} />
+      </div>
+    </Section>
+    <Section {...section('docs', 'api-and-mcp')}>
+      <div class="block"><Prose id="api-text" text={apiAndMcp} /></div>
+    </Section>
+    <Section {...section('docs', 'documents')}>
+      <div class="block">
+        <List>
+          <Fragment slot="itemsContent">
+            {decisions.map(({ slug, title }) => <li><Link href={documentHref(slug)} label={title} /></li>)}
+          </Fragment>
+        </List>
+      </div>
+    </Section>
+  </DocsPart>
+
+  <Fragment slot="right">
+    {parts.map((one) => <Toc part={one.number} label={`Sections of ${one.title}`} items={entries(one)} />)}
+  </Fragment>
+</DocsSite>

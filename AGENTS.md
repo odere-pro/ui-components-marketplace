@@ -54,6 +54,7 @@ The shape of each plugin follows `odere-pro/agentic-dev-kit`.
 - `make facts`: copy the facts of the built `packages/astro`, `packages/react` and `packages/svelte` to the fixtures of the 3 plugins. It reads the clone `../ui-components-kit`, or `ASTRO_FACTS=<path>`, `REACT_FACTS=<path>` and `SVELTE_FACTS=<path>`. `make facts-astro`, `make facts-react` and `make facts-svelte` copy 1 of them. Run it after a component changes, and read each test that fails.
 - The workflow `Sources` runs 1 time each month, and by hand on GitHub. It checks the age of the Storybook sources and runs `scripts/check_sources.py`. A lost page fails it. A page that refuses the request is `not proven`.
 - `make tag`: tag each plugin at its manifest version. Only the owner pushes a tag.
+- `make site-facts`: write the facts of the live docs site to `site/src/data`. `make site` also builds the site to `site/dist`. Run `npm ci` in `site` first.
 
 ## Map
 
@@ -64,6 +65,8 @@ The shape of each plugin follows `odere-pro/agentic-dev-kit`.
 | `docs/adr/` | The architecture decisions |
 | `tests/` | Tests of the marketplace as a whole. `tests/evals/` holds the eval cases that load 2 plugins, because a case in a plugin can load only that plugin |
 | `scripts/check_sources.py` | Asks each source address of `storybook-kit` and `design-principles` if it still answers. It opens the network, so it is not in a plugin and not in the gate |
+| `site/` | The live docs site of this repository, in Astro. `site/live-docs.toml` is its spec |
+| `scripts/site_facts.py` | Writes the data files of the site from the marketplace, the plugins, the Makefile, the README and `docs/adr` |
 | `scripts/pick_evals.py` | Writes the cases of `make picks` into a copy of a plugin, with no `cases.json` in it, and reads the result |
 | `devkit.toml` | The settings of the lints |
 

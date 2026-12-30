@@ -8,7 +8,7 @@ COV_MIN ?= 85
 COV_FILE_MIN ?= 80
 TEST_WORKERS ?= 4
 
-.PHONY: help setup kit fmt lint type test coverage-files lint-kit lint-sources skills-lint skill-new skill-standard pii-scan secrets validate check facts facts-astro facts-react facts-svelte evals picks tag
+.PHONY: help setup kit fmt lint type test coverage-files lint-kit lint-sources skills-lint skill-new skill-standard pii-scan secrets validate check facts facts-astro facts-react facts-svelte evals picks tag site-facts site
 
 help: ## List targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-14s %s\n", $$1, $$2}'
@@ -138,3 +138,9 @@ tag: ## Tag each plugin at its manifest version, as <plugin>--v<version>
 	@for p in plugins/*/; do n=$$(basename $$p); \
 	v=$$($(UV) python -c "import json,sys;print(json.load(open(sys.argv[1]))['version'])" "$$p.claude-plugin/plugin.json"); \
 	git tag -m "$$n $$v" "$$n--v$$v" && echo "tagged $$n--v$$v"; done
+
+site-facts: ## Write the facts of the live docs site to site/src/data from the repository files
+	$(UV) python scripts/site_facts.py --root $(CURDIR)
+
+site: site-facts ## Build the live docs site to site/dist; needs npm ci in site first
+	cd site && npm run build

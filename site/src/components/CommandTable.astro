@@ -1,0 +1,62 @@
+---
+import FilterBar from '@odere-pro/ui-components-kit-astro/FilterBar.astro';
+import InlineCommand from '@odere-pro/ui-components-kit-astro/InlineCommand.astro';
+import Table from '@odere-pro/ui-components-kit-astro/Table.astro';
+import Button from '@odere-pro/ui-components-kit-astro/Button.astro';
+import { isShortCell } from '@odere-pro/ui-components-kit-core';
+import { commandId, slugOf, type Command } from '../lib/data';
+import { copyTexts } from '../lib/page';
+
+interface Props {
+  id: string;
+  caption: string;
+  groupLabel: string;
+  rows: Command[];
+}
+
+const { id, caption, groupLabel, rows } = Astro.props;
+const groups = [...new Set(rows.map((row) => row.group))];
+const filters = [{ value: '', label: 'All' }, ...groups.map((group) => ({ value: slugOf(group), label: group }))];
+const head = ['Command', 'What it does', groupLabel];
+---
+
+<FilterBar table={id} label={`Filter by ${groupLabel.toLowerCase()}`} count="{shown} of {total} rows of {caption}" filters={filters} />
+<Table id={id} caption={caption} head={head} rows={[]}>
+  <Fragment slot="rowsContent">
+    <thead>
+      <tr>{head.map((cell) => <th scope="col">{cell}</th>)}</tr>
+    </thead>
+    <tbody data-closed-label="Details closed" data-open-label="Details open">
+      {
+        rows.map((row) => (
+          <>
+            <tr id={commandId(row)} data-values={slugOf(row.group)}>
+              <th scope="row" data-short={isShortCell(row.command) ? '' : undefined}><InlineCommand {...copyTexts} command={row.command} /></th>
+              <td>{row.task}</td>
+              <td data-short={isShortCell(row.group) ? '' : undefined}>{row.group}</td>
+            </tr>
+            <tr data-part="detail-row">
+              <td colspan="3">
+                <h4>{row.name}</h4>
+                {row.options && row.options.length > 0 ? (
+                  <ul>
+                    {row.options.map((option) => (
+                      <li>
+                        <code>{option.flag}</code>
+                        {option.required ? ' (needed)' : ''}
+                        {option.help ? `: ${option.help}` : ''}
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p>{row.options ? 'It takes no option.' : 'Run it from the root of the repository.'}</p>
+                )}
+                <Button label="Close" value="dismiss" />
+              </td>
+            </tr>
+          </>
+        ))
+      }
+    </tbody>
+  </Fragment>
+</Table>

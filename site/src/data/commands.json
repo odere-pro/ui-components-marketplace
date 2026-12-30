@@ -1,0 +1,591 @@
+{
+  "plugin": [
+    {
+      "command": "PYTHONPATH=plugins/astro-kit/src python3 -m ui_astro.audit",
+      "name": "ui_astro.audit",
+      "group": "astro-kit",
+      "task": "Check the .astro and .css files of an app that uses the @odere-pro components. Reads files only.",
+      "options": [
+        {
+          "flag": "path",
+          "help": "same as --root",
+          "required": false
+        },
+        {
+          "flag": "--root",
+          "help": "the folder of the app",
+          "required": false
+        },
+        {
+          "flag": "--file",
+          "help": "check this file only; repeat it",
+          "required": false
+        }
+      ]
+    },
+    {
+      "command": "PYTHONPATH=plugins/astro-kit/src python3 -m ui_astro.facts",
+      "name": "ui_astro.facts",
+      "group": "astro-kit",
+      "task": "Print the facts of an app that uses the @odere-pro components. Reads files only.",
+      "options": [
+        {
+          "flag": "path",
+          "help": "same as --root",
+          "required": false
+        },
+        {
+          "flag": "--root",
+          "help": "the folder of the app",
+          "required": false
+        }
+      ]
+    },
+    {
+      "command": "PYTHONPATH=plugins/astro-kit/src python3 -m ui_astro.theme --help",
+      "name": "ui_astro.theme",
+      "group": "astro-kit",
+      "task": "Compute the contrast of each pair of the theme with the overrides of an app. Reads files only.",
+      "options": [
+        {
+          "flag": "--css",
+          "help": "the CSS files, in order",
+          "required": true
+        },
+        {
+          "flag": "--root",
+          "help": "the folder of the app",
+          "required": false
+        }
+      ]
+    },
+    {
+      "command": "PYTHONPATH=plugins/design-principles/src python3 -m ui_principles.contrast --help",
+      "name": "ui_principles.contrast",
+      "group": "design-principles",
+      "task": "Compute the WCAG 2.2 contrast ratio of colour pairs. Exit code 0: each pair passes. 1: a pair fails. 2: bad input, such as a colour that the command cannot read.",
+      "options": [
+        {
+          "flag": "front",
+          "help": "the colour of the text, icon or edge, in quotes",
+          "required": true
+        },
+        {
+          "flag": "ground",
+          "help": "the colour behind it, in quotes",
+          "required": true
+        },
+        {
+          "flag": "--over",
+          "help": "the solid colour below a see-through ground",
+          "required": false
+        },
+        {
+          "flag": "--need",
+          "help": "the lowest ratio that passes: 4.5 for text, 3 for large text",
+          "required": false
+        },
+        {
+          "flag": "--pairs",
+          "help": "a file, or - for the input, with one pair on each line: ",
+          "required": false
+        }
+      ]
+    },
+    {
+      "command": "PYTHONPATH=plugins/design-principles/src python3 -m ui_principles.sources",
+      "name": "ui_principles.sources",
+      "group": "design-principles",
+      "task": "Check that each principle of the references has an ID and a source, that no ID occurs 2 times, and that the skills cite known IDs only.",
+      "options": [
+        {
+          "flag": "--root",
+          "help": "the plugin folder",
+          "required": false
+        }
+      ]
+    },
+    {
+      "command": "PYTHONPATH=plugins/docs-kit/src python3 -m ui_docs sources",
+      "name": "ui_docs sources",
+      "group": "docs-kit",
+      "task": "list each source of facts of a project with its count",
+      "options": [
+        {
+          "flag": "--root",
+          "help": "the folder of the project",
+          "required": false
+        }
+      ]
+    },
+    {
+      "command": "PYTHONPATH=plugins/docs-kit/src python3 -m ui_docs check --help",
+      "name": "ui_docs check",
+      "group": "docs-kit",
+      "task": "check the pages of a built site",
+      "options": [
+        {
+          "flag": "--site",
+          "help": "the folder of the built site",
+          "required": true
+        },
+        {
+          "flag": "--spec",
+          "help": "the file live-docs.toml, for the shape of the pages",
+          "required": false
+        },
+        {
+          "flag": "--data",
+          "help": "the folder with results.json",
+          "required": false
+        },
+        {
+          "flag": "--root",
+          "help": "the folder of the project, for its commit",
+          "required": false
+        },
+        {
+          "flag": "--base",
+          "help": "the sub-folder of the host, such as /store-orders",
+          "required": false
+        }
+      ]
+    },
+    {
+      "command": "PYTHONPATH=plugins/docs-kit/src python3 -m ui_docs spec --help",
+      "name": "ui_docs spec",
+      "group": "docs-kit",
+      "task": "check the spec file of a site against the fixed thread",
+      "options": [
+        {
+          "flag": "--file",
+          "help": "the file live-docs.toml",
+          "required": true
+        },
+        {
+          "flag": "--root",
+          "help": "the folder of the project, for each source file",
+          "required": false
+        }
+      ]
+    },
+    {
+      "command": "PYTHONPATH=plugins/docs-kit/src python3 -m ui_docs blocks",
+      "name": "ui_docs blocks",
+      "group": "docs-kit",
+      "task": "list the blocks, and each component that the installed facts do not have",
+      "options": [
+        {
+          "flag": "--root",
+          "help": "the folder of the app",
+          "required": false
+        }
+      ]
+    },
+    {
+      "command": "PYTHONPATH=plugins/docs-kit/src python3 -m ui_docs pages",
+      "name": "ui_docs pages",
+      "group": "docs-kit",
+      "task": "check that a project is ready for GitHub Pages",
+      "options": [
+        {
+          "flag": "--root",
+          "help": "the folder of the project",
+          "required": false
+        },
+        {
+          "flag": "--site",
+          "help": "the folder of the site, if it has no live-docs.toml",
+          "required": false
+        }
+      ]
+    },
+    {
+      "command": "PYTHONPATH=plugins/react-kit/src python3 -m ui_react.audit",
+      "name": "ui_react.audit",
+      "group": "react-kit",
+      "task": "Check the .tsx, .jsx and .css files of an app that uses the @odere-pro components. Reads only.",
+      "options": [
+        {
+          "flag": "path",
+          "help": "same as --root",
+          "required": false
+        },
+        {
+          "flag": "--root",
+          "help": "the folder of the app",
+          "required": false
+        },
+        {
+          "flag": "--file",
+          "help": "check this file only; repeat it",
+          "required": false
+        }
+      ]
+    },
+    {
+      "command": "PYTHONPATH=plugins/react-kit/src python3 -m ui_react.facts",
+      "name": "ui_react.facts",
+      "group": "react-kit",
+      "task": "Print the facts of an app that uses the @odere-pro components. Reads files only.",
+      "options": [
+        {
+          "flag": "path",
+          "help": "same as --root",
+          "required": false
+        },
+        {
+          "flag": "--root",
+          "help": "the folder of the app",
+          "required": false
+        }
+      ]
+    },
+    {
+      "command": "PYTHONPATH=plugins/react-kit/src python3 -m ui_react.theme --help",
+      "name": "ui_react.theme",
+      "group": "react-kit",
+      "task": "Compute the contrast of each pair of the theme with the overrides of an app. Reads files only.",
+      "options": [
+        {
+          "flag": "--css",
+          "help": "the CSS files, in order",
+          "required": true
+        },
+        {
+          "flag": "--root",
+          "help": "the folder of the app",
+          "required": false
+        }
+      ]
+    },
+    {
+      "command": "PYTHONPATH=plugins/storybook-kit/src python3 -m devkit_storybook.audit",
+      "name": "devkit_storybook.audit",
+      "group": "storybook-kit",
+      "task": "Check each Storybook under a folder: upgrade rules, quality, guide.",
+      "options": [
+        {
+          "flag": "path",
+          "help": "same as --root",
+          "required": false
+        },
+        {
+          "flag": "--root",
+          "help": "",
+          "required": false
+        },
+        {
+          "flag": "--only",
+          "help": "",
+          "required": false
+        }
+      ]
+    },
+    {
+      "command": "PYTHONPATH=plugins/storybook-kit/src python3 -m devkit_storybook.facts",
+      "name": "devkit_storybook.facts",
+      "group": "storybook-kit",
+      "task": "Print the facts of each Storybook under a folder. Reads files only.",
+      "options": [
+        {
+          "flag": "path",
+          "help": "same as --root",
+          "required": false
+        },
+        {
+          "flag": "--root",
+          "help": "",
+          "required": false
+        },
+        {
+          "flag": "--record",
+          "help": "",
+          "required": false
+        }
+      ]
+    },
+    {
+      "command": "PYTHONPATH=plugins/storybook-kit/src python3 -m devkit_storybook.sources",
+      "name": "devkit_storybook.sources",
+      "group": "storybook-kit",
+      "task": "Check that each statement of the references cites a known source.",
+      "options": [
+        {
+          "flag": "--root",
+          "help": "the plugin folder",
+          "required": false
+        },
+        {
+          "flag": "--today",
+          "help": "YYYY-MM-DD, turns the age check on",
+          "required": false
+        },
+        {
+          "flag": "--max-age",
+          "help": "days",
+          "required": false
+        }
+      ]
+    },
+    {
+      "command": "PYTHONPATH=plugins/storybook-kit/src python3 -m devkit_storybook.states",
+      "name": "devkit_storybook.states",
+      "group": "storybook-kit",
+      "task": "List each component with its closed prop values and the stories that set each value.",
+      "options": [
+        {
+          "flag": "path",
+          "help": "same as --root",
+          "required": false
+        },
+        {
+          "flag": "--root",
+          "help": "",
+          "required": false
+        }
+      ]
+    },
+    {
+      "command": "PYTHONPATH=plugins/svelte-kit/src python3 -m ui_svelte.audit",
+      "name": "ui_svelte.audit",
+      "group": "svelte-kit",
+      "task": "Check the .svelte and .css files of an app that uses the @odere-pro components. Reads files only.",
+      "options": [
+        {
+          "flag": "path",
+          "help": "same as --root",
+          "required": false
+        },
+        {
+          "flag": "--root",
+          "help": "the folder of the app",
+          "required": false
+        },
+        {
+          "flag": "--file",
+          "help": "check this file only; repeat it",
+          "required": false
+        }
+      ]
+    },
+    {
+      "command": "PYTHONPATH=plugins/svelte-kit/src python3 -m ui_svelte.facts",
+      "name": "ui_svelte.facts",
+      "group": "svelte-kit",
+      "task": "Print the facts of an app that uses the @odere-pro components. Reads files only.",
+      "options": [
+        {
+          "flag": "path",
+          "help": "same as --root",
+          "required": false
+        },
+        {
+          "flag": "--root",
+          "help": "the folder of the app",
+          "required": false
+        }
+      ]
+    },
+    {
+      "command": "PYTHONPATH=plugins/svelte-kit/src python3 -m ui_svelte.theme --help",
+      "name": "ui_svelte.theme",
+      "group": "svelte-kit",
+      "task": "Compute the contrast of each pair of the theme with the overrides of an app. Reads files only.",
+      "options": [
+        {
+          "flag": "--css",
+          "help": "the CSS files, in order",
+          "required": true
+        },
+        {
+          "flag": "--root",
+          "help": "the folder of the app",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "make": [
+    {
+      "command": "make help",
+      "name": "help",
+      "group": "Tools",
+      "task": "List targets"
+    },
+    {
+      "command": "make setup",
+      "name": "setup",
+      "group": "Tools",
+      "task": "Install the test tools with uv"
+    },
+    {
+      "command": "make fmt",
+      "name": "fmt",
+      "group": "Tools",
+      "task": "Format and safe lint fixes"
+    },
+    {
+      "command": "make lint",
+      "name": "lint",
+      "group": "Gate",
+      "task": "ruff check and format check"
+    },
+    {
+      "command": "make type",
+      "name": "type",
+      "group": "Gate",
+      "task": "mypy strict"
+    },
+    {
+      "command": "make test",
+      "name": "test",
+      "group": "Gate",
+      "task": "Offline tests with a coverage gate; no sockets"
+    },
+    {
+      "command": "make coverage-files",
+      "name": "coverage-files",
+      "group": "Gate",
+      "task": "Each plugin module has COV_FILE_MIN coverage; reads the data of the last make test"
+    },
+    {
+      "command": "make lint-kit",
+      "name": "lint-kit",
+      "group": "Gate",
+      "task": "The lints of house-rules: code, structure, size, tests, links, drift, style, imports, front matter"
+    },
+    {
+      "command": "make lint-sources",
+      "name": "lint-sources",
+      "group": "Gate",
+      "task": "Each Storybook fact and each design principle has a source"
+    },
+    {
+      "command": "make skills-lint",
+      "name": "skills-lint",
+      "group": "Gate",
+      "task": "Skills and eval cases are consistent and at the skill standard"
+    },
+    {
+      "command": "make skill-new",
+      "name": "skill-new",
+      "group": "Tools",
+      "task": "Make a skill at the skill standard: make skill-new SPEC=<spec.toml> [ARGS=--dry-run]"
+    },
+    {
+      "command": "make skill-standard",
+      "name": "skill-standard",
+      "group": "Tools",
+      "task": "Report each skill that is not at the skill standard: make skill-standard [SKILL=<plugin:name>]"
+    },
+    {
+      "command": "make pii-scan",
+      "name": "pii-scan",
+      "group": "Gate",
+      "task": "PII-shaped strings outside synthetic data (counts only)"
+    },
+    {
+      "command": "make secrets",
+      "name": "secrets",
+      "group": "Gate",
+      "task": "gitleaks over the working tree"
+    },
+    {
+      "command": "make validate",
+      "name": "validate",
+      "group": "Gate",
+      "task": "claude plugin validate --strict on the marketplace and on each plugin"
+    },
+    {
+      "command": "make check",
+      "name": "check",
+      "group": "Gate",
+      "task": "The gate before every commit"
+    },
+    {
+      "command": "make facts",
+      "name": "facts",
+      "group": "Facts",
+      "task": "Copy the facts of the built component packages to the fixtures of astro-kit, react-kit, svelte-kit and docs-kit"
+    },
+    {
+      "command": "make facts-astro",
+      "name": "facts-astro",
+      "group": "Facts",
+      "task": "Copy the facts of a built @odere-pro/ui-components-kit-astro: make facts-astro [ASTRO_FACTS=<path>]"
+    },
+    {
+      "command": "make facts-react",
+      "name": "facts-react",
+      "group": "Facts",
+      "task": "Copy the facts of a built @odere-pro/ui-components-kit-react: make facts-react [REACT_FACTS=<path>]"
+    },
+    {
+      "command": "make facts-svelte",
+      "name": "facts-svelte",
+      "group": "Facts",
+      "task": "Copy the facts of a built @odere-pro/ui-components-kit-svelte: make facts-svelte [SVELTE_FACTS=<path>]"
+    },
+    {
+      "command": "make evals",
+      "name": "evals",
+      "group": "Model runs",
+      "task": "Opt-in, uses tokens: make evals PLUGIN=astro-kit|design-principles|docs-kit|react-kit|storybook-kit|svelte-kit|joined [TAG=trigger] [RUNS=1] [CASE=<glob>] [SCAFFOLD=1] [KEEP=1]"
+    },
+    {
+      "command": "make picks",
+      "name": "picks",
+      "group": "Model runs",
+      "task": "Opt-in, uses tokens: which component the skills pick for the cases of the facts: make picks PLUGIN=astro-kit|react-kit|svelte-kit [RUNS=1] [CASE=<glob>] [PICK_OUT=<folder>]"
+    },
+    {
+      "command": "make tag",
+      "name": "tag",
+      "group": "Owner",
+      "task": "Tag each plugin at its manifest version, as <plugin>--v<version>"
+    },
+    {
+      "command": "make site-facts",
+      "name": "site-facts",
+      "group": "Tools",
+      "task": "Write the facts of the live docs site to site/src/data from the repository files"
+    },
+    {
+      "command": "make site",
+      "name": "site",
+      "group": "Tools",
+      "task": "Build the live docs site to site/dist; needs npm ci in site first"
+    }
+  ],
+  "install": [
+    {
+      "text": "",
+      "code": "claude plugin marketplace add odere-pro/ui-components-marketplace\nclaude plugin install astro-kit@ui-components-marketplace --scope project"
+    },
+    {
+      "text": "For a Svelte or SvelteKit app, use `svelte-kit`:",
+      "code": "claude plugin install svelte-kit@ui-components-marketplace --scope project"
+    },
+    {
+      "text": "For a React app, use `react-kit`:",
+      "code": "claude plugin install react-kit@ui-components-marketplace --scope project"
+    },
+    {
+      "text": "For a live docs site of a repository, use `docs-kit`. It needs `design-principles` and `astro-kit`, and the command installs them:",
+      "code": "claude plugin install docs-kit@ui-components-marketplace --scope project"
+    },
+    {
+      "text": "`design-principles` and `storybook-kit` work alone and with any framework. To install only one of them, use its name:",
+      "code": "claude plugin install design-principles@ui-components-marketplace --scope project\nclaude plugin install storybook-kit@ui-components-marketplace --scope project"
+    },
+    {
+      "text": "If you installed `storybook-kit` from the marketplace `agentic-dev-kit` before, remove it first. Claude Code loads both with no warning, and the older skills can run:",
+      "code": "claude plugin uninstall storybook-kit@agentic-dev-kit --scope project"
+    },
+    {
+      "text": "To remove a plugin, uninstall it. The second command removes `design-principles` and `storybook-kit`, if the plugin brought them:",
+      "code": "claude plugin uninstall astro-kit@ui-components-marketplace --scope project\nclaude plugin prune --scope project"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+---
+interface Props {
+  text: string;
+}
+
+const pieces = Astro.props.text.split('`');
+---
+
+{pieces.map((piece, index) => (index % 2 === 1 ? <code>{piece}</code> : piece))}
