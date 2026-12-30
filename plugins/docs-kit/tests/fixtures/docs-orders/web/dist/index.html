@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Store orders</title>
+<meta name="description" content="What Store orders does, how to run it and how it is built.">
+<link rel="stylesheet" href="/store-orders/_astro/site.css">
+<script src="/store-orders/mode.js"></script>
+<script src="/store-orders/columns.js"></script>
+<script type="module" src="/store-orders/_astro/site.js"></script></head>
+<body>
+<div class="ui-frame" data-ui-side-controls data-ui-right-wide-only><a href="#main">Skip to the content</a>
+<div data-part="left-toggle" hidden>
+<button class="ui-button" type="button" data-variant="plain" data-icon-alone aria-expanded="true" aria-controls="ui-frame-left-d"><svg aria-hidden="true"></svg><span class="ui-visually-hidden">Site</span></button></div>
+<aside id="ui-frame-left-d" aria-label="Site" tabindex="0" data-slot="left">
+<div class="live-docs-side">
+<p class="ui-kicker live-docs-name">Store orders</p>
+<button class="ui-button live-docs-search" type="button" data-variant="plain" data-ui-search-open="docs-search" aria-haspopup="dialog"><span data-part="label">Search</span></button>
+<div class="live-docs-parts">
+<nav class="ui-part-nav" aria-label="Parts">
+<ol role="list">
+<li data-part-link="1"><span aria-hidden="true">1</span><span><a class="ui-link" href="#idea" title="Idea and results">Idea and results</a></span></li>
+<li data-part-link="2"><span aria-hidden="true">2</span><span><a class="ui-link" href="#how-it-works" title="How it works">How it works</a></span></li>
+<li data-part-link="3"><span aria-hidden="true">3</span><span><a class="ui-link" href="#architecture" title="Architecture">Architecture</a></span></li>
+<li data-part-link="4"><span aria-hidden="true">4</span><span><a class="ui-link" href="#docs" title="Documentation">Documentation</a></span></li>
+<li data-part-link="5"><span aria-hidden="true">5</span><span><a class="ui-link" href="#faq" title="FAQ">FAQ</a></span></li></ol></nav></div>
+<div class="live-docs-foot">
+<div class="ui-progress-bar live-docs-bar" data-variant="dotted" data-ui-progress data-text="{percent}%">
+<label for="ui-progress-bar-bar-c">Read so far</label>
+<progress id="ui-progress-bar-bar-c" value="0" max="100" aria-valuetext="0%"></progress><span aria-hidden="true" data-ui-progress-text>0%</span></div>
+<ul class="live-docs-links">
+<li><a class="ui-link" href="https://github.com/example/store-orders" target="_blank" rel="noopener">Code<svg aria-hidden="true"></svg><span class="ui-visually-hidden"> (opens in a new tab)</span></a></li>
+<li><a class="ui-link" href="https://example.com/owner" target="_blank" rel="noopener">Owner<svg aria-hidden="true"></svg><span class="ui-visually-hidden"> (opens in a new tab)</span></a></li></ul><span class="live-docs-mode" data-ui-mode>
+<button class="ui-button" type="button" data-variant="plain" data-icon-alone aria-pressed="true" hidden><svg data-icon="moon" aria-hidden="true"></svg><svg data-icon="sun" aria-hidden="true"></svg><span class="ui-visually-hidden">Dark mode</span></button></span></div></div></aside>
+<div role="separator" tabindex="0" data-part="left-handle" aria-label="Site" aria-controls="ui-frame-left-d" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" hidden></div>
+<main id="main" tabindex="-1">
+<header class="ui-page-title" data-part="root" data-tall-mesh>
+<div data-part="mesh" aria-hidden="true"><svg></svg></div>
+<h1 data-part="title">Store orders</h1>
+<p class="ui-lead" data-on-mesh>Store orders adds up each open order of a store.</p></header>
+<div data-slot="content">
+<div class="live-docs">
+<button class="ui-button live-docs-search-again" type="button" data-variant="plain" data-ui-search-open="docs-search" aria-haspopup="dialog"><span data-part="label">Search the docs</span></button>
+<div class="ui-search-dialog" data-part="root" data-ui-search-dialog data-shortcut="k" id="docs-search"><dialog aria-label="Search the docs">
+<label data-part="field" for="ui-search-dialog-field-f"><span class="ui-visually-hidden">Search parts, commands and questions</span><input id="ui-search-dialog-field-f" type="text" role="combobox" aria-expanded="true" aria-controls="ui-search-dialog-results-g" autocomplete="off"></label>
+<div id="ui-search-dialog-results-g" data-part="results" role="listbox" aria-label="Results" tabindex="-1">
+<a href="#commands" data-part="result" role="option">Commands</a>
+<a href="#endpoints" data-part="result" role="option">Endpoints</a></div></dialog></div>
+<div class="ui-card-grid" data-part="root">
+<ul role="list">
+<li><article class="ui-card" aria-labelledby="ui-card-heading-a">
+<header>
+<h2 id="ui-card-heading-a" data-part="title">I want to run it</h2>
+<p data-part="text">Install the service and print the open orders.</p></header><a class="ui-link" href="#how-it-works">Open part 2</a></article></li>
+<li><article class="ui-card" aria-labelledby="ui-card-heading-b">
+<header>
+<h2 id="ui-card-heading-b" data-part="title">I want the numbers</h2>
+<p data-part="text">See each result of the last run.</p></header><a class="ui-link" href="#results">Open the results</a></article></li></ul></div>
+<section class="ui-part" id="idea" tabindex="-1" data-part="1">
+<header>
+<h2><span data-part="number">1.</span> Idea and results</h2></header>
+<details class="ui-disclosure ui-part-menu" data-part="root">
+<summary data-part="trigger"><span data-part="chevron" aria-hidden="true"><svg aria-hidden="true"></svg></span><span>In this part</span></summary>
+<div data-part="content">
+<nav data-part="nav" aria-label="In this part: Idea and results">
+<ul role="list" data-part="list">
+<li><a class="ui-link" href="#jobs">1.1 What the service does</a></li>
+<li><a class="ui-link" href="#results">1.2 The results of the last run</a></li></ul></nav></div></details>
+<section class="ui-section" id="jobs" tabindex="-1" data-section>
+<h3><span data-part="number">1.1</span> What the service does<a class="ui-link" href="#jobs" aria-label="Link to What the service does" data-part="heading-link">#</a></h3>
+<p>Store orders reads the open orders of a store and adds up the total of each one.</p>
+<div class="ui-callout" data-tone="note"><p>The data in this project is test data.</p></div>
+</section>
+<section class="ui-section" id="results" tabindex="-1" data-section>
+<h3><span data-part="number">1.2</span> The results of the last run<a class="ui-link" href="#results" aria-label="Link to The results of the last run" data-part="heading-link">#</a></h3>
+<dl class="ui-stat-tiles" data-part="root">
+<div data-part="tile">
+<dt data-part="name">Right totals</dt>
+<dd data-part="value">98%</dd>
+<dd data-part="verdict"><span class="ui-badge" data-tone="pass"><span aria-hidden="true"></span><span>Goal met</span></span></dd>
+<dd data-part="base">Goal: 95% or more</dd></div>
+<div data-part="tile">
+<dt data-part="name">Orders checked</dt>
+<dd data-part="value">1,250</dd>
+<dd data-part="verdict"><span class="ui-badge" data-tone="pass"><span aria-hidden="true"></span><span>Goal met</span></span></dd>
+<dd data-part="base">Goal: 1,000 or more</dd></div>
+<div data-part="tile">
+<dt data-part="name">Slowest answer</dt>
+<dd data-part="value">1.4 s</dd>
+<dd data-part="verdict"><span class="ui-badge" data-tone="pass"><span aria-hidden="true"></span><span>Goal met</span></span></dd>
+<dd data-part="base">Goal: 2 s or less</dd></div></dl>
+</section>
+</section>
+<section class="ui-part" id="how-it-works" tabindex="-1" data-part="2">
+<header>
+<h2><span data-part="number">2.</span> How it works</h2></header>
+<details class="ui-disclosure ui-part-menu" data-part="root">
+<summary data-part="trigger"><span data-part="chevron" aria-hidden="true"><svg aria-hidden="true"></svg></span><span>In this part</span></summary>
+<div data-part="content">
+<nav data-part="nav" aria-label="In this part: How it works">
+<ul role="list" data-part="list">
+<li><a class="ui-link" href="#run">2.1 Run it</a></li></ul></nav></div></details>
+<section class="ui-section" id="run" tabindex="-1" data-section>
+<h3><span data-part="number">2.1</span> Run it<a class="ui-link" href="#run" aria-label="Link to Run it" data-part="heading-link">#</a></h3>
+<ol class="ui-list">
+<li>Install the tools with <code class="ui-inline-command" data-part="root" data-ui-inline-command data-done="Copied"><span class="ui-visually-hidden" hidden>Copy </span><code data-part="command">make setup</code><span data-part="icon" aria-hidden="true"><svg aria-hidden="true"></svg></span><span data-part="result"></span></code><span class="ui-visually-hidden" data-part="live" aria-live="polite"></span>.</li>
+<li>Print the open orders with <code class="ui-inline-command" data-part="root" data-ui-inline-command data-done="Copied"><span class="ui-visually-hidden" hidden>Copy </span><code data-part="command">make orders</code><span data-part="icon" aria-hidden="true"><svg aria-hidden="true"></svg></span><span data-part="result"></span></code><span class="ui-visually-hidden" data-part="live" aria-live="polite"></span>.</li></ol>
+<div class="ui-copy-button" data-ui-copy><button class="ui-button" type="button" data-variant="plain" hidden><span data-part="label">Copy</span></button><span data-part="language">bash</span>
+<pre role="group" tabindex="0" aria-label="Start the service"><code>make setup
+make start &gt; service.log</code></pre></div>
+</section>
+</section>
+<section class="ui-part" id="architecture" tabindex="-1" data-part="3">
+<header>
+<h2><span data-part="number">3.</span> Architecture</h2></header>
+<details class="ui-disclosure ui-part-menu" data-part="root">
+<summary data-part="trigger"><span data-part="chevron" aria-hidden="true"><svg aria-hidden="true"></svg></span><span>In this part</span></summary>
+<div data-part="content">
+<nav data-part="nav" aria-label="In this part: Architecture">
+<ul role="list" data-part="list">
+<li><a class="ui-link" href="#parts">3.1 The parts of the service</a></li></ul></nav></div></details>
+<section class="ui-section" id="parts" tabindex="-1" data-section>
+<h3><span data-part="number">3.1</span> The parts of the service<a class="ui-link" href="#parts" aria-label="Link to The parts of the service" data-part="heading-link">#</a></h3>
+<p>A reader takes the orders from a file. A second part adds up each order, and a third part prints it.</p>
+<p>Read <a class="ui-link" href="/store-orders/docs/architecture/">Architecture</a> for each part.</p>
+</section>
+</section>
+<section class="ui-part" id="docs" tabindex="-1" data-part="4">
+<header>
+<h2><span data-part="number">4.</span> Documentation</h2></header>
+<details class="ui-disclosure ui-part-menu" data-part="root">
+<summary data-part="trigger"><span data-part="chevron" aria-hidden="true"><svg aria-hidden="true"></svg></span><span>In this part</span></summary>
+<div data-part="content">
+<nav data-part="nav" aria-label="In this part: Documentation">
+<ul role="list" data-part="list">
+<li><a class="ui-link" href="#commands">4.1 Commands</a></li>
+<li><a class="ui-link" href="#endpoints">4.2 Endpoints</a></li>
+<li><a class="ui-link" href="#documents">4.3 Documents</a></li></ul></nav></div></details>
+<section class="ui-section" id="commands" tabindex="-1" data-section>
+<h3><span data-part="number">4.1</span> Commands<a class="ui-link" href="#commands" aria-label="Link to Commands" data-part="heading-link">#</a></h3>
+<p>Press a command to copy it. Press a row to see its arguments.</p>
+<div class="ui-filter-bar" data-ui-filter-bar data-table="command-table" data-count="{shown} of {total} rows in {caption}" hidden>
+<div role="group" aria-label="Filter by group">
+<button class="ui-button" type="button" data-variant="chip" aria-pressed="true" data-value><span data-part="label">All</span></button>
+<button class="ui-button" type="button" data-variant="chip" aria-pressed="false" data-value="run"><span data-part="label">Run</span></button></div>
+<p role="status"></p></div>
+<div class="ui-table" role="region" tabindex="0" aria-labelledby="ui-table-caption-r">
+<table id="command-table">
+<caption id="ui-table-caption-r">Commands</caption>
+<thead>
+<tr>
+<th scope="col">Command</th>
+<th scope="col">Job</th></tr></thead>
+<tbody data-closed-label="Details closed" data-open-label="Details open">
+<tr id="command-setup" data-values="run">
+<th scope="row" data-short><code class="ui-inline-command" data-part="root" data-ui-inline-command data-done="Copied"><span class="ui-visually-hidden" hidden>Copy </span><code data-part="command">make setup</code><span data-part="icon" aria-hidden="true"><svg aria-hidden="true"></svg></span><span data-part="result"></span></code><span class="ui-visually-hidden" data-part="live" aria-live="polite"></span></th>
+<td>Install the tools</td></tr>
+<tr data-part="detail-row">
+<td colspan="2">
+<h4>make setup</h4>
+<p>This command has no argument.</p>
+<button class="ui-button" type="button" data-variant="plain" data-value="dismiss"><span data-part="label">Close</span></button></td></tr>
+<tr id="command-start" data-values="run">
+<th scope="row" data-short><code class="ui-inline-command" data-part="root" data-ui-inline-command data-done="Copied"><span class="ui-visually-hidden" hidden>Copy </span><code data-part="command">make start</code><span data-part="icon" aria-hidden="true"><svg aria-hidden="true"></svg></span><span data-part="result"></span></code><span class="ui-visually-hidden" data-part="live" aria-live="polite"></span></th>
+<td>Start the service on port 8000</td></tr>
+<tr data-part="detail-row">
+<td colspan="2">
+<h4>make start</h4>
+<p>This command has no argument.</p>
+<button class="ui-button" type="button" data-variant="plain" data-value="dismiss"><span data-part="label">Close</span></button></td></tr>
+<tr id="command-test" data-values="run">
+<th scope="row" data-short><code class="ui-inline-command" data-part="root" data-ui-inline-command data-done="Copied"><span class="ui-visually-hidden" hidden>Copy </span><code data-part="command">make test</code><span data-part="icon" aria-hidden="true"><svg aria-hidden="true"></svg></span><span data-part="result"></span></code><span class="ui-visually-hidden" data-part="live" aria-live="polite"></span></th>
+<td>Run the tests</td></tr>
+<tr data-part="detail-row">
+<td colspan="2">
+<h4>make test</h4>
+<p>This command has no argument.</p>
+<button class="ui-button" type="button" data-variant="plain" data-value="dismiss"><span data-part="label">Close</span></button></td></tr>
+<tr id="command-eval" data-values="run">
+<th scope="row" data-short><code class="ui-inline-command" data-part="root" data-ui-inline-command data-done="Copied"><span class="ui-visually-hidden" hidden>Copy </span><code data-part="command">make eval</code><span data-part="icon" aria-hidden="true"><svg aria-hidden="true"></svg></span><span data-part="result"></span></code><span class="ui-visually-hidden" data-part="live" aria-live="polite"></span></th>
+<td>Check the totals and write eval/results.json</td></tr>
+<tr data-part="detail-row">
+<td colspan="2">
+<h4>make eval</h4>
+<p>This command has no argument.</p>
+<button class="ui-button" type="button" data-variant="plain" data-value="dismiss"><span data-part="label">Close</span></button></td></tr>
+<tr id="command-orders" data-values="run">
+<th scope="row" data-short><code class="ui-inline-command" data-part="root" data-ui-inline-command data-done="Copied"><span class="ui-visually-hidden" hidden>Copy </span><code data-part="command">make orders</code><span data-part="icon" aria-hidden="true"><svg aria-hidden="true"></svg></span><span data-part="result"></span></code><span class="ui-visually-hidden" data-part="live" aria-live="polite"></span></th>
+<td>Print the open orders of the store</td></tr>
+<tr data-part="detail-row">
+<td colspan="2">
+<h4>make orders</h4>
+<p>STORE is the name of the store. The default is north.</p>
+<button class="ui-button" type="button" data-variant="plain" data-value="dismiss"><span data-part="label">Close</span></button></td></tr></tbody></table></div>
+</section>
+<section class="ui-section" id="endpoints" tabindex="-1" data-section>
+<h3><span data-part="number">4.2</span> Endpoints<a class="ui-link" href="#endpoints" aria-label="Link to Endpoints" data-part="heading-link">#</a></h3>
+<div class="ui-table" role="region" tabindex="0" aria-labelledby="ui-table-caption-s">
+<table>
+<caption id="ui-table-caption-s">Endpoints</caption>
+<thead>
+<tr>
+<th scope="col">Path</th>
+<th scope="col">Method</th>
+<th scope="col">Job</th></tr></thead>
+<tbody>
+<tr>
+<th scope="row" data-short><code>/health</code></th>
+<td data-short><span class="ui-badge" data-tone="neutral"><span aria-hidden="true"></span><span>GET</span></span></td>
+<td>Say if the service runs</td></tr>
+<tr>
+<th scope="row" data-short><code>/orders</code></th>
+<td data-short><span class="ui-badge" data-tone="neutral"><span aria-hidden="true"></span><span>GET</span></span></td>
+<td>List the open orders</td></tr>
+<tr>
+<th scope="row" data-short><code>/orders</code></th>
+<td data-short><span class="ui-badge" data-tone="neutral"><span aria-hidden="true"></span><span>POST</span></span></td>
+<td>Add an order</td></tr>
+<tr>
+<th scope="row" data-short><code>/orders/{id}</code></th>
+<td data-short><span class="ui-badge" data-tone="neutral"><span aria-hidden="true"></span><span>GET</span></span></td>
+<td>Give 1 order</td></tr>
+<tr>
+<th scope="row" data-short><code>/orders/{id}/returns</code></th>
+<td data-short><span class="ui-badge" data-tone="neutral"><span aria-hidden="true"></span><span>POST</span></span></td>
+<td>Start a return</td></tr></tbody></table></div>
+<div class="ui-callout" data-tone="note"><p>The service has no MCP server.</p></div>
+</section>
+<section class="ui-section" id="documents" tabindex="-1" data-section>
+<h3><span data-part="number">4.3</span> Documents<a class="ui-link" href="#documents" aria-label="Link to Documents" data-part="heading-link">#</a></h3>
+<ul class="ui-list">
+<li><a class="ui-link" href="/store-orders/docs/architecture/">Architecture</a></li>
+<li><a class="ui-link" href="docs/returns/#time-limit">The time limit of a return</a></li></ul>
+</section>
+</section>
+<section class="ui-part" id="faq" tabindex="-1" data-part="5">
+<header>
+<h2><span data-part="number">5.</span> FAQ</h2></header>
+<details class="ui-disclosure ui-part-menu" data-part="root">
+<summary data-part="trigger"><span data-part="chevron" aria-hidden="true"><svg aria-hidden="true"></svg></span><span>In this part</span></summary>
+<div data-part="content">
+<nav data-part="nav" aria-label="In this part: FAQ">
+<ul role="list" data-part="list">
+<li><a class="ui-link" href="#question-late-order">Q1 When is an order late?</a></li>
+<li><a class="ui-link" href="#question-test-data">Q2 Which data can I use?</a></li></ul></nav></div></details>
+<ul id="questions" class="questions" role="list" aria-label="Questions">
+<li><section class="ui-section" id="question-late-order" tabindex="-1" data-section>
+<h3><span data-part="number">Q1</span> When is an order late?<a class="ui-link" href="#question-late-order" aria-label="Link to When is an order late?" data-part="heading-link">#</a></h3>
+<p>An order is late when its day of delivery is before today.</p>
+<p>Source: <a class="ui-link" href="#commands">Commands</a></p>
+</section>
+<section class="ui-section" id="question-test-data" tabindex="-1" data-section>
+<h3><span data-part="number">Q2</span> Which data can I use?<a class="ui-link" href="#question-test-data" aria-label="Link to Which data can I use?" data-part="heading-link">#</a></h3>
+<p>Use the test data of the project. No order in it belongs to a real person.</p>
+<p>Source: <a class="ui-link" href="#jobs">What the service does</a></p>
+</section>
+</li></ul>
+</section>
+<footer class="ui-page-foot" data-part="root"><span data-part="name">Store orders</span><span data-part="version">Built from commit <a class="ui-link" href="https://example.com/store-orders/commit/a1b2c3d">a1b2c3d</a> of <time datetime="2026-12-28">2026-12-28</time></span><a class="ui-link" href="#main" data-part="top">Back to top</a></footer></div></div></main>
+<div role="separator" tabindex="0" data-part="right-handle" aria-label="On this page" aria-controls="ui-frame-right-e" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="65" hidden></div>
+<div data-part="right-toggle" hidden>
+<button class="ui-button" type="button" data-variant="plain" data-icon-alone aria-expanded="true" aria-controls="ui-frame-right-e"><svg aria-hidden="true"></svg><span class="ui-visually-hidden">On this page</span></button></div>
+<aside id="ui-frame-right-e" aria-label="On this page" tabindex="0" data-slot="right">
+<nav class="ui-toc" aria-label="Sections of Idea and results" data-toc="1">
+<ul role="list">
+<li><a class="ui-link" href="#jobs" title="1.1 What the service does">1.1 What the service does</a></li>
+<li><a class="ui-link" href="#results" title="1.2 The results of the last run">1.2 The results of the last run</a></li></ul></nav>
+<nav class="ui-toc" aria-label="Sections of How it works" data-toc="2">
+<ul role="list">
+<li><a class="ui-link" href="#run" title="2.1 Run it">2.1 Run it</a></li></ul></nav>
+<nav class="ui-toc" aria-label="Sections of Architecture" data-toc="3">
+<ul role="list">
+<li><a class="ui-link" href="#parts" title="3.1 The parts of the service">3.1 The parts of the service</a></li></ul></nav>
+<nav class="ui-toc" aria-label="Sections of Documentation" data-toc="4">
+<ul role="list">
+<li><a class="ui-link" href="#commands" title="4.1 Commands">4.1 Commands</a></li>
+<li><a class="ui-link" href="#endpoints" title="4.2 Endpoints">4.2 Endpoints</a></li>
+<li><a class="ui-link" href="#documents" title="4.3 Documents">4.3 Documents</a></li></ul></nav>
+<nav class="ui-toc" aria-label="Sections of FAQ" data-toc="5">
+<ul role="list">
+<li><a class="ui-link" href="#question-late-order" title="Q1 When is an order late?">Q1 When is an order late?</a></li>
+<li><a class="ui-link" href="#question-test-data" title="Q2 Which data can I use?">Q2 Which data can I use?</a></li></ul></nav></aside></div></body></html>

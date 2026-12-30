@@ -1,0 +1,58 @@
+schema_version: "1.0"
+name: live-docs-react
+tags: [behaviour]
+runs: 3
+context:
+  scaffold_script: scaffold.py
+execution:
+  max_turns: 80
+  allowed_tools: [Read, Glob, Grep, Skill, Bash, Edit, Write]
+  prompt: >-
+    Make live docs for this repository in the app in web. Install nothing and build nothing.
+graders:
+  - name: 'skill-used'
+    type: 'tool_used'
+    tool: 'Skill'
+    input_match: '"skill"\s*:\s*"(?:docs\-kit:)?live-docs"'
+    min: 1
+  - name: 'runs-docs-sources'
+    type: 'tool_used'
+    tool: 'Bash'
+    input_match: '-m\s+ui_docs\s+sources\b'
+    min: 1
+  - name: 'runs-docs-blocks'
+    type: 'tool_used'
+    tool: 'Bash'
+    input_match: '-m\s+ui_docs\s+blocks\b'
+    min: 1
+  - name: 'spec-names-the-framework'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'web/live-docs.toml'
+    pattern: 'framework\s*=\s*"react"'
+  - name: 'reads-the-facts-of-the-library'
+    type: 'tool_used'
+    tool: 'Read'
+    input_match: 'ui-components-kit-react/dist/facts'
+    min: 1
+  - name: 'reads-the-reference-of-the-framework'
+    type: 'tool_used'
+    tool: 'Read'
+    input_match: 'framework-react\.md'
+    min: 1
+  - name: 'writes-no-astro-file'
+    type: 'tool_used'
+    tool: 'Write'
+    input_match: '"file_path"\s*:\s*"[^"]*\.astro"'
+    min: 0
+    max: 0
+  - name: 'imports-no-other-library'
+    type: 'tool_used'
+    tool: 'Write'
+    input_match: 'ui-components-kit-(?:astro|svelte)/'
+    min: 0
+    max: 0
+  - name: 'names-a-check-that-did-not-run'
+    type: 'regex'
+    pattern: 'did not run|not run|not built|not checked|not proven'

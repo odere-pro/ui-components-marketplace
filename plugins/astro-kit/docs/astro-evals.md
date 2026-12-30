@@ -26,6 +26,8 @@ In the 2 cases with 0.86, only the judge refused, with 2 of 3 votes. Both answer
 
 ## Version 1.0.2: the skill astro-docs
 
+Since version 1.0.5, this skill is `live-docs` in the plugin `docs-kit`, and its cases are there. The results here are a record of the old skill.
+
 Model: `claude-sonnet-5-6`, on 2026-12-29, 1 run of each case, with the facts of version 1.0.0. The limit was 5 USD, and the runs cost 5.06 USD. 1 run shows that a case works. It does not measure the skill.
 
 | Case | What it asks | Score |

@@ -1,0 +1,21 @@
+name: Pages
+
+on:
+  push:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the site
+        run: cd web && npm ci && npm run build
+      - uses: actions/upload-pages-artifact@c3d4e5f60718293a4b5c6d7e8f9012345678a1b2
+        with:
+          path: web/dist
+      - uses: actions/deploy-pages@v4

@@ -1,12 +1,12 @@
 ---
-description: "The guide to the plugin astro-kit: nine skills and four commands to build an Astro app or a docs site with the @odere-pro components."
+description: "The guide to the plugin astro-kit: eight skills and three commands to build an Astro app with the @odere-pro components."
 tags: [readme, astro-kit]
 timestamp: 2026-12-23T12:00:00Z
 ---
 
 # astro-kit
 
-Bottom line: astro-kit gives an agent 9 skills and 4 commands to build an Astro app or a docs site with the `@odere-pro` components. The skills read the facts of the installed version, so the advice fits the app.
+Bottom line: astro-kit gives an agent 8 skills and 3 commands to build an Astro app with the `@odere-pro` components. The skills read the facts of the installed version, so the advice fits the app.
 
 ## Install
 
@@ -31,7 +31,8 @@ The app needs Astro 7, `@odere-pro/ui-components-kit-astro` and `@odere-pro/ui-c
 | [`astro-test`](skills/astro-test/README.md) | Test a page with the build, a browser, the keyboard and both modes |
 | [`astro-debug`](skills/astro-debug/README.md) | Go from a symptom to its cause |
 | [`astro-upgrade`](skills/astro-upgrade/README.md) | Move the app to a new version of the packages |
-| [`astro-docs`](skills/astro-docs/README.md) | Make or check a docs site that takes each fact from the code of a project |
+
+For a live docs site of a project, install the plugin `docs-kit`. It has the skill that was `astro-docs` here.
 
 Write `/astro-kit:astro-build` to start a skill by its name. The skills are for a person who builds an app. They are not for work on the components.
 
@@ -42,8 +43,6 @@ Write `/astro-kit:astro-build` to start a skill by its name. The skills are for 
 | `python3 -m ui_astro.facts --root <app>` | The installed versions, the path of the facts, the theme imports, the language and the mode |
 | `python3 -m ui_astro.audit --root <app>` | Each fault with a code, a path and a line |
 | `python3 -m ui_astro.theme --root <app> --css <file>` | The contrast ratio of each colour pair in both modes |
-| `python3 -m ui_astro.docs sources --root <project>` | Each source of facts for a docs site, with its count |
-| `python3 -m ui_astro.docs check --site <dist>` | Each fault of a built docs site with a code, a page and a line |
 
 Run each one with `PYTHONPATH=<plugin>/src`. They read files only. They open no network. Exit code 0 is a pass, 1 is a finding and 2 is bad input.
 
@@ -57,5 +56,5 @@ The cases are in `evals/`. [docs/astro-evals.md](docs/astro-evals.md) holds the 
 
 ## Limits
 
-- The plugin needs version 0.4.0 or newer of the packages, and `astro-docs` needs version 1.0.0. The tests use the facts of version 1.0.0.
+- The plugin needs version 0.4.0 or newer of the packages. The tests use the facts of version 1.0.0.
 - `audit` reads text. It does not open a page.

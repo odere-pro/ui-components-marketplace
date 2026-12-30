@@ -17,6 +17,7 @@ The marketplace ships plugins for work on user interfaces:
 - `react-kit` teaches an agent to build a React app with the same components.
 - `design-principles` holds skills to design and review an interface. It works with any framework.
 - `storybook-kit` holds skills, dated references and read-only commands for work on a Storybook.
+- `docs-kit` holds the method to make, check and publish a live docs site in each of the 3 libraries ([ADR 0005](docs/adr/0005-a-plugin-for-live-docs-in-each-library.md)).
 
 The shape of each plugin follows `odere-pro/agentic-dev-kit`.
 
@@ -24,7 +25,8 @@ The shape of each plugin follows `odere-pro/agentic-dev-kit`.
 
 1. **Facts of a component live in its npm package.** A skill of `astro-kit` reads `node_modules/@odere-pro/ui-components-kit-astro/dist/facts/` of the app, and `svelte-kit` and `react-kit` read the package of their library in the same way. It holds no list of props, because the app can have another version ([ADR 0001](docs/adr/0001-own-repo-and-facts-in-the-packages.md)).
 2. **The code of each plugin runs alone.** `PYTHONPATH=<plugin>/src python3 -m <package>` works when only that plugin folder exists. A plugin links to no file outside its folder.
-   - Only `astro-kit`, `react-kit` and `svelte-kit` have `dependencies`: `design-principles` and `storybook-kit`. Their skills name the skills of the 2.
+   - `astro-kit`, `react-kit` and `svelte-kit` have the `dependencies` `design-principles` and `storybook-kit`. Their skills name the skills of the 2.
+   - `docs-kit` has the `dependencies` `design-principles` and `astro-kit`. It names `svelte-kit` and `react-kit` only for an app of that library, and it holds no file and no prop of a library plugin.
    - `design-principles` and `storybook-kit` name no other plugin. `tests/test_marketplace.py` checks both rules.
    - `astro-kit`, `react-kit` and `svelte-kit` each hold a copy of the modules that read no page, such as `theme.py`. Change all 3 copies in 1 change. `tests/test_marketplace.py` compares them ([ADR 0003](docs/adr/0003-a-plugin-for-each-library-with-its-own-copy.md)).
 3. **Code before model.** Code computes a contrast ratio, a count and a version. The model keeps the judgement.

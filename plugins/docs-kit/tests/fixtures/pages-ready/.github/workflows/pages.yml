@@ -1,0 +1,49 @@
+name: Pages
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build and check the site
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@a1b2c3d4e5f60718293a4b5c6d7e8f9012345678 # the commit of the tag, read with gh
+      - uses: actions/setup-node@b2c3d4e5f60718293a4b5c6d7e8f9012345678a1
+        with:
+          node-version: 22
+      - name: Build the site
+        working-directory: web
+        run: |
+          npm ci
+          npm run build
+      - name: Keep the site for the deploy
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@c3d4e5f60718293a4b5c6d7e8f9012345678a1b2
+        with:
+          path: web/dist
+
+  deploy:
+    name: Deploy to GitHub Pages
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@d4e5f60718293a4b5c6d7e8f9012345678a1b2c3

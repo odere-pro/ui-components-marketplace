@@ -1,0 +1,10 @@
+{
+  "name": "order-sums",
+  "version": "0.3.0",
+  "type": "module",
+  "exports": "./src/index.ts",
+  "scripts": {
+    "test": "node --test",
+    "lint": "tsc --noEmit"
+  }
+}

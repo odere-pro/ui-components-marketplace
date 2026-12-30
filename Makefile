@@ -2,7 +2,7 @@
 SHELL := /bin/bash
 UV := uv run
 DEVKIT ?= $(CURDIR)/../agentic-dev-kit
-PLUGIN_SRC := $(CURDIR)/plugins/astro-kit/src:$(CURDIR)/plugins/design-principles/src:$(CURDIR)/plugins/react-kit/src:$(CURDIR)/plugins/storybook-kit/src:$(CURDIR)/plugins/svelte-kit/src
+PLUGIN_SRC := $(CURDIR)/plugins/astro-kit/src:$(CURDIR)/plugins/design-principles/src:$(CURDIR)/plugins/docs-kit/src:$(CURDIR)/plugins/react-kit/src:$(CURDIR)/plugins/storybook-kit/src:$(CURDIR)/plugins/svelte-kit/src
 KIT := PYTHONPATH=$(PLUGIN_SRC):$(DEVKIT)/plugins/house-rules/src:$(DEVKIT)/plugins/pii-guard/src $(UV) python -m
 COV_MIN ?= 85
 COV_FILE_MIN ?= 80
@@ -76,34 +76,40 @@ check: lint lint-kit lint-sources type test coverage-files skills-lint pii-scan 
 
 ASTRO_FACTS ?= $(CURDIR)/../ui-components-kit/packages/astro/dist/facts
 ASTRO_FIXTURE := plugins/astro-kit/tests/fixtures/node_modules/@odere-pro/ui-components-kit-astro/dist/facts
+ASTRO_DOCS_FIXTURE := plugins/docs-kit/tests/fixtures/node_modules/@odere-pro/ui-components-kit-astro/dist/facts
 REACT_FACTS ?= $(CURDIR)/../ui-components-kit/packages/react/dist/facts
 REACT_FIXTURE := plugins/react-kit/tests/fixtures/node_modules/@odere-pro/ui-components-kit-react/dist/facts
+REACT_DOCS_FIXTURE := plugins/docs-kit/tests/fixtures/node_modules/@odere-pro/ui-components-kit-react/dist/facts
 SVELTE_FACTS ?= $(CURDIR)/../ui-components-kit/packages/svelte/dist/facts
 SVELTE_FIXTURE := plugins/svelte-kit/tests/fixtures/node_modules/@odere-pro/ui-components-kit-svelte/dist/facts
+SVELTE_DOCS_FIXTURE := plugins/docs-kit/tests/fixtures/node_modules/@odere-pro/ui-components-kit-svelte/dist/facts
 
-facts: facts-astro facts-react facts-svelte ## Copy the facts of the built component packages to the fixtures of astro-kit, react-kit and svelte-kit
+facts: facts-astro facts-react facts-svelte ## Copy the facts of the built component packages to the fixtures of astro-kit, react-kit, svelte-kit and docs-kit
 
 facts-astro: ## Copy the facts of a built @odere-pro/ui-components-kit-astro: make facts-astro [ASTRO_FACTS=<path>]
 	@test -f $(ASTRO_FACTS)/index.md || { echo "facts: build packages/astro in ui-components-kit first, or set ASTRO_FACTS=<path>"; exit 1; }
-	@rm -rf $(ASTRO_FIXTURE)
+	@rm -rf $(ASTRO_FIXTURE) $(ASTRO_DOCS_FIXTURE)
 	@cp -R $(ASTRO_FACTS) $(ASTRO_FIXTURE)
+	@cp -R $(ASTRO_FACTS) $(ASTRO_DOCS_FIXTURE)
 
 facts-react: ## Copy the facts of a built @odere-pro/ui-components-kit-react: make facts-react [REACT_FACTS=<path>]
 	@test -f $(REACT_FACTS)/index.md || { echo "facts: build packages/react in ui-components-kit first, or set REACT_FACTS=<path>"; exit 1; }
-	@rm -rf $(REACT_FIXTURE)
+	@rm -rf $(REACT_FIXTURE) $(REACT_DOCS_FIXTURE)
 	@cp -R $(REACT_FACTS) $(REACT_FIXTURE)
+	@cp -R $(REACT_FACTS) $(REACT_DOCS_FIXTURE)
 
 facts-svelte: ## Copy the facts of a built @odere-pro/ui-components-kit-svelte: make facts-svelte [SVELTE_FACTS=<path>]
 	@test -f $(SVELTE_FACTS)/index.md || { echo "facts: build packages/svelte in ui-components-kit first, or set SVELTE_FACTS=<path>"; exit 1; }
-	@rm -rf $(SVELTE_FIXTURE)
+	@rm -rf $(SVELTE_FIXTURE) $(SVELTE_DOCS_FIXTURE)
 	@cp -R $(SVELTE_FACTS) $(SVELTE_FIXTURE)
+	@cp -R $(SVELTE_FACTS) $(SVELTE_DOCS_FIXTURE)
 
 PLUGIN ?= astro-kit
 TAG ?= trigger
 RUNS ?= 1
 MAX_USD ?= 5
 
-evals: kit ## Opt-in, uses tokens: make evals PLUGIN=astro-kit|design-principles|react-kit|storybook-kit|svelte-kit|joined [TAG=trigger] [RUNS=1] [CASE=<glob>] [SCAFFOLD=1]
+evals: kit ## Opt-in, uses tokens: make evals PLUGIN=astro-kit|design-principles|docs-kit|react-kit|storybook-kit|svelte-kit|joined [TAG=trigger] [RUNS=1] [CASE=<glob>] [SCAFFOLD=1]
 	@mkdir -p out/evals/$(PLUGIN)
 	@for folder in plugins/*/; do name=$$(basename $$folder); \
 	  $(KIT) devkit_lints.eval_copy plugins/$$name out/eval-plugins/$$name > /dev/null || exit 2; done

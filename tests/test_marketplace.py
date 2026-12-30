@@ -19,6 +19,7 @@ def _json(path: Path) -> dict[str, Any]:
 
 
 LIBRARIES = {"astro-kit": "AK", "react-kit": "RK", "svelte-kit": "SV"}
+DOCS = "docs-kit"
 ENTRIES = _json(ROOT / ".claude-plugin" / "marketplace.json")["plugins"]
 
 
@@ -43,14 +44,35 @@ def test_the_changelog_names_the_version(entry: dict[str, str]) -> None:
     assert f"### {entry['name']} {entry['version']}" in text
 
 
-def test_only_a_plugin_of_a_component_library_needs_the_other_plugins() -> None:
+def test_each_plugin_needs_only_the_plugins_of_its_kind() -> None:
     needs = {
         path.name: _json(path / ".claude-plugin" / "plugin.json").get("dependencies", [])
         for path in (ROOT / "plugins").iterdir()
         if path.is_dir()
     }
     both = ["design-principles", "storybook-kit"]
-    assert needs == {**dict.fromkeys(LIBRARIES, both), "design-principles": [], "storybook-kit": []}
+    assert needs == {
+        **dict.fromkeys(LIBRARIES, both),
+        "design-principles": [],
+        "storybook-kit": [],
+        DOCS: ["design-principles", "astro-kit"],
+    }
+
+
+def test_the_docs_plugin_has_no_file_of_another_plugin() -> None:
+    folder = ROOT / "plugins" / DOCS
+    texts = [path for path in folder.rglob("*") if path.suffix in {".md", ".py", ".json", ".yaml"}]
+    outside = [
+        path.relative_to(folder).as_posix()
+        for path in texts
+        if "node_modules" not in path.parts
+        if re.search(
+            r"plugins/(?!docs-kit\b)[a-z-]+-(?:kit|principles)/|\bui_(?:astro|react|svelte)\b",
+            path.read_text(encoding="utf-8"),
+        )
+    ]
+    assert texts
+    assert outside == []
 
 
 def test_the_plugins_of_the_libraries_share_the_major_and_minor_version() -> None:
@@ -94,6 +116,18 @@ def _module(plugin: str, name: str) -> str:
 @pytest.mark.parametrize("name", TWINS)
 def test_the_twin_modules_of_the_libraries_are_equal(name: str, plugin: str) -> None:
     assert _shape(_module("astro-kit", name)) == _shape(_module(plugin, name))
+
+
+def _facts(plugin: str, library: str) -> dict[str, bytes]:
+    name = f"ui-components-kit-{library.removesuffix('-kit')}"
+    folder = ROOT / "plugins" / plugin / "tests" / "fixtures" / "node_modules" / "@odere-pro" / name
+    return {path.relative_to(folder).as_posix(): path.read_bytes() for path in folder.rglob("*") if path.is_file()}
+
+
+@pytest.mark.parametrize("library", LIBRARIES)
+def test_the_docs_plugin_has_the_same_facts_as_the_plugin_of_the_library(library: str) -> None:
+    assert len(_facts(library, library)) > 50
+    assert _facts(DOCS, library) == _facts(library, library)
 
 
 TABLES = ("PLAIN", "INPUTS", "ROLES", "NAVS", "PARTS", "NATIVE")
@@ -152,7 +186,7 @@ def _upgrade_cases() -> list[Path]:
 
 def test_each_plugin_of_a_library_has_an_upgrade_case() -> None:
     plugins = {case.parents[1].name for case in _upgrade_cases()}
-    assert plugins == {entry["name"] for entry in ENTRIES} - {"design-principles", "storybook-kit"}
+    assert plugins == set(LIBRARIES)
 
 
 @pytest.mark.parametrize("case", _upgrade_cases(), ids=lambda case: case.name)

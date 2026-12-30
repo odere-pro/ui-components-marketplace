@@ -1,0 +1,31 @@
+name: App
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@a1b2c3d4e5f60718293a4b5c6d7e8f9012345678
+      - name: Build the app
+        working-directory: app
+        run: |
+          npm ci
+          npm run build
+      - uses: actions/upload-pages-artifact@c3d4e5f60718293a4b5c6d7e8f9012345678a1b2
+        with:
+          path: app/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/deploy-pages@d4e5f60718293a4b5c6d7e8f9012345678a1b2c3

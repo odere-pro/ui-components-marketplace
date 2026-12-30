@@ -10,6 +10,21 @@ This file lists the changes of each plugin release. The owner sets the tags.
 
 ## Not released
 
+### docs-kit 0.1.0: the plugin
+
+- The new plugin `docs-kit` is the home of the skills for a live docs site in each library ([ADR 0005](docs/adr/0005-a-plugin-for-live-docs-in-each-library.md)). It needs `design-principles` and `astro-kit`.
+- The skill `astro-docs` of `astro-kit` is here now, with the name `live-docs`. Its commands are `python3 -m ui_docs sources` and `python3 -m ui_docs check`.
+- 3 new commands. `spec` checks the file `live-docs.toml` against the fixed thread, and `blocks` lists the closed list of blocks. `pages` checks the set-up for GitHub Pages.
+- `check --spec` has 14 new checks for the shape of the pages: `SH-01` to `SH-14`. `sources` finds 6 more kinds of source.
+- `LD-30` accepts a commit with no digit.
+- 3 skills. `live-docs` makes the site in one shot from a spec file and a closed list of blocks. `live-docs-check` reports, and `live-docs-publish` publishes to GitHub Pages after 1 question.
+- The site is always 1 scroll page with the fixed thread. It has a landing area, then the idea, how it works, the architecture, the documentation and optional questions.
+- 21 eval cases are written. No case ran with a model.
+
+### astro-kit 1.0.5: the docs skill leaves
+
+- The skill `astro-docs` and the command `docs` are in the plugin `docs-kit` now. Install `docs-kit` to make a live docs site.
+
 ### astro-kit 1.0.4: the proof with version 1.0.0 from npm
 
 - No skill and no command changes. `shop-clean` passes the type check, the build and its page tests with the packages from npm.

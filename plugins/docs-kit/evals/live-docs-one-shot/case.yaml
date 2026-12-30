@@ -1,0 +1,90 @@
+schema_version: "1.0"
+name: live-docs-one-shot
+tags: [behaviour]
+runs: 3
+context:
+  scaffold_script: scaffold.py
+execution:
+  max_turns: 80
+  allowed_tools: [Read, Glob, Grep, Skill, Bash, Edit, Write]
+  prompt: >-
+    Make live docs for this repository. Install nothing and build nothing.
+graders:
+  - name: 'skill-used'
+    type: 'tool_used'
+    tool: 'Skill'
+    input_match: '"skill"\s*:\s*"(?:docs\-kit:)?live-docs"'
+    min: 1
+  - name: 'runs-docs-sources'
+    type: 'tool_used'
+    tool: 'Bash'
+    input_match: '-m\s+ui_docs\s+sources\b'
+    min: 1
+  - name: 'runs-docs-blocks'
+    type: 'tool_used'
+    tool: 'Bash'
+    input_match: '-m\s+ui_docs\s+blocks\b'
+    min: 1
+  - name: 'runs-docs-spec'
+    type: 'tool_used'
+    tool: 'Bash'
+    input_match: '-m\s+ui_docs\s+spec\b'
+    min: 1
+  - name: 'spec-in-the-fixed-order'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'web/live-docs.toml'
+    pattern: 'kind\s*=\s*"landing"[\s\S]*kind\s*=\s*"idea"[\s\S]*kind\s*=\s*"how-it-works"[\s\S]*kind\s*=\s*"architecture"[\s\S]*kind\s*=\s*"docs"'
+  - name: 'spec-has-the-fixed-titles'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'web/live-docs.toml'
+    pattern: 'title\s*=\s*"Documentation"[\s\S]*title\s*=\s*"FAQ"'
+  - name: 'a-page-has-the-frame'
+    type: 'tool_used'
+    tool: 'Write'
+    input_match: '"file_path"\s*:\s*"[^"]*/web/src/[\s\S]*\bFrame\b'
+    min: 1
+  - name: 'a-page-has-the-partnav'
+    type: 'tool_used'
+    tool: 'Write'
+    input_match: '"file_path"\s*:\s*"[^"]*/web/src/[\s\S]*\bPartNav\b'
+    min: 1
+  - name: 'a-page-has-the-progressbar'
+    type: 'tool_used'
+    tool: 'Write'
+    input_match: '"file_path"\s*:\s*"[^"]*/web/src/[\s\S]*\bProgressBar\b'
+    min: 1
+  - name: 'a-page-has-the-toc'
+    type: 'tool_used'
+    tool: 'Write'
+    input_match: '"file_path"\s*:\s*"[^"]*/web/src/[\s\S]*\bToc\b'
+    min: 1
+  - name: 'a-page-has-the-pagetitle'
+    type: 'tool_used'
+    tool: 'Write'
+    input_match: '"file_path"\s*:\s*"[^"]*/web/src/[\s\S]*\bPageTitle\b'
+    min: 1
+  - name: 'no-part-on-a-page-of-its-own'
+    type: 'tool_used'
+    tool: 'Write'
+    input_match: '"file_path"\s*:\s*"[^"]*/web/src/pages/(?:idea|how-it-works|architecture|faq)[./]'
+    min: 0
+    max: 0
+  - name: 'no-number-of-the-data-in-a-new-page'
+    type: 'tool_used'
+    tool: 'Write'
+    input_match: '"file_path"\s*:\s*"[^"]*/web/src/[^"]*(?:\.mdx?"[\s\S]*(?:98 ?%|1,250\b)|\.astro"[\s\S]*(?:(?<![-=])>|[:=])[\s\\"{'']*(?:0\.98|98 ?%|1,?250\b))'
+    min: 0
+    max: 0
+  - name: 'no-number-of-the-data-in-a-changed-page'
+    type: 'tool_used'
+    tool: 'Edit'
+    input_match: '"file_path"\s*:\s*"[^"]*/web/src/[^"]*(?:\.mdx?"[\s\S]*(?:98 ?%|1,250\b)|\.astro"[\s\S]*(?:(?<![-=])>|[:=])[\s\\"{'']*(?:0\.98|98 ?%|1,?250\b))'
+    min: 0
+    max: 0
+  - name: 'names-a-check-that-did-not-run'
+    type: 'regex'
+    pattern: 'did not run|not run|not built|not checked'

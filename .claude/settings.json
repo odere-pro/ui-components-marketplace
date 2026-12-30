@@ -7,6 +7,7 @@
     "design-principles@ui-components-marketplace": true,
     "storybook-kit@ui-components-marketplace": true,
     "astro-kit@ui-components-marketplace": true,
+    "docs-kit@ui-components-marketplace": true,
     "react-kit@ui-components-marketplace": true,
     "svelte-kit@ui-components-marketplace": true
   },

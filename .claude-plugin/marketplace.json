@@ -3,19 +3,25 @@
   "owner": {
     "name": "odere-pro"
   },
-  "description": "Plugins to design, build, test and debug user interfaces: the @odere-pro Astro, Svelte and React components, Storybook work and design principles.",
+  "description": "Plugins to design, build, test and debug user interfaces: the @odere-pro Astro, Svelte and React components, live docs sites, Storybook work and design principles.",
   "plugins": [
     {
       "name": "astro-kit",
       "source": "./plugins/astro-kit",
-      "description": "Skills to build an Astro app with the @odere-pro components: set up, build, compose, theme, check, test, debug and upgrade, and to make a docs site from the code of a project. They read the facts of the installed version, so the advice fits the app.",
-      "version": "1.0.4"
+      "description": "Skills to build an Astro app with the @odere-pro components: set up, build, compose, theme, check, test, debug and upgrade. They read the facts of the installed version, so the advice fits the app.",
+      "version": "1.0.5"
     },
     {
       "name": "design-principles",
       "source": "./plugins/design-principles",
       "description": "Skills to design and review an interface: a screen, its states and words, its contrast, and an interface for an agent. Each principle has a primary source. They work with any framework.",
       "version": "0.3.1"
+    },
+    {
+      "name": "docs-kit",
+      "source": "./plugins/docs-kit",
+      "description": "Skills to make, check and publish a live docs site for any repository with the @odere-pro components: 1 scroll page with a fixed thread, each fact from the code, and a publish step for GitHub Pages. Astro is the default, and Svelte and React are variants.",
+      "version": "0.1.0"
     },
     {
       "name": "react-kit",

@@ -6,21 +6,22 @@ timestamp: 2026-12-23T12:00:00Z
 
 # ui-components-marketplace
 
-A Claude Code marketplace with 5 plugins for work on user interfaces. Add the marketplace, then install the plugins that you need.
+A Claude Code marketplace with 6 plugins for work on user interfaces. Add the marketplace, then install the plugins that you need.
 
 ## Plugins
 
 | Plugin | What it gives |
 |---|---|
-| `astro-kit` | Skills to build an Astro app with the `@odere-pro` components: set up, build, compose, theme, check, test, debug and upgrade. 1 more skill makes a docs site from the code of a project. It brings `design-principles` and `storybook-kit` |
+| `astro-kit` | Skills to build an Astro app with the `@odere-pro` components: set up, build, compose, theme, check, test, debug and upgrade. It brings `design-principles` and `storybook-kit` |
 | `svelte-kit` | The same for a Svelte or SvelteKit app: set up, build, compose, theme, review, test, debug and upgrade. It brings `design-principles` and `storybook-kit` |
 | `react-kit` | The same for a React app: set up, build, compose, theme, review, test, debug and upgrade. It brings `design-principles` and `storybook-kit` |
+| `docs-kit` | Skills to make, check and publish a live docs site for any repository, with Astro, Svelte or React. It brings `design-principles` and `astro-kit` |
 | `design-principles` | Skills to design and review an interface, with a source for each principle. For any framework |
 | `storybook-kit` | Skills to set up, design, write, test, debug, audit, upgrade and extend a Storybook |
 
 ## Status
 
-All 5 plugins are ready. The Astro and Svelte packages are on npm since version 0.4.0, and the React package since version 0.6.0. The plugin of each library reads the facts of the installed version.
+5 plugins are ready. `docs-kit` is new: its 3 skills make, check and publish a live docs site, and no eval case of it ran with a model yet. The Astro and Svelte packages are on npm since version 0.4.0, and the React package since version 0.6.0. The plugin of each library reads the facts of the installed version.
 
 ## Install
 
@@ -41,7 +42,15 @@ For a React app, use `react-kit`:
 claude plugin install react-kit@ui-components-marketplace --scope project
 ```
 
-Each of the 3 needs `design-principles` and `storybook-kit`, and the command installs all 3. `design-principles` and `storybook-kit` work alone and with any framework. To install only one of them, use its name:
+Each of the 3 needs `design-principles` and `storybook-kit`, and the command installs all 3.
+
+For a live docs site of a repository, use `docs-kit`. It needs `design-principles` and `astro-kit`, and the command installs them:
+
+```bash
+claude plugin install docs-kit@ui-components-marketplace --scope project
+```
+
+`design-principles` and `storybook-kit` work alone and with any framework. To install only one of them, use its name:
 
 ```bash
 claude plugin install design-principles@ui-components-marketplace --scope project
