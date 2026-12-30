@@ -21,6 +21,8 @@ A fresh session made the live docs site of this repository with `live-docs`. The
 - The summary of `live-docs` names each gap of the kit that the site does not fill.
 - `framework-astro.md` adds `.astro/` to `.gitignore`.
 - A new test runs the check of the site CSS on each CSS block of `layout.md`. No block has a `SH-13` finding.
+- `docs-evals.md` has the record of the 3 eval passes: 31 of 36 behaviour runs passed with version 0.1.1.
+- 2 graders were too narrow, and the scaffold of `live-docs-old-version` had 2 packages with wrong facts. The 3 are corrected, with 2 new tests.
 
 ### docs-kit 0.1.1: the foot of the left column
 

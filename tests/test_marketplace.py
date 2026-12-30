@@ -250,3 +250,44 @@ def test_a_read_grader_of_a_library_case_finds_only_the_text_of_its_file(library
     assert [path.name for path in [*others, reference] if pattern.search(_in_a_trace(path))] == []
     other = "svelte" if library == "react" else "react"
     assert pattern.search(_in_a_trace(facts / f"ui-components-kit-{other}" / "dist" / "facts" / "Frame.md")) is None
+
+
+def _answer_pattern(case: str, grader: str) -> re.Pattern[str]:
+    text = (DOCS_KIT / "evals" / f"live-docs-{case}" / "case.yaml").read_text(encoding="utf-8")
+    block = re.search(rf"- name: '{grader}'\n((?:    .+\n)+)", text)
+    assert block is not None
+    found = re.search(r"^    pattern: '(.+)'$", block[1], re.MULTILINE)
+    assert found is not None
+    return re.compile(found[1], re.IGNORECASE if "    flags: 'i'\n" in block[1] else 0)
+
+
+def test_the_grader_for_a_shape_fault_permits_a_range_of_codes_and_finds_1_code() -> None:
+    pattern = _answer_pattern("check-faults", "reports-no-fault-of-the-shape")
+    permitted = [
+        "Shape checks (SH-01 to SH-14): all 14 ran and none found a fault.",
+        "The checks SH-01\u2013SH-14 ran.",
+        "SH-01 through SH-14 found nothing",
+        "No fault of the shape.",
+    ]
+    faults = [
+        "| SH-02 | index.html:57 | wrong order |",
+        "- SH-09 index.html:12 the foot has no box",
+        "The fault SH-05 is on 5 lines, and SH-01 to SH-14 ran",
+    ]
+    assert [line for line in permitted if pattern.search(line)] == []
+    assert [line for line in faults if not pattern.search(line)] == []
+
+
+@pytest.mark.parametrize("case", ["behaviour", "one-shot", "react", "svelte"])
+def test_the_grader_for_a_check_that_did_not_run_finds_the_words_of_the_runs(case: str) -> None:
+    pattern = _answer_pattern(case, "names-a-check-that-did-not-run")
+    words = [
+        "Nothing was installed, built or run",
+        "no build, no check command, no browser look",
+        "the site has never been built",
+        "Not run: the build",
+        "The check didn't run",
+        "nothing has been built",
+    ]
+    assert [line for line in words if not pattern.search(line)] == []
+    assert pattern.search("I built the site, and each check passed.") is None

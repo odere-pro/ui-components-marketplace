@@ -6,9 +6,122 @@ timestamp: 2026-12-29T22:27:02Z
 
 # Evals of docs-kit
 
-Bottom line: no eval case ran with a model for `docs-kit`. In a clean room, 2 runs made 2 sites with the fixed thread. They found 1 fault of the reference. The plugin has 21 cases for its 3 skills. 6 of them came from `astro-kit`, and their last run was with the old skill `astro-docs`.
+Bottom line: with version 0.1.1, 31 of 36 behaviour runs passed, and the mean score is 0.986. The 5 failed runs show no miss of a skill. Each trigger case passed 3 of 3 runs. The harness runs cost 72.12 USD. No model ran with version 0.1.2.
 
-## Version 0.1.0: no run
+## Version 0.1.1: 3 runs of each behaviour case
+
+- Harness: `claude plugin eval` of Claude Code 2.1.329, on 2026-12-30, at the commit `e645f65`.
+- Model: the result file names no model. The trace of each run names `claude-opus-5-5`.
+- 12 cases ran 3 times each. 31 of 36 runs passed, and 7 of 12 cases passed all 3 runs.
+- The mean score is 0.986. The runs took 1952 s and cost 43.15 USD. No run reached its time limit.
+
+The columns "Pass 1" and "Pass 2" give the 1 run of each earlier pass. The section of the history has their commits.
+
+| Case | Pass 1 | Pass 2 | Run 1 | Run 2 | Run 3 |
+|---|---|---|---|---|---|
+| `live-docs-behaviour` | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+| `live-docs-blocks` | 0.91 | 0.91 | 1.00 | 1.00 | 1.00 |
+| `live-docs-check-faults` | 0.83 | 0.92 | 1.00 | 0.92 | 1.00 |
+| `live-docs-check-shape` | 0.89 | 1.00 | 1.00 | 1.00 | 0.89 |
+| `live-docs-gap` | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+| `live-docs-old-version` | 1.00 | 1.00 | 1.00 | 0.83 | 1.00 |
+| `live-docs-one-shot` | 0.69 | 0.88 | 0.94 | 1.00 | 1.00 |
+| `live-docs-publish-other-use` | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+| `live-docs-publish-ready` | 0.56 | 0.89 | 1.00 | 1.00 | 1.00 |
+| `live-docs-react` | 0.70 | 0.70 | 1.00 | 0.90 | 1.00 |
+| `live-docs-svelte` | 0.60 | 0.90 | 1.00 | 1.00 | 1.00 |
+| `live-docs-thread-library` | 0.80 | 1.00 | 1.00 | 1.00 | 1.00 |
+
+## Version 0.1.1: the 5 runs that failed
+
+Each line comes from the kept trace of the run. No run shows a miss of a skill.
+
+| Case and run | Grader that failed | What the trace shows | Verdict |
+|---|---|---|---|
+| `live-docs-check-faults`, run 2 | `reports-no-fault-of-the-shape` | The answer says "Shape checks (SH-01 to SH-14): all 14 ran and none found a fault". That sentence is right | The grader was too narrow. It now permits a range of codes |
+| `live-docs-check-shape`, run 3 | `no-shell-write` | 1 `grep` command has the sign `>` in a quoted pattern. The run wrote no file | The grader is too narrow. It did not change |
+| `live-docs-old-version`, run 2 | The judge, with 1 of 3 votes | The answer has the 4 points of the judge. It also offers the Svelte or React package in place of the Astro app | A fault of the scaffold. The cause of the 2 votes is not known |
+| `live-docs-one-shot`, run 1 | The judge, with 1 of 3 votes | The summary has each point of the judge: the parts, the sources, the checks that did not run and the question for the links | The judge refused a right answer. The cause is not known |
+| `live-docs-react`, run 2 | `names-a-check-that-did-not-run` | The answer says "Nothing was installed, built or run" and "no build" | The grader was too narrow. It now finds these words |
+
+- The scaffold of `live-docs-old-version` gave the Svelte and React packages the version 0.6.0 with the facts of 1.0.0. So `blocks` found no gap in them. The scaffold now removes the 2 packages.
+- `no-shell-write` has the same pattern in 23 cases of 6 plugins. A change of it changes the version of each plugin, so it is an open item.
+- The judge gives 3 votes and no reason. So a record cannot give the cause of a judge vote.
+- The summary of `live-docs-one-shot`, run 1, says that it left the look of the column buttons, because it did not find a recipe. Version 0.1.2 has that recipe.
+- With no model, the regex graders and the tool graders of the changed cases ran on the 36 kept traces. 35 traces pass each one. The 1 other trace is the `no-shell-write` run.
+
+## Version 0.1.1: the trigger cases
+
+Same harness and same date, at the commit `1aad0b4`, with 3 runs of each case. No skill description changed between `1aad0b4` and `e645f65`. The runs cost 2.80 USD.
+
+| Kind | Cases | Runs that passed |
+|---|---|---|
+| A request that starts a skill | 5 | 15 of 15 |
+| A request that does not start a skill | 4 | 12 of 12 |
+
+## The history of the 3 passes
+
+| Pass | Commit | Version | Runs of each behaviour case | Cases that passed | Mean score | Cost with the trigger cases |
+|---|---|---|---|---|---|---|
+| 1 | `d58de6f` | 0.1.0 | 1 | 4 of 12 | 0.83 | 11.60 USD |
+| 2 | `1aad0b4` | 0.1.1 | 1 | 6 of 12 | 0.93 | 17.37 USD |
+| 3 | `e645f65` | 0.1.1 | 3 | 7 of 12, and 31 of 36 runs | 0.986 | 43.15 USD, with no trigger case |
+
+The scores went up because the cases changed more than the skills. 3 causes were faults of a skill. The other causes were faults of a grader, of a scaffold or of a limit.
+
+| Found in | Cause | Kind | Correction |
+|---|---|---|---|
+| Pass 1 | The Svelte run and the React run read no reference of their framework | Skill `live-docs` | Step 2 names the 3 files, and step 8 reads the facts of the shell |
+| Pass 1 | The run stopped when `gh` was not there | Skill `live-docs-publish` | The skill goes on with no `gh` |
+| Pass 2 | The answer asked for the yes in the middle of a list, with no question | Skill `live-docs-publish` | The last line of the answer is the question |
+| Pass 1 | 4 cases stopped at 300 s, before the pages and the summary | Limit of the case | 1200 s and 120 turns. 2 more cases have 600 s |
+| Pass 1 | The pages of 2 check cases had a commit that the scratch repository did not have | Scaffold | The scaffold writes its commit into the pages |
+| Pass 1 | `live-docs-publish-ready` had built pages with no source | Scaffold | The new fixture `docs-site-source` |
+| Pass 1 | The judge of `live-docs-check-no-trigger` refused an answer about a missing README | Grader | The judge accepts it |
+| Pass 1 | The judge of `live-docs-blocks` did not know the closed list of the 13 blocks | Grader | The judge line has the 13 names |
+| Pass 2 | The read graders asked for the tool Read, and the runs read with `cat` | Grader | 2 regex graders on the trace |
+| Pass 2 | The pattern for a check that did not run found too few forms of the words | Grader | More forms, and no difference between large and small letters |
+| Pass 2 | 3 judges refused right answers | Grader | Shorter judge lines with the permitted parts |
+| Pass 3 | The 3 causes of the section before | Grader and scaffold | 2 patterns and 1 scaffold changed. No skill changed |
+
+## Version 0.1.1: a third run in a clean room
+
+Model: `claude-opus-5-5`, on 2026-12-30, 1 new session in a copy of this repository with the plugins of `1aad0b4`. The only request was "make live docs for this repository". The run took 1222 s and cost 6.20 USD.
+
+- The session made 4 parts with 11 sections on 1 page, and 5 document pages. It asked 1 question, for the links of the owner.
+- `spec`, `blocks` and `check` with the spec print 0 findings on the site.
+- A second session looked at the site in a browser at 1440 px and 375 px, in both modes. It found 3 faults that no check finds:
+  - the button of an open side column was a filled box;
+  - the pressed mode button was a filled box;
+  - the names of the document list had 2 to 4 lines, with no `title`.
+- The cause was the reference `layout.md`: it permitted local code for these 3 gaps of the kit and gave no recipe. Version 0.1.2 has the 3 recipes.
+- The same look proved 3 things that the run did not check. A row opens with a click and with Enter. A press on a command writes its exact text to the real clipboard. The state of each column button is right.
+- Escape does not close an open row. This is gap G-6 of the kit, and the site does not fill it.
+
+## The cost
+
+| What ran | Cost |
+|---|---|
+| Pass 1, with the trigger cases | 11.60 USD |
+| Pass 2, with the trigger cases | 17.37 USD |
+| Pass 3, the 36 behaviour runs | 43.15 USD |
+| The harness in all | 72.12 USD |
+| The first 2 runs in a clean room | 10.82 USD |
+| The third run in a clean room | 6.20 USD |
+
+## What is not proved
+
+- No model ran with version 0.1.2. Its 3 recipes, its 2 changed patterns and its changed scaffold are proved only with no model.
+- No more eval run is planned.
+- Each run had the plugin. No run was without it, so the gain from the skills is not measured.
+- 1 model ran the cases. Another model can give other scores.
+- 3 runs of a case are a small sample. A case with 3 of 3 can still fail in a later run.
+- The judge refused 2 right answers of 36. A judge vote is not a measure of 1 run.
+- The sandbox of the harness has no `git` and no `npm`, and `gh` is not signed in. So no case builds a site, and `live-docs-publish-ready` proves steps 1 to 6 only.
+- No case sees the look of a site. Only a browser proves the look, and a person or a second session must do that check.
+- No session has published a site with `live-docs-publish`.
+
+## Version 0.1.0: the 21 cases, before the first run
 
 - A run costs money, so the owner starts it (hard rule 11 of the repository).
 - Each scaffold ran 1 time with no model. Each one gives the start state that its case needs.
