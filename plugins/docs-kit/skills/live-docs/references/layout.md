@@ -54,6 +54,7 @@ A Frame that is less than 880 px wide shows the left column as a bar of 1 line a
 ## The foot of the left column
 
 1. Put the ProgressBar, the outside links and the mode button in 1 box. The ProgressBar is the dotted variant.
+   Give it no `detail` and no `detailTemplate`. With them, the landing area shows "Part 1 of 4", and no part is current there.
 2. Make the box the last element of the left column, and hold it at the bottom.
 3. Take each outside link from `[[link]]` of the spec.
 4. With only the repository link, ask the owner for the other links in the 1 summary.
@@ -166,12 +167,30 @@ Kit 1.0.0 has no foot in the Frame: it puts all content of the left column at th
 1. Put a Button with `iconAlone` and the `label` "Dark mode" in an element with the attribute `data-ui-mode`.
 2. Draw the moon and the sun as 2 local `svg` icons in the Button, each with `aria-hidden`.
 3. Show 1 icon for each value of `aria-pressed`, with CSS of the site.
-4. Call `mode.bindModeSwitches` of the core package for the page. It keeps the saved choice and sets `aria-pressed`.
-5. Use only variables of the kit for the colours of the local code.
+4. Give the pressed button the usual colours. Kit 1.0.0 fills a pressed button, so the dark mode shows a white box.
+5. Call `mode.bindModeSwitches` of the core package for the page. It keeps the saved choice and sets `aria-pressed`.
+6. Use only variables of the kit for the colours of the local code.
 
+```css
+.mode [aria-pressed='true'] .mode-moon,
+.mode [aria-pressed='false'] .mode-sun {
+  display: none;
+}
+:root .side .mode button[aria-pressed='true'] {
+  background: var(--ui-color-fill-quiet);
+  color: var(--ui-color-text);
+  forced-color-adjust: auto;
+}
+:root .side .mode button[aria-pressed='true'] > svg {
+  color: var(--ui-color-text);
+}
+```
+
+- `.mode` is the element with `data-ui-mode`, and `.mode-moon` and `.mode-sun` are the 2 icons.
+- The selector starts with `:root`, because the kit also fills the pressed button under a pointer.
 - SH-09 finds text that shows in the button, and a button with no name for a screen reader.
 - The ModeSwitch of kit 1.0.0 shows its text, so SH-09 finds it.
-- The form is proven in 1 Astro build. For Svelte and React, call the same function when the page is in the browser.
+- The form is proven in 1 build of each library. In Svelte, call the function in `onMount`. In React, call it in a `useEffect`, after the hydration.
 
 ## The buttons of the side columns
 
@@ -185,10 +204,70 @@ Kit 1.0.0 has no foot in the Frame: it puts all content of the left column at th
 - The icon shows the state: a frame with a small part and a large part. The whole button has no fill for the state.
 - The button keeps the usual colours of the light and the dark mode. It is no black box in the light mode and no white box in the dark mode.
 - Use the buttons that the Frame draws with `sideControls`. Write no own control: SH-14 finds one.
-- Kit 1.0.0 fills the whole button of an open column. This is a kit gap, and local CSS for the icon is permitted here.
-- Select the button with a class of the site and `[data-part$='-toggle']`. Use only variables of the kit, and name the gap in the report.
+- Kit 1.0.0 fills the whole button of an open column, and its icon is the same in both states. This is a kit gap.
+- The site needs local CSS for it, because the owner refused the filled button. Name the gap in the report.
+
+1. Give the Frame a class of the site, such as `docs-frame`.
+2. Add these rules to the CSS of the site.
+
+```css
+:root .docs-frame[data-ui-side-controls] > [data-part$='-toggle'] > button[aria-expanded='true'] {
+  background: var(--ui-color-fill-quiet);
+  color: var(--ui-color-text);
+  forced-color-adjust: auto;
+}
+:root .docs-frame[data-ui-side-controls] > [data-part$='-toggle'] > button[aria-expanded='true'] > svg {
+  background: linear-gradient(currentcolor, currentcolor) no-repeat 3px 4px / 3px 8px;
+  color: var(--ui-color-text);
+}
+:root .docs-frame[data-ui-side-controls] > [data-part='right-toggle'] > button[aria-expanded='true'] > svg {
+  background-position: 10px 4px;
+}
+```
+
+- The first rule gives the button of an open column the colours of a closed one.
+- The 2 other rules fill the small part of the icon. It is 3 px wide and 8 px tall, at 3 px in the left icon and at 10 px in the right one.
+- The selector has the element `button` and no class of the kit. SH-13 finds a `.ui-` selector.
+- The selector starts with `:root`, because the kit also fills the button under a pointer.
+- The form is proven in 1 build of each library with kit 1.0.0, in both modes and both states of each column.
 - Test in the browser that `aria-expanded` of each button is equal to the state of its column.
 - The picture of the icon is a check for a person: both modes, and both states of each column.
+
+## The items of a side column
+
+> "the sidebars list items should be one line"
+
+- Each item of a side column has 1 line. A long name ends with "…", and its full text is in `title`.
+- The AppNav of kit 1.0.0 wraps a long name, and it sets no `title`. This is a kit gap, so the site needs local code.
+- A document page needs this code: the names of its list are the titles of the documents.
+
+1. Add this rule to the CSS of the site.
+2. Add the script to the document page. It gives a cut name its `title`, and it runs again after a change of the width.
+
+```css
+.side [data-ui-app-nav] [data-part='link'] > span {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+```
+
+```js
+const nameCutLabels = () => {
+  for (const link of document.querySelectorAll('.side [data-ui-app-nav] [data-part="link"]')) {
+    const text = link.querySelector('span');
+    if (text !== null && text.scrollWidth > text.clientWidth) link.title = text.textContent ?? '';
+    else link.removeAttribute('title');
+  }
+};
+void document.fonts.ready.then(nameCutLabels);
+window.addEventListener('resize', nameCutLabels);
+```
+
+- The rule cuts the text and not the link, so nothing cuts the focus ring.
+- The script waits for the fonts, because the width of a name changes with the font.
+- Test in the browser at 1440 px: each item is 1 line, and a cut item has its `title`.
 
 ## The widths to look at
 

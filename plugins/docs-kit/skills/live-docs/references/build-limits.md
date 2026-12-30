@@ -31,6 +31,10 @@ A strict Content Security Policy (CSP) allows only files of the site: `default-s
 
 The command `facts` of the library plugin finds a script of the mode in such an endpoint and in `public`.
 
+- A script in the page passes only when a `meta` policy before it holds the hash of its text. `check` computes that hash.
+- SvelteKit needs this form for its start script: see [framework-svelte.md](framework-svelte.md#the-policy).
+- `check` reads the built files only. It does not see a `style` attribute that a script adds in the browser, so read the browser console too.
+
 ## The text font
 
 - Preload the text font of the site in the `head`, with a `link` that has `rel="preload"`, `as="font"` and `crossorigin`.

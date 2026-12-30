@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
 
 import pytest
 
+from ui_docs import shape_css
 from ui_docs.conftest import project
 
 pytestmark = pytest.mark.req("DK-10")
@@ -101,3 +103,14 @@ def test_a_wrong_path_is_exit_2_with_a_message() -> None:
     assert (
         done.stderr == f"docs: {PLUGIN / 'tests/fixtures/none'} is not a folder\n" or "is not a folder" in done.stderr
     )
+
+
+def test_the_css_of_the_layout_reference_passes_the_check_of_the_site_css(tmp_path: Path) -> None:
+    page = (PLUGIN / "skills/live-docs/references/layout.md").read_text(encoding="utf-8")
+    blocks = re.findall(r"^```css\n(.*?)^```", page, re.MULTILINE | re.DOTALL)
+    assert len(blocks) == 4
+    (tmp_path / "site.css").write_text("\n".join(blocks), encoding="utf-8")
+    assert [finding.message for finding in shape_css.check(tmp_path)] == []
+    assert sum(block.count("-toggle']") for block in blocks) == 3
+    assert sum(block.count("[data-ui-app-nav]") for block in blocks) == 1
+    assert sum(block.count("[aria-pressed='true']") for block in blocks) >= 2

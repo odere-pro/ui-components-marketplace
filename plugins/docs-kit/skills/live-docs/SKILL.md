@@ -33,6 +33,7 @@ The summary of step 14 has these parts:
 
 - Each part of the site, and the file that each fact comes from.
 - Each thing that the project does not have, and each gap of the kit that local code fills.
+- Each gap of references/mistakes.md that the site does not fill, with its effect on the reader.
 - Each check that did not run, and each look that you did not do.
 - Each `note` line of `spec`. If the spec has only the repository link, ask here for the links of the owner.
 
@@ -54,7 +55,7 @@ If the request names a publish, start `docs-kit:live-docs-publish` after the sum
 - [references/spec.md](references/spec.md): the keys of `live-docs.toml`, good and bad acceptance lines, and each code of `spec`.
 - [references/blocks.md](references/blocks.md): the closed list of blocks, when to use another block, and how a block joins the page.
 - [references/choose-a-block.md](references/choose-a-block.md): good and bad choices of a component, each one from an earlier session.
-- [references/layout.md](references/layout.md): the numbers, the Frame, the left column at a wide and at a narrow width, its foot, the search, the buttons, the widths and the verdicts of the owner.
+- [references/layout.md](references/layout.md): the numbers, the Frame, the left column at a wide and at a narrow width, its foot, the search, the buttons, the items, the widths and the verdicts of the owner.
 - [references/framework-astro.md](references/framework-astro.md): the build, the sub-folder, the head scripts, Markdown, the code colours, the search and the document pages in Astro.
 - [references/framework-svelte.md](references/framework-svelte.md): the same points for Svelte and SvelteKit, and what no build proves.
 - [references/framework-react.md](references/framework-react.md): the same points for React, and what no build proves.
