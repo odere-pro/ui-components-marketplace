@@ -23,6 +23,7 @@ Bottom line: Astro is the default framework. The snippets come from 2 sites with
 3. Import `@odere-pro/ui-components-kit-css/theme.css` 1 time, in the layout of the app.
 4. Read the props of each component in `node_modules/@odere-pro/ui-components-kit-astro/dist/facts/<Component>.md`.
 5. Run `astro build`. The pages are in `dist/`, and each component adds its script as a file of `dist/_astro/`.
+6. Add `.astro/`, `dist/` and `node_modules/` to `.gitignore`. Astro writes its types to `.astro/` at each build.
 
 ## Sub-folder
 
