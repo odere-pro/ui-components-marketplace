@@ -15,6 +15,7 @@ This file lists the changes of each plugin release. The owner sets the tags.
 - The CSS of the foot in `layout.md` of `live-docs` has 3 changed lines. The foot now goes down to the bottom edge of the left column. Before, a long list of documents showed under the foot.
 - `mistakes.md` has the new row R-4 for this fault.
 - No command and no check changes. `docs/docs-evals.md` has the record of the checks in a browser at 1280, 800 and 320 px.
+- The judge of the eval case `live-docs-check-no-trigger` accepts an answer that finds no README. The start folder of the case is empty, so the first run failed for the wrong reason.
 
 ### docs-kit 0.1.0: the plugin
 
