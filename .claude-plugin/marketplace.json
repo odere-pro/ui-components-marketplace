@@ -21,7 +21,7 @@
       "name": "docs-kit",
       "source": "./plugins/docs-kit",
       "description": "Skills to make, check and publish a live docs site for any repository with the @odere-pro components: 1 scroll page with a fixed thread, each fact from the code, and a publish step for GitHub Pages. Astro is the default, and Svelte and React are variants.",
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     {
       "name": "react-kit",

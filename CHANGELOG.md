@@ -10,6 +10,12 @@ This file lists the changes of each plugin release. The owner sets the tags.
 
 ## Not released
 
+### docs-kit 0.1.1: the foot of the left column
+
+- The CSS of the foot in `layout.md` of `live-docs` has 3 changed lines. The foot now goes down to the bottom edge of the left column. Before, a long list of documents showed under the foot.
+- `mistakes.md` has the new row R-4 for this fault.
+- No command and no check changes. `docs/docs-evals.md` has the record of the checks in a browser at 1280, 800 and 320 px.
+
 ### docs-kit 0.1.0: the plugin
 
 - The new plugin `docs-kit` is the home of the skills for a live docs site in each library ([ADR 0005](docs/adr/0005-a-plugin-for-live-docs-in-each-library.md)). It needs `design-principles` and `astro-kit`.

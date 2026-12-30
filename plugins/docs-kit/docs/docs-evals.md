@@ -42,7 +42,25 @@ Model: `claude-opus-5-5`, on 2026-12-30, 1 new session in a copy of each of 2 re
 - The fault at 375 px came from the reference `layout.md`: its CSS had no rule for a narrow Frame. The reference has the rule now.
 - The first site had no name and no search button in the left column. `SH-09` and `SH-11` find that now.
 - A change by hand in the first site proves the corrected CSS: the bar has 1 line at 375 px. No new session ran with the corrected reference.
-- The copy to the clipboard is not proven. The browser of the check refused each write to the clipboard.
+- The copy to the clipboard was not proven in these 2 runs. The next section has that check.
+
+## Version 0.1.0: the corrected site in a browser, no model
+
+On 2026-12-30, a browser showed the first site with the corrected CSS of `layout.md`. No model ran, so the cost is 0 USD. A change by hand made the site, not a new session.
+
+| Check | Result |
+|---|---|
+| 1280 px, the page of the parts | 2 side columns of 278 px and 307 px, and a main column of 684 px. The 2 column buttons show. The page has no sideways scroll |
+| 800 px, the page of the parts | The left column is a bar of 55 px with the part list button, the search button and the mode button. The right column is hidden, and the main column has the menu of the page |
+| 320 px, the page of the parts | The same bar. The part list opens with the 4 parts. The page has no sideways scroll |
+| The 35 document pages at 320 px and at 1280 px | Each page has 1 `h1`, a link back, the source link and no link to a previous or next page. No script failed, and no page has a sideways scroll |
+| The 62 commands | A press of each InlineCommand calls `writeText` 1 time with the exact text of its command. The state goes to `done`, and it goes back after 1.5 s |
+| The 9 code blocks | A press of each CopyButton calls `writeText` with the text of its `pre` |
+
+- The check of the commands replaced `Clipboard.prototype.writeText` with a function that records each call. So it proves the path from the press to the browser function, and the text.
+- The write to the real clipboard is not proven. The browser of the check refuses it with "Document is not focused", and the InlineCommand then shows its error text.
+- The look at the document pages found 1 fault of `layout.md`. The foot stopped above the bottom padding of the left column, so a long list showed under it. Row R-4 of `mistakes.md` has it, and the reference has the 3 lines that correct it.
+- When a script of the kit does not load, the Popover of the bar stays hidden, so the bar has no part list. A test server that reset connections showed this.
 
 ## Before version 0.1.0: the skill astro-docs of astro-kit 1.0.2
 
