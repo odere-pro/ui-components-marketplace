@@ -6,7 +6,74 @@ timestamp: 2026-12-29T22:27:02Z
 
 # Evals of docs-kit
 
-Bottom line: with version 0.1.1, 31 of 36 behaviour runs passed, and the mean score is 0.986. The 5 failed runs show no miss of a skill. Each trigger case passed 3 of 3 runs. The harness runs cost 72.12 USD. No model ran with version 0.1.2.
+Bottom line: with version 0.1.1, 31 of 36 behaviour runs passed, and the mean score is 0.986. The 5 failed runs show no miss of a skill. Each trigger case passed 3 of 3 runs. The harness runs cost 72.12 USD. With version 0.1.2, 3 sessions ran in a clean room, and no eval case ran.
+
+## Version 0.1.2: 3 runs in a clean room
+
+Model: `claude-opus-5-5`, on 2026-12-30, 1 new session for each run, with the plugins of the commit `77cd7ca`. No eval harness ran. 1 run shows what a skill does. It does not measure the skill.
+
+| Run | Request | Skills that the session started | Time and cost |
+|---|---|---|---|
+| Svelte | "make live docs for this repository with SvelteKit", in a copy of a lab with no API | `live-docs`, `svelte-setup` | 1121 s, 108 turns, 6.90 USD |
+| React | The same request with the words "with React", in a second copy | `live-docs`, `react-setup`, `design-screen`, `react-review` | 1001 s, 105 turns, 6.57 USD |
+| Publish | A request to publish the docs site of this repository | `live-docs-publish`, `live-docs-check` | 94 s, 37 turns, 1.00 USD |
+
+2 runs before these stopped with no result, because the load of the machine was about 100. They cost 1.14 USD.
+
+### What the 2 site runs made
+
+| Check | Svelte site | React site |
+|---|---|---|
+| Build and types | The build works, and `svelte-check` has 0 errors | The build and the types pass |
+| `spec` | 0 findings | 0 findings |
+| `check` with the spec | 9 findings: `LD-33` on each of the 8 pages, and `SH-09` | 1 finding: `SH-09` |
+| Pages | 1 page with 4 parts, and 7 document pages | 1 page with 4 parts, and 7 document pages |
+
+- `SH-09` is right in both sites: the copy has no remote, so the left column has no outside link. Each session asked for the links.
+- The React session opened the pages in a browser. It found and corrected 2 faults that no check finds. The reference `framework-react.md` now has both.
+- The Svelte session did not set a policy, so SvelteKit wrote its start script into each page with no hash. The next section has the cause.
+
+### The cause of LD-33 in the Svelte site
+
+- SvelteKit writes its start script into the `body` of each page. No setting moves it to a file.
+- The reference `framework-svelte.md` named a policy for that script as not proven, and it gave no recipe. So the finding was right, and the reference was the cause.
+- The `csp` setting of SvelteKit writes a `meta` policy with the hash of the script into each page. `check` did not read a policy, so it refused that page too.
+- Both changed. The reference has the recipe, and `check` computes the hash of a script and compares it with the policy of the page.
+- A second build of the same site with the setting has no `LD-33`. `check` prints 1 finding, `SH-09`.
+- A server that sent the strict policy as a header proved the fault. The first build does not start, and the browser refuses the start script.
+- The browser found 1 more thing that `check` cannot see. The client script of SvelteKit adds a `div` with a `style` attribute, and the policy refused it. The recipe has a hash for it.
+
+### Both sites in a browser
+
+A second session opened both sites at 1440 px and at 375 px, in both modes. The Svelte site is the second build, with the policy.
+
+| Look | Svelte site | React site |
+|---|---|---|
+| Console messages and failed requests | 0 | 0 |
+| Drift D-1: 1 scroll page, no previous and no next | Right | Right |
+| Drift D-2: part 4 is "Documentation" | Right | Right |
+| Drift D-3: part 5 is "FAQ" | No such part: the project has no file of questions | The same |
+| Drift D-4: a press on a command copies it, and the row stays closed | Right, with the text on the real clipboard | Right, with the text on the real clipboard |
+| Drift D-5: the foot is at the bottom at 1440 px | Right, at the top and at the end of the page | Right |
+| Drift D-6: the links of the owner | None: the copy has no remote | None: the copy has no remote |
+| Drift D-7: the column buttons | Right in both modes and both states | Right in both modes and both states |
+| Drift D-8: the mode button has an icon only | Right, with no fill when pressed | Right, with no fill when pressed |
+| Gap G-7: no part text on the landing area | Fault: "Part 1 of 4" shows | Right |
+| Gap G-8: a cut name of the document list has its `title` | Right | Right |
+| Gap G-6: Escape closes an open row | Not filled. A second press closes the row | Not filled. A second press closes the row |
+| 375 px | A bar of 55 px with 3 buttons, a menu in each part, no sideways scroll | The same |
+
+- Both sessions used the 3 recipes of version 0.1.2 for the column buttons, the mode button and the document list. This is 1 run of each.
+- The Svelte fault G-7 came from the reference: it permitted local code and gave no recipe. `layout.md` now says to give the ProgressBar no `detail`.
+- The React site has no policy in its pages. A server that sent the strict policy as a header showed no refused file on 2 pages.
+- The document page of the React site shows the progress bar. The 2 other sites show it only on the home page.
+
+### The publish run
+
+- The session started `live-docs-publish` with no other word. `pages` printed 2 findings before its work, `PG-01` and `PG-07`, and 0 findings after it.
+- It wrote the Pages workflow and the 404 page, and it made no commit and no push.
+- It gave 1 summary. The last line of the summary is the question for the yes, as step 6 of the skill says.
+- Nobody answered the question in this record. So the push, the Pages setting and the public address are not proved.
 
 ## Version 0.1.1: 3 runs of each behaviour case
 
@@ -108,10 +175,18 @@ Model: `claude-opus-5-5`, on 2026-12-30, 1 new session in a copy of this reposit
 | The harness in all | 72.12 USD |
 | The first 2 runs in a clean room | 10.82 USD |
 | The third run in a clean room | 6.20 USD |
+| The Svelte run and the React run with version 0.1.2 | 13.47 USD |
+| The publish run | 1.00 USD |
+| 2 runs that stopped with no result | 1.14 USD |
+| The clean room in all | 32.63 USD |
 
 ## What is not proved
 
-- No model ran with version 0.1.2. Its 3 recipes, its 2 changed patterns and its changed scaffold are proved only with no model.
+- No eval case ran with version 0.1.2. Its 2 changed patterns and its changed scaffold are proved only with no model.
+- The 3 recipes of the shell are proved in 1 Svelte run and 1 React run. 1 run is not a measure.
+- No session ran with the policy recipe of SvelteKit, with the text for the ProgressBar or with the 2 new lines of `framework-react.md`.
+- The hash for the route announcer is for 1 version of SvelteKit. No test finds a changed hash: only the browser console shows it.
+- `check` finds no `style` attribute that a script adds in the browser, in any library.
 - No more eval run is planned.
 - Each run had the plugin. No run was without it, so the gain from the skills is not measured.
 - 1 model ran the cases. Another model can give other scores.
@@ -119,7 +194,7 @@ Model: `claude-opus-5-5`, on 2026-12-30, 1 new session in a copy of this reposit
 - The judge refused 2 right answers of 36. A judge vote is not a measure of 1 run.
 - The sandbox of the harness has no `git` and no `npm`, and `gh` is not signed in. So no case builds a site, and `live-docs-publish-ready` proves steps 1 to 6 only.
 - No case sees the look of a site. Only a browser proves the look, and a person or a second session must do that check.
-- No session has published a site with `live-docs-publish`.
+- No session has published a site. The publish run stopped at its question, as the skill says.
 
 ## Version 0.1.0: the 21 cases, before the first run
 

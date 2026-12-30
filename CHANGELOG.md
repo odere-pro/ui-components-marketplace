@@ -23,6 +23,11 @@ A fresh session made the live docs site of this repository with `live-docs`. The
 - A new test runs the check of the site CSS on each CSS block of `layout.md`. No block has a `SH-13` finding.
 - `docs-evals.md` has the record of the 3 eval passes: 31 of 36 behaviour runs passed with version 0.1.1.
 - 2 graders were too narrow, and the scaffold of `live-docs-old-version` had 2 packages with wrong facts. The 3 are corrected, with 2 new tests.
+- `check` now permits a script in the page when a `meta` policy before it holds the hash of the script. Before, `LD-33` refused each such script.
+- `framework-svelte.md` has the policy recipe for SvelteKit: the `csp` setting, a hash for the route announcer, and the 2 head scripts as files.
+- `framework-react.md` has the 2 head scripts as files, and 2 faults that 1 run found in a browser.
+- `layout.md` says to give the ProgressBar no `detail`, so the landing area shows no part text.
+- `docs-evals.md` has the 3 clean-room runs with version 0.1.2.
 
 ### docs-kit 0.1.1: the foot of the left column
 

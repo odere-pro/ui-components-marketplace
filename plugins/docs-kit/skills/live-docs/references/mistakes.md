@@ -119,7 +119,7 @@ A site of an earlier session filled each gap with local code. Name each gap that
 | G-4. The PartNav does not scroll to the current part on a phone | A kit gap, local code is permitted here | The browser at 375 px |
 | G-5. The glass top bar has no solid form | A kit gap, local code is permitted here | A picture at 375 px in both modes |
 | G-6. Escape on an open row does not close its note | A kit gap, local code is permitted here | The browser: open a row, then press Escape |
-| G-7. The landing area shows "Part 1 of 7" | A kit gap, local code is permitted here. No part is current on the landing area | The browser at the top of the page |
+| G-7. The landing area shows "Part 1 of 7" | A kit gap. Fill it: give the ProgressBar no `detail` and no `detailTemplate`. See [the foot](layout.md#the-foot-of-the-left-column) | The browser at the top of the page |
 | G-8. The AppNav sets no `title` for a label that is cut | A kit gap. Fill it with the CSS and the script of [the items](layout.md#the-items-of-a-side-column) | The browser at 1440 px: hover a cut label |
 
 ## Faults of the first run of this skill

@@ -6,7 +6,7 @@ timestamp: 2026-12-29T23:30:00Z
 
 # Live docs in Svelte
 
-Bottom line: SvelteKit with the static adapter writes the pages, but each built page has 3 inline scripts. Use Svelte only when the repository has it or the request names it.
+Bottom line: SvelteKit with the static adapter writes the pages. It writes 1 start script into each page, and the `csp` setting puts the hash of that script into a policy. Use Svelte only when the repository has it or the request names it.
 
 ## Static build
 
@@ -19,12 +19,37 @@ Bottom line: SvelteKit with the static adapter writes the pages, but each built 
      })],
    });
    ```
+   Add the `csp` setting of [The policy](#the-policy) to the same call.
 2. Write `src/routes/+layout.ts` with 2 lines: `export const prerender = true;` and `export const trailingSlash = 'always';`.
 3. Add `"imports": { "#lib/*": "./src/lib/*" }` to `package.json`. SvelteKit 3 has no `$lib`.
 4. Write the whole thread in `src/routes/+page.svelte`. It is the 1 scroll page.
 5. Import `@odere-pro/ui-components-kit-css/theme.css` 1 time, in `src/routes/+layout.svelte`.
 6. Read the props of each component in `node_modules/@odere-pro/ui-components-kit-svelte/dist/facts/<Component>.md`.
 7. Run `vite build`, then `npx svelte-kit sync && npx svelte-check --fail-on-warnings` for the types. The pages are in `build/`.
+
+## The policy
+
+SvelteKit writes its start script into the `body` of each page, and no setting moves it to a file. The strict policy of [build-limits.md](build-limits.md) refuses that script, so the page does not start.
+
+1. Add the `csp` setting to the plugin call in `vite.config.js`:
+   ```js
+   csp: {
+     mode: 'hash',
+     directives: {
+       'default-src': ['self'],
+       'style-src-attr': ['unsafe-hashes', 'sha256-S8qMpvofolR8Mpjy4kQvEm7m1q8clzU4dfDH0AmvZjo='],
+     },
+   },
+   ```
+2. Build the site. Each page then has a `meta` policy with `script-src 'self'` and the hash of its start script.
+3. Run `check`. It computes the hash of each script in the page, and it compares the hash with the policy.
+4. Open a page in a browser, and read the console. A message about the policy is a fault.
+
+- A script in the page with no hash in the policy is `LD-33`. A site with no `csp` setting has that finding on each page.
+- The line `style-src-attr` is for the route announcer of SvelteKit. The client script adds this `div` with a `style` attribute, so `check` does not see it.
+- The hash of that line is for `@sveltejs/kit` 3.7.0. After an upgrade, the console message of the browser gives the new hash.
+- Do not add `'unsafe-inline'`. It permits each script that an attacker puts into a page.
+- The form is proven in 1 build on 2026-12-30: 8 pages with no `LD-33`, and no console message at 1440 px and at 375 px.
 
 ## Sub-folder
 
@@ -33,15 +58,24 @@ Bottom line: SvelteKit with the static adapter writes the pages, but each built 
 
 ## Scripts of the head
 
-- `src/app.html` cannot import the text of a script. Thus the build writes the 2 scripts in the root layout:
+- `src/app.html` cannot import the text of a script. Serve each of the 2 scripts as a file from an endpoint, such as `src/routes/mode.js/+server.ts`:
+  ```ts
+  import { mode } from '@odere-pro/ui-components-kit-core';
+
+  export const prerender = true;
+
+  export const GET = () =>
+    new Response(mode.prePaint, { headers: { 'Content-Type': 'text/javascript' } });
+  ```
+- Load the 2 files in the root layout. A Frame with `sideControls` needs the second script, with the text `sideColumns.prePaint`:
   ```svelte
   <svelte:head>
-    {@html `<script>${mode.prePaint}</script>`}
-    {@html `<script>${sideColumns.prePaint}</script>`}
+    {@html `<script src="${withBase(root, 'mode.js')}"></script>`}
+    {@html `<script src="${withBase(root, 'side-columns.js')}"></script>`}
   </svelte:head>
   ```
-- Each built page then has 2 inline scripts in the `head`. The strict Content Security Policy (CSP) of [build-limits.md](build-limits.md) refuses them.
-- The facts file `Frame.md` gives the other form: serve the text as a file, and load it with `<script src>`. A Frame with `sideControls` needs the second script.
+- The kit example writes the text of the 2 scripts into the page. The strict Content Security Policy (CSP) of [build-limits.md](build-limits.md) refuses that form.
+- Call `mode.bindModeSwitches(document, mode.browserEnv(window))` in `onMount` of the shell component.
 - The `src/app.html` of the build has `<div style="display: contents">`. Do not copy the attribute. Put the rule in a CSS file.
 - Write the `title` and the description in the `<svelte:head>` of each page. From `src/app.html`, they are equal on each page. Preload the text font in the `head`: see "Known limits".
 
@@ -100,8 +134,9 @@ Bottom line: SvelteKit with the static adapter writes the pages, but each built 
 - `whileShown` is not an export of the Svelte package: its `exports` have only `.` and `./*.svelte`. The example copies the file `while-shown.ts`.
 - The example has 6 numbered parts, its own part ids, and a PartEnd with previous and next links. Do not copy its thread.
 - The links between its pages are Storybook addresses, from `documents.ts`. Write them again with the helper.
-- Each built page has 3 inline scripts and 1 `style` attribute. The third script is the start script of SvelteKit, in the `body`.
-- Not proven in a build: the 2 head scripts as files, a policy that permits the start script, and a setting for the sub-folder.
+- Each built page of the kit example has 3 inline scripts and 1 `style` attribute. A site with the 2 endpoints and the `csp` setting has 1: the start script.
+- Proven in 1 build on 2026-12-30: the 2 head scripts as files, and a policy that permits the start script.
+- Not proven in a build: a setting for the sub-folder.
 - Not proven in a build: 1 route with a parameter for all documents, a highlighter, and a search index as a file.
 - The Markdown component gives `<pre><code class="language-bash">` with no `span`, thus that block has no colours.
 - The preload of the text font is not proven in a build: no built page has the link. The built name has a hash, such as `_app/immutable/assets/Geist-Variable.DMWlAKXs.woff2`.

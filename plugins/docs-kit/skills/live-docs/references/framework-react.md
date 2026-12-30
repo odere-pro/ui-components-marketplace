@@ -26,6 +26,7 @@ Bottom line: a script of the site renders each page on the server and writes it 
    ```
 3. In `render`, call `renderToReadableStream` of `react-dom/server` for each page of `src/site.tsx`. Wait for `allReady`.
 4. Put the text in the template `index.html`, at `<!--page-->`. Stop the build when the render fails or writes to `console.error`.
+   Give `replace` a function: `.replace('<!--page-->', () => body)`. A string reads `$$` and `$&` as patterns. A `$` of the page text then changes, and the hydration fails.
 5. Write the whole thread in the home page, the path `/` of `src/site.tsx`. It is the 1 scroll page.
 6. Import `@odere-pro/ui-components-kit-css/theme.css` 1 time, in `src/client.tsx`. That file calls `hydrateRoot`.
 7. Read the props of each component in `node_modules/@odere-pro/ui-components-kit-react/dist/facts/<Component>.md`.
@@ -43,9 +44,21 @@ Bottom line: a script of the site renders each page on the server and writes it 
 
 ## Scripts of the head
 
-- `src/server.tsx` exports the text of the 2 scripts: `headScripts = [mode.prePaint, sideColumns.prePaint]`. `build.js` writes them as 2 plain `<script>` elements at `<!--head-scripts-->` of the template.
-- Each built page then has 2 inline scripts. The strict Content Security Policy (CSP) of [build-limits.md](build-limits.md) refuses them.
-- The facts file `Frame.md` gives the other form: serve the text as a file, and load it with `<script src>`. A Frame with `sideControls` needs the second script. The form with `dangerouslySetInnerHTML` of the facts is for an app where React draws the `html` element.
+- `src/server.tsx` exports the text of the 2 scripts, each with a file name. A Frame with `sideControls` needs the second script:
+  ```ts
+  export const headScripts = [
+    { file: 'mode.js', text: mode.prePaint },
+    { file: 'side-columns.js', text: sideColumns.prePaint },
+  ];
+  ```
+- `build.js` writes each one as a file of the site. It writes a `<script src>` for each at `<!--head-scripts-->` of the template, with the `up` of the page:
+  ```js
+  for (const { file, text } of headScripts) writeFileSync(`${site}${file}`, `${text}\n`);
+  const scripts = headScripts.map(({ file }) => `<script src="${up}${file}"></script>`).join('\n');
+  ```
+- The kit example writes the 2 scripts as plain `<script>` elements with their text. The strict Content Security Policy (CSP) of [build-limits.md](build-limits.md) refuses that form.
+- The form with `dangerouslySetInnerHTML` of the facts is for an app where React draws the `html` element.
+- Call `mode.bindModeSwitches(document, mode.browserEnv(window))` in a `useEffect` of the app. A call before the hydration ends does not hold: React draws the button again.
 - The template has `<div id="root" style="display: contents">`. Do not copy the attribute. Put the rule in a CSS file. Preload the text font in the `head`: see "Known limits".
 
 ## Markdown
@@ -100,8 +113,9 @@ export default function DocumentPage({ name }: Props) {
 - `useRoot` and `useShown` are not exports of the React package: its `exports` have only `.`, `./Icon` and `./<Component>`. The build takes them from the file path `node_modules/@odere-pro/ui-components-kit-react/dist/use-root.js`.
 - The example has 6 numbered parts, its own part ids, and a PartEnd with previous and next links. Do not copy its thread.
 - The links between its pages are Storybook addresses, from `documents.ts`. Write them again with the helper.
-- No browser opened the pages, so the hydration of `src/client.tsx` is not proven in a build.
-- Each built page has 2 inline scripts and 1 `style` attribute. The 2 head scripts as files are not proven in a build.
+- A browser opened the pages of 1 site on 2026-12-30. The hydration of `src/client.tsx` works, and so do the columns, the mode, the search and the copy.
+- Each built page of the kit example has 2 inline scripts and 1 `style` attribute. That site has none, with the 2 head scripts as files.
+- That site has no policy in its pages. A server that sent `default-src 'self'` as a header showed no refused file on 2 pages.
 - The client script has 168985 bytes after `gzip`, and Vite gives a warning for its size. The check LD-34 permits 30 kilobytes (KB).
 - Not proven in a build: the value of the sub-folder in a link, a highlighter, and a search index as a file.
 - The Markdown component gives `<pre><code class="language-bash">` with no `span`, thus that block has no colours.

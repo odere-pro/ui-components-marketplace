@@ -54,6 +54,7 @@ A Frame that is less than 880 px wide shows the left column as a bar of 1 line a
 ## The foot of the left column
 
 1. Put the ProgressBar, the outside links and the mode button in 1 box. The ProgressBar is the dotted variant.
+   Give it no `detail` and no `detailTemplate`. With them, the landing area shows "Part 1 of 4", and no part is current there.
 2. Make the box the last element of the left column, and hold it at the bottom.
 3. Take each outside link from `[[link]]` of the spec.
 4. With only the repository link, ask the owner for the other links in the 1 summary.
@@ -189,7 +190,7 @@ Kit 1.0.0 has no foot in the Frame: it puts all content of the left column at th
 - The selector starts with `:root`, because the kit also fills the pressed button under a pointer.
 - SH-09 finds text that shows in the button, and a button with no name for a screen reader.
 - The ModeSwitch of kit 1.0.0 shows its text, so SH-09 finds it.
-- The form is proven in 1 Astro build. For Svelte and React, call the same function when the page is in the browser.
+- The form is proven in 1 build of each library. In Svelte, call the function in `onMount`. In React, call it in a `useEffect`, after the hydration.
 
 ## The buttons of the side columns
 
@@ -228,7 +229,7 @@ Kit 1.0.0 has no foot in the Frame: it puts all content of the left column at th
 - The 2 other rules fill the small part of the icon. It is 3 px wide and 8 px tall, at 3 px in the left icon and at 10 px in the right one.
 - The selector has the element `button` and no class of the kit. SH-13 finds a `.ui-` selector.
 - The selector starts with `:root`, because the kit also fills the button under a pointer.
-- The form is proven in 1 Astro build with kit 1.0.0, in both modes and both states of each column.
+- The form is proven in 1 build of each library with kit 1.0.0, in both modes and both states of each column.
 - Test in the browser that `aria-expanded` of each button is equal to the state of its column.
 - The picture of the icon is a check for a person: both modes, and both states of each column.
 
