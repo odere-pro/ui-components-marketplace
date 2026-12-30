@@ -109,14 +109,14 @@ TAG ?= trigger
 RUNS ?= 1
 MAX_USD ?= 5
 
-evals: kit ## Opt-in, uses tokens: make evals PLUGIN=astro-kit|design-principles|docs-kit|react-kit|storybook-kit|svelte-kit|joined [TAG=trigger] [RUNS=1] [CASE=<glob>] [SCAFFOLD=1]
+evals: kit ## Opt-in, uses tokens: make evals PLUGIN=astro-kit|design-principles|docs-kit|react-kit|storybook-kit|svelte-kit|joined [TAG=trigger] [RUNS=1] [CASE=<glob>] [SCAFFOLD=1] [KEEP=1]
 	@mkdir -p out/evals/$(PLUGIN)
 	@for folder in plugins/*/; do name=$$(basename $$folder); \
 	  $(KIT) devkit_lints.eval_copy plugins/$$name out/eval-plugins/$$name > /dev/null || exit 2; done
 	@cp -R tests/evals out/eval-plugins/
 	@claude plugin eval out/eval-plugins/$(filter-out joined,$(PLUGIN)) --tag $(if $(filter joined,$(PLUGIN)),joined,$(TAG)) --runs $(RUNS) --ablation none --concurrency 4 \
 	  --max-cost-usd $(MAX_USD) --no-publish --trust-plugin $(if $(CASE),--case $(CASE)) \
-	  $(if $(SCAFFOLD),--scaffold --allow-tools Bash Edit Write) \
+	  $(if $(SCAFFOLD),--scaffold --allow-tools Bash Edit Write) $(if $(KEEP),--keep-temp) \
 	  --output-dir out/evals/$(PLUGIN) --json out/evals/$(PLUGIN)/result.json
 
 PICK_MODEL ?= claude-sonnet-5-6

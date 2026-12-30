@@ -3,6 +3,7 @@ from __future__ import annotations
 import ast
 import json
 import re
+import subprocess
 from pathlib import Path
 from typing import Any
 
@@ -200,3 +201,17 @@ def test_an_upgrade_case_names_the_versions_of_its_app(case: Path) -> None:
     lines = re.findall(r"""^    pattern: '("@odere-pro/.+)'$""", text, re.MULTILINE)
     assert len(lines) == 1
     assert re.search(lines[0], package.read_text(encoding="utf-8")) is not None
+
+
+def _eval_command(*words: str) -> str:
+    command = ["make", "-n", "evals", "PLUGIN=docs-kit", *words]
+    done = subprocess.run(command, cwd=ROOT, check=True, capture_output=True, text=True)
+    return " ".join(done.stdout.replace("\\\n", " ").split())
+
+
+def test_the_target_evals_keeps_the_scaffold_folders_only_with_keep() -> None:
+    assert "--keep-temp" not in _eval_command()
+    assert "--keep-temp" not in _eval_command("KEEP=")
+    kept = _eval_command("KEEP=1", "SCAFFOLD=1")
+    assert kept.count("--keep-temp") == 1
+    assert "--scaffold --allow-tools Bash Edit Write --keep-temp --output-dir" in kept
