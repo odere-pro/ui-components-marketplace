@@ -32,7 +32,10 @@ Ask in your own words. The request starts the skill.
 | Command | What it gives |
 |---|---|
 | `python3 -m ui_docs sources --root <project>` | Each source of facts for a docs site, with its count |
-| `python3 -m ui_docs check --site <dist>` | Each fault of a built docs site with a code, a page and a line |
+| `python3 -m ui_docs spec --file <live-docs.toml> --root <project>` | Each fault of the spec file against the fixed thread |
+| `python3 -m ui_docs blocks --root <app>` | The closed list of blocks, and each component that the installed facts do not have |
+| `python3 -m ui_docs check --site <dist> --spec <live-docs.toml>` | Each fault of a built docs site with a code, a page and a line |
+| `python3 -m ui_docs pages --root <project>` | Each fault of the set-up for GitHub Pages |
 
 Run each one with `PYTHONPATH=<plugin>/src`. They read files only. They open no network. Exit code 0 is a pass, 1 is a finding and 2 is bad input.
 

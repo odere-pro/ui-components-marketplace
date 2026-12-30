@@ -32,7 +32,8 @@ def _check(root: Path, capsys: Capture, *more: str) -> tuple[int, list[str]]:
 
 
 def _all(root: Path, capsys: Capture) -> tuple[int, list[str]]:
-    return _check(root, capsys, "--data", str(root / "web/src/data"), "--root", str(root), *BASE)
+    spec = ("--spec", str(root / "web/live-docs.toml"))
+    return _check(root, capsys, *spec, "--data", str(root / "web/src/data"), "--root", str(root), *BASE)
 
 
 def _page(body: str, head: str = "") -> str:
@@ -60,12 +61,13 @@ def test_each_planted_fault_has_1_finding_with_its_page(fixtures: Path, tmp_path
         ("LD-33", "docs/architecture/index.html"),
         ("LD-30", "docs/returns/index.html"),
         ("LD-28", "index.html"),
-        ("LD-16", "index.html"),
         ("LD-1", "index.html"),
+        ("LD-16", "index.html"),
+        ("LD-18", "index.html"),
         ("LD-18", "index.html"),
         ("LD-29", "index.html"),
     ]
-    assert out[-1] == "docs check: 3 pages, 7 findings, 0 checks not run"
+    assert out[-1] == "docs check: 3 pages, 8 findings, 0 checks not run"
 
 
 def test_a_check_with_no_input_is_named_and_not_counted_as_a_pass(fixtures: Path, capsys: Capture) -> None:
@@ -73,7 +75,8 @@ def test_a_check_with_no_input_is_named_and_not_counted_as_a_pass(fixtures: Path
     assert out == [
         "not checked: LD-28, because --data is not given",
         "not checked: LD-30, because --root is not given",
-        "docs check: 3 pages, 0 findings, 2 checks not run",
+        "not checked: SH-01 to SH-14, because --spec is not given",
+        "docs check: 3 pages, 0 findings, 3 checks not run",
     ]
     assert code == 0
 
@@ -290,6 +293,12 @@ GIT = {
 def test_the_foot_has_the_commit_of_the_project(form: str, foot: str, hit: bool, bare: Write, capsys: Capture) -> None:
     root = bare({**GIT[form], HOME: _page(foot)})
     assert _found(root, capsys, "--root", str(root)) == (["LD-30"] if hit else [])
+
+
+def test_a_commit_of_letters_only_is_a_commit(bare: Write, capsys: Capture) -> None:
+    head = "bfafecabcdefabcdefabcdefabcdefabcdefabcd"
+    root = bare({".git/HEAD": f"{head}\n", HOME: _page(FOOT.replace("a1b2c3d", "bfafeca"))})
+    assert _found(root, capsys, "--root", str(root)) == []
 
 
 def test_a_project_with_no_commit_is_not_a_pass(bare: Write, capsys: Capture) -> None:

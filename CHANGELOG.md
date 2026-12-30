@@ -14,6 +14,9 @@ This file lists the changes of each plugin release. The owner sets the tags.
 
 - The new plugin `docs-kit` is the home of the skills for a live docs site in each library ([ADR 0005](docs/adr/0005-a-plugin-for-live-docs-in-each-library.md)). It needs `design-principles` and `astro-kit`.
 - The skill `astro-docs` of `astro-kit` is here now, with the name `live-docs`. Its commands are `python3 -m ui_docs sources` and `python3 -m ui_docs check`.
+- 3 new commands. `spec` checks the file `live-docs.toml` against the fixed thread, and `blocks` lists the closed list of blocks. `pages` checks the set-up for GitHub Pages.
+- `check --spec` has 14 new checks for the shape of the pages: `SH-01` to `SH-14`. `sources` finds 6 more kinds of source.
+- `LD-30` accepts a commit with no digit.
 
 ### astro-kit 1.0.5: the docs skill leaves
 

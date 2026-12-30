@@ -10,8 +10,9 @@ from ui_docs.rule import Finding
 from ui_docs.site import Node, Page, Site
 
 RESULTS = "results.json"
-COMMIT = re.compile(r"\b(?=[a-f]*\d)[0-9a-f]{7,64}\b")
+COMMIT = re.compile(r"\b[0-9a-f]{7,40}\b")
 FULL = re.compile(r"[0-9a-f]{40,64}")
+REMOTE = re.compile(r"^\s*url\s*=.*github\.com[:/]+[^/\s]+/([^/\s]+?)(?:\.git)?/?\s*$", re.M)
 CELLS = frozenset({"td", "th"})
 NUMBER = re.compile(r"(?<![\w.,])([-\u2212]?(?:\d{1,3}(?:[,\s]\d{3})+|\d+)(?:\.\d+)?)(?![\d]|[.,]\d)(\s?%)?")
 
@@ -102,11 +103,29 @@ def results(site: Site, folder: Path) -> Iterator[Finding]:
             yield from _result(site, str(row["name"]), value)
 
 
-def _git(root: Path) -> Path | None:
-    git = next((folder / ".git" for folder in (root, *root.parents) if (folder / ".git").exists()), None)
+def _git(root: Path, above: bool = True) -> Path | None:
+    folders = (root, *root.parents) if above else (root,)
+    git = next((folder / ".git" for folder in folders if (folder / ".git").exists()), None)
     if git and git.is_file():
         return (git.parent / git.read_text(encoding="utf-8").removeprefix("gitdir:").strip()).resolve()
     return git
+
+
+def _common(git: Path) -> Path:
+    if (git / "commondir").is_file():
+        return (git / (git / "commondir").read_text(encoding="utf-8").strip()).resolve()
+    return git
+
+
+def repository(root: Path) -> str:
+    git = _git(root, above=False)
+    config = _common(git) / "config" if git else None
+    if config is None or not config.is_file():
+        return ""
+    text = config.read_text(encoding="utf-8", errors="replace")
+    origin = text.partition('[remote "origin"]')[2].partition("\n[")[0]
+    hit = REMOTE.search(origin) or REMOTE.search(text)
+    return hit[1] if hit else ""
 
 
 def head(root: Path) -> str | None:
@@ -116,9 +135,7 @@ def head(root: Path) -> str | None:
     text = (git / "HEAD").read_text(encoding="utf-8").strip()
     if not text.startswith("ref:"):
         return text if FULL.fullmatch(text) else None
-    name, common = text.removeprefix("ref:").strip(), git
-    if (git / "commondir").is_file():
-        common = (git / (git / "commondir").read_text(encoding="utf-8").strip()).resolve()
+    name, common = text.removeprefix("ref:").strip(), _common(git)
     if (common / name).is_file():
         return (common / name).read_text(encoding="utf-8").strip()
     packed = common / "packed-refs"

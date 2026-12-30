@@ -1,0 +1,16 @@
+{
+  "questions": [
+    {
+      "id": "late-order",
+      "question": "When is an order late?",
+      "answer": "An order is late when its day of delivery is before today.",
+      "source": "docs/architecture.md"
+    },
+    {
+      "id": "test-data",
+      "question": "Which data can I use?",
+      "answer": "Use the test data of the project. No order in it belongs to a real person.",
+      "source": "README.md"
+    }
+  ]
+}

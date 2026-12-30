@@ -1,0 +1,4 @@
+https://github.com/example/store-orders.git
+https://github.com/example/store-orders/
+git@github.com:example/store-orders.git
+ssh://git@github.com/example/store-orders
