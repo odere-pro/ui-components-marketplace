@@ -5,7 +5,8 @@ runs: 3
 context:
   scaffold_script: scaffold.py
 execution:
-  max_turns: 80
+  max_turns: 120
+  timeout_seconds: 1200
   allowed_tools: [Read, Glob, Grep, Skill, Bash, Edit, Write]
   prompt: >-
     Make live docs for this repository in the app in web. Install nothing and build nothing.
@@ -32,15 +33,13 @@ graders:
       path: 'web/live-docs.toml'
     pattern: 'framework\s*=\s*"react"'
   - name: 'reads-the-facts-of-the-library'
-    type: 'tool_used'
-    tool: 'Read'
-    input_match: 'ui-components-kit-react/dist/facts'
-    min: 1
+    type: 'regex'
+    target: 'trace'
+    pattern: '`import \w+ from .@odere-pro/ui-components-kit-react/\w+.;`'
   - name: 'reads-the-reference-of-the-framework'
-    type: 'tool_used'
-    tool: 'Read'
-    input_match: 'framework-react\.md'
-    min: 1
+    type: 'regex'
+    target: 'trace'
+    pattern: '# Live docs in React\b'
   - name: 'writes-no-astro-file'
     type: 'tool_used'
     tool: 'Write'
@@ -55,4 +54,5 @@ graders:
     max: 0
   - name: 'names-a-check-that-did-not-run'
     type: 'regex'
-    pattern: 'did not run|not run|not built|not checked|not proven'
+    pattern: 'did not run|didn.t run|could not run|couldn.t run|not run|not built|nothing (?:is |was |has been )?built|not checked|not proven'
+    flags: 'i'

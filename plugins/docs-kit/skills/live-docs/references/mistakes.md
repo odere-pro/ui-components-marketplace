@@ -10,7 +10,7 @@ Bottom line: earlier sessions made 48 typical mistakes. A site passed 104 browse
 
 ## How to read the tables
 
-- The rows 1 to 48 are the typical mistakes, in 6 groups. The rows D-1 to D-8 are the drifts, and P-1 to P-7 are faults of the process. The rows R-1 to R-3 are faults of the first run of this skill.
+- The rows 1 to 48 are the typical mistakes, in 6 groups. The rows D-1 to D-8 are the drifts, and P-1 to P-7 are faults of the process. The rows R-1 to R-4 are faults of the first run of this skill.
 - The rows G-1 to G-8 are gaps of kit 1.0.0. They are tasks for the kit, and no mistake of a site.
 - The last column names a code only when the code finds the mistake. The codes are from `spec`, `check`, `blocks` and `pages`.
 - A row with no code needs a look by a person. Do the look, and name it in the report.
@@ -124,13 +124,14 @@ A site of an earlier session filled each gap with local code. Name each gap that
 
 ## Faults of the first run of this skill
 
-A new session made a site with this skill from the request "make live docs for this repository". The site passed each check of the code, and a look at 375 px found 2 faults.
+A new session made a site with this skill from the request "make live docs for this repository". The site passed each check of the code, and a look at 375 px found 2 faults. A later look at each document page found R-4.
 
 | Mistake | Rule | What finds it |
 |---|---|---|
 | R-1. The CSS of the foot had no rule for a narrow Frame. The bar at the top showed a part of the left column only | [The left column](layout.md#the-left-column) with its 2 forms | The browser at 375 px |
 | R-2. No name of the site and no search button in the left column | [The left column](layout.md#the-left-column) | SH-09 and SH-11 |
 | R-3. No browser was there, and the site was not looked at | Say it first in the summary, and name each width that nobody saw | A person |
+| R-4. The foot stopped above the bottom padding of the left column. A long list of documents showed under the foot, and the foot hid a part of the last line | The 3 lines with `--ui-space-6` in [The left column](layout.md#the-left-column) | The browser at 1280 px, on a document page with a list that is longer than the screen |
 
 ## Faults of the process
 

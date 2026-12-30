@@ -3,6 +3,7 @@ from __future__ import annotations
 import ast
 import json
 import re
+import subprocess
 from pathlib import Path
 from typing import Any
 
@@ -200,3 +201,52 @@ def test_an_upgrade_case_names_the_versions_of_its_app(case: Path) -> None:
     lines = re.findall(r"""^    pattern: '("@odere-pro/.+)'$""", text, re.MULTILINE)
     assert len(lines) == 1
     assert re.search(lines[0], package.read_text(encoding="utf-8")) is not None
+
+
+def _eval_command(*words: str) -> str:
+    command = ["make", "-n", "evals", "PLUGIN=docs-kit", *words]
+    done = subprocess.run(command, cwd=ROOT, check=True, capture_output=True, text=True)
+    return " ".join(done.stdout.replace("\\\n", " ").split())
+
+
+def test_the_target_evals_keeps_the_scaffold_folders_only_with_keep() -> None:
+    assert "--keep-temp" not in _eval_command()
+    assert "--keep-temp" not in _eval_command("KEEP=")
+    kept = _eval_command("KEEP=1", "SCAFFOLD=1")
+    assert kept.count("--keep-temp") == 1
+    assert "--scaffold --allow-tools Bash Edit Write --keep-temp --output-dir" in kept
+
+
+DOCS_KIT = ROOT / "plugins" / "docs-kit"
+
+
+def _trace_pattern(library: str, grader: str) -> re.Pattern[str]:
+    text = (DOCS_KIT / "evals" / f"live-docs-{library}" / "case.yaml").read_text(encoding="utf-8")
+    block = re.search(rf"- name: '{grader}'\n((?:    .+\n)+)", text)
+    assert block is not None
+    assert "    type: 'regex'\n    target: 'trace'\n" in block[1]
+    found = re.search(r"^    pattern: '(.+)'$", block[1], re.MULTILINE)
+    assert found is not None
+    return re.compile(found[1])
+
+
+def _in_a_trace(path: Path) -> str:
+    return json.dumps(path.read_text(encoding="utf-8"))
+
+
+@pytest.mark.parametrize("library", ["react", "svelte"])
+def test_a_read_grader_of_a_library_case_finds_only_the_text_of_its_file(library: str) -> None:
+    skill = DOCS_KIT / "skills" / "live-docs"
+    reference = skill / "references" / f"framework-{library}.md"
+    pattern = _trace_pattern(library, "reads-the-reference-of-the-framework")
+    assert pattern.search(_in_a_trace(reference)) is not None
+    others = [path for path in sorted(DOCS_KIT.rglob("*.md")) if path != reference and "node_modules" not in path.parts]
+    assert [path.name for path in others if pattern.search(_in_a_trace(path))] == []
+    facts = DOCS_KIT / "tests" / "fixtures" / "node_modules" / "@odere-pro"
+    pattern = _trace_pattern(library, "reads-the-facts-of-the-library")
+    assert (
+        pattern.search(_in_a_trace(facts / f"ui-components-kit-{library}" / "dist" / "facts" / "Frame.md")) is not None
+    )
+    assert [path.name for path in [*others, reference] if pattern.search(_in_a_trace(path))] == []
+    other = "svelte" if library == "react" else "react"
+    assert pattern.search(_in_a_trace(facts / f"ui-components-kit-{other}" / "dist" / "facts" / "Frame.md")) is None

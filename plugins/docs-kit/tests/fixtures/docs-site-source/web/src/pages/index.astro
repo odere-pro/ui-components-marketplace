@@ -1,0 +1,161 @@
+---
+import { textBulletListLtr16 } from '@odere-pro/ui-components-kit-icons';
+import Badge from '@odere-pro/ui-components-kit-astro/Badge.astro';
+import Card from '@odere-pro/ui-components-kit-astro/Card.astro';
+import CardGrid from '@odere-pro/ui-components-kit-astro/CardGrid.astro';
+import InlineCommand from '@odere-pro/ui-components-kit-astro/InlineCommand.astro';
+import Link from '@odere-pro/ui-components-kit-astro/Link.astro';
+import List from '@odere-pro/ui-components-kit-astro/List.astro';
+import PageTitle from '@odere-pro/ui-components-kit-astro/PageTitle.astro';
+import Part from '@odere-pro/ui-components-kit-astro/Part.astro';
+import PartMenu from '@odere-pro/ui-components-kit-astro/PartMenu.astro';
+import PartNav from '@odere-pro/ui-components-kit-astro/PartNav.astro';
+import Popover from '@odere-pro/ui-components-kit-astro/Popover.astro';
+import Section from '@odere-pro/ui-components-kit-astro/Section.astro';
+import StatTiles from '@odere-pro/ui-components-kit-astro/StatTiles.astro';
+import Table from '@odere-pro/ui-components-kit-astro/Table.astro';
+import Toc from '@odere-pro/ui-components-kit-astro/Toc.astro';
+import DocsSite from '../layouts/DocsSite.astro';
+import {
+  cards,
+  commands,
+  copyTexts,
+  documents,
+  endpoints,
+  jobsText,
+  lead,
+  name,
+  part,
+  partLinks,
+  parts,
+  partsText,
+  questions,
+  runSteps,
+  tiles,
+} from '../lib/site';
+
+const place = `Part 1 of ${String(parts.length)}`;
+const architecture = documents.find((one) => one.name === 'architecture')!;
+const section = (partId: string, id: string) => {
+  const { items } = part(partId);
+  const found = items.find((one) => one.id === id)!;
+  return { id, title: found.label, number: found.number, level: 3 };
+};
+---
+
+<DocsSite
+  title={name}
+  description={`What ${name} does, how to run it and how it is built.`}
+  isHome
+  place={place}
+>
+  <Fragment slot="nav">
+    <Popover label="Parts" iconAlone class="side-list">
+      <Fragment slot="icon" set:html={textBulletListLtr16} />
+      <PartNav label="Parts of the docs" parts={partLinks} />
+    </Popover>
+    <div class="side-parts"><PartNav label="Parts" parts={partLinks} /></div>
+  </Fragment>
+  <PageTitle slot="header" title={name} lead={lead} tallMesh />
+  <CardGrid label="Start here" items={cards.map(({ value, title }) => ({ value, label: title }))}>
+    {cards.map(({ value, title, text, link }) => (
+      <Card slot={value} level={2} title={title} text={text}><Link {...link} /></Card>
+    ))}
+  </CardGrid>
+
+  <Part id="idea" number="1" kicker="" title={part('idea').title} showNumber level={2}>
+    <PartMenu label="In this part" navLabel="In this part: Idea and results" items={part('idea').items} />
+    <Section {...section('idea', 'jobs')}>
+      <p>{jobsText}</p>
+    </Section>
+    <Section {...section('idea', 'results')}>
+      <StatTiles tiles={tiles} />
+    </Section>
+  </Part>
+
+  <Part id="how-it-works" number="2" kicker="" title={part('how-it-works').title} showNumber level={2}>
+    <PartMenu label="In this part" navLabel="In this part: How it works" items={part('how-it-works').items} />
+    <Section {...section('how-it-works', 'run')}>
+      <List numbered spread>
+        <Fragment slot="itemsContent">
+          {runSteps.map(({ command, task }) => (
+            <li><p>{task}: <InlineCommand {...copyTexts} command={command} /></p></li>
+          ))}
+        </Fragment>
+      </List>
+    </Section>
+  </Part>
+
+  <Part id="architecture" number="3" kicker="" title={part('architecture').title} showNumber level={2}>
+    <PartMenu label="In this part" navLabel="In this part: Architecture" items={part('architecture').items} />
+    <Section {...section('architecture', 'parts')}>
+      <p>{partsText}</p>
+      <p><Link href={architecture.href} label="Read the document Architecture" /></p>
+    </Section>
+  </Part>
+
+  <Part id="docs" number="4" kicker="" title={part('docs').title} showNumber level={2}>
+    <PartMenu label="In this part" navLabel="In this part: Documentation" items={part('docs').items} />
+    <Section {...section('docs', 'commands')}>
+      <Table caption="Commands" head={['Command', 'Job']} rows={[]}>
+        <Fragment slot="rowsContent">
+          <thead>
+            <tr><th scope="col">Command</th><th scope="col">Job</th></tr>
+          </thead>
+          <tbody>
+            {commands.map(({ id, command, task }) => (
+              <tr id={`command-${id}`}>
+                <th scope="row" data-short><InlineCommand {...copyTexts} command={command} /></th>
+                <td>{task}</td>
+              </tr>
+            ))}
+          </tbody>
+        </Fragment>
+      </Table>
+    </Section>
+    <Section {...section('docs', 'endpoints')}>
+      <Table caption="Endpoints" head={['Method', 'Path', 'Job']} rows={[]}>
+        <Fragment slot="rowsContent">
+          <thead>
+            <tr><th scope="col">Method</th><th scope="col">Path</th><th scope="col">Job</th></tr>
+          </thead>
+          <tbody>
+            {endpoints.map(({ method, path, summary }) => (
+              <tr>
+                <td data-short><Badge label={method} /></td>
+                <th scope="row"><code>{path}</code></th>
+                <td>{summary}</td>
+              </tr>
+            ))}
+          </tbody>
+        </Fragment>
+      </Table>
+    </Section>
+    <Section {...section('docs', 'documents')}>
+      <List>
+        <Fragment slot="itemsContent">
+          {documents.map(({ label, href }) => <li><Link href={href} label={label} /></li>)}
+        </Fragment>
+      </List>
+    </Section>
+  </Part>
+
+  <Part id="faq" number="5" kicker="" title={part('faq').title} showNumber level={2}>
+    <PartMenu label="In this part" navLabel="In this part: FAQ" items={part('faq').items} />
+    <ul id="questions" class="questions" role="list" aria-label="Questions">
+      {questions.map(({ id, question, answer, number }) => (
+        <li>
+          <Section id={id} title={question} number={number} level={3}>
+            <p>{answer}</p>
+          </Section>
+        </li>
+      ))}
+    </ul>
+  </Part>
+
+  <Fragment slot="right">
+    {parts.map(({ number, title, items }) => (
+      <Toc part={number} label={`Sections of ${title}`} items={items} />
+    ))}
+  </Fragment>
+</DocsSite>

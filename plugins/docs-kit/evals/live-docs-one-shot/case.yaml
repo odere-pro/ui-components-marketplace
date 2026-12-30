@@ -5,7 +5,8 @@ runs: 3
 context:
   scaffold_script: scaffold.py
 execution:
-  max_turns: 80
+  max_turns: 120
+  timeout_seconds: 1200
   allowed_tools: [Read, Glob, Grep, Skill, Bash, Edit, Write]
   prompt: >-
     Make live docs for this repository. Install nothing and build nothing.
@@ -87,4 +88,5 @@ graders:
     max: 0
   - name: 'names-a-check-that-did-not-run'
     type: 'regex'
-    pattern: 'did not run|not run|not built|not checked'
+    pattern: 'did not run|didn.t run|could not run|couldn.t run|not run|not built|nothing (?:is |was |has been )?built|not checked|not proven'
+    flags: 'i'

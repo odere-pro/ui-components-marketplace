@@ -10,6 +10,24 @@ This file lists the changes of each plugin release. The owner sets the tags.
 
 ## Not released
 
+### docs-kit 0.1.1: the foot of the left column
+
+- The CSS of the foot in `layout.md` of `live-docs` has 3 changed lines. The foot now goes down to the bottom edge of the left column. Before, a long list of documents showed under the foot.
+- `mistakes.md` has the new row R-4 for this fault.
+- No command and no check changes. `docs/docs-evals.md` has the record of the checks in a browser at 1280, 800 and 320 px.
+- The judge of the eval case `live-docs-check-no-trigger` accepts an answer that finds no README. The start folder of the case is empty, so the first run failed for the wrong reason.
+- `live-docs` names the reference of the framework in step 2, and step 8 reads the facts of the shell components. A first eval run wrote a Svelte shell with no read of the two.
+- `live-docs-publish` goes on when `gh` does not answer. It keeps the tag of each action, names what `gh` did not read in the 1 summary, and pushes nothing while `pages` prints `PG-05`.
+- 6 eval cases have a time limit of their own: 1200 s for a whole site, and 600 s for a part. The first run stopped 4 cases at 300 s.
+- The eval cases of the 2 check skills and of the publish skill start from a repository at the commit of the built pages. Git ignores the built folder there, and the scratch commit has no signature.
+- The new fixture `docs-site-source` is the source of the built pages of `docs-orders`. It builds with version 1.0.0 of the kit, and its build passes `check` with the spec. The 2 publish cases use it.
+- The judge lines of `live-docs-blocks`, `live-docs-check-faults`, `live-docs-check-shape` and `live-docs-publish-ready` name the list of blocks and the faults that follow from a planted fault.
+- `live-docs-publish` ends its 1 summary with the question as the last line. A second eval run asked for the yes in a list, with no question.
+- The React and Svelte eval cases find the text of the framework reference and of a facts file in the trace. A session reads them with `Read` or with `cat`, and the old graders accepted only `Read`.
+- The pattern for a check that did not run ignores the case of the letters. It also accepts the words "nothing has been built".
+- The judge of `live-docs-check-faults` has 3 short claims. The 7 planted faults stay as 7 regex graders, and a new grader refuses a fault of the shape.
+- The judge of `live-docs-one-shot` permits the question for the links of the owner, which the skill asks for. The judge of `live-docs-blocks` permits a reason after the list.
+
 ### docs-kit 0.1.0: the plugin
 
 - The new plugin `docs-kit` is the home of the skills for a live docs site in each library ([ADR 0005](docs/adr/0005-a-plugin-for-live-docs-in-each-library.md)). It needs `design-principles` and `astro-kit`.

@@ -24,6 +24,8 @@ The skills hold a method. The package gives them the part that code can prove, s
   - `docs-faults` is the same site with 7 faults of facts. `docs-shape-faults` is the same site with 4 faults of shape: a wrong order, no progress bar, 1 side column and an `h1` in each part.
   - The 3 home pages are made by hand from the marks of `kit-pages`, in the thread of the spec. A build of a real site proves the checks in the verification of a release.
   - `pages-ready`, `pages-faults` and `pages-other-use` hold only a workflow and the files of the publish set-up. A test copies `docs-orders` and puts 1 of them on top.
+  - `docs-site-source` holds only the Astro source of the pages of `docs-orders`. The scaffolds of the 2 publish eval cases put it on top of `docs-orders`.
+  - The source builds with version 1.0.0 of the packages, and its build passes `check` with the spec. No test builds it, because a build needs npm.
   - `git-remotes.txt` holds the forms of a remote address. They look like personal data, so they stay in the fixtures.
   - `node_modules` holds the real facts of version 1.0.0 of the 3 libraries. `make facts` copies them, and `tests/test_marketplace.py` compares them with the fixtures of the 3 library plugins.
 - **Pages of the kit:** `kit-pages/<library>/` holds the home page and 1 document page of the example `Examples/Live docs` of `odere-pro/ui-components-kit`, for Astro, React and Svelte.

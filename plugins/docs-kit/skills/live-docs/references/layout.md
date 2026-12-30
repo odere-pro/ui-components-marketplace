@@ -74,13 +74,13 @@ Kit 1.0.0 has no foot in the Frame: it puts all content of the left column at th
 }
 .side-foot {
   position: sticky;
-  inset-block-end: 0;
+  inset-block-end: calc(-1 * var(--ui-space-6));
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: var(--ui-space-4);
-  margin-block-start: auto;
-  padding-block-start: var(--ui-space-5);
+  margin-block: auto calc(-1 * var(--ui-space-6));
+  padding-block: var(--ui-space-5) var(--ui-space-6);
   background: var(--ui-color-side);
 }
 .side-bar {
@@ -144,7 +144,8 @@ Kit 1.0.0 has no foot in the Frame: it puts all content of the left column at th
 - A site with the strict policy can have another form with the same result: a grid on the left column of the Frame. Its selector is a class of the site and `[data-slot='left']`.
 - The CSS names only own classes and variables of the kit. SH-13 finds a `.ui-` selector, a fixed colour or a fixed font size.
 - SH-09 finds a wrong order, a foot with no box of its own, and a missing link of the spec.
-- No code sees that the foot is at the bottom. Look at 1440 px with a short part list.
+- The 3 lines with `--ui-space-6` take the box down to the bottom edge of the column. The left column of the Frame has that space as its bottom padding. With `inset-block-end: 0`, a long list shows in the space under the box, and the box hides a part of the last line of the list.
+- No code sees that the foot is at the bottom. Look at 1440 px with a short part list, and at a document page with a list that is longer than the screen.
 
 ## The search
 

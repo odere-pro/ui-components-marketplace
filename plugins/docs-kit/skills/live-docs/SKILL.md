@@ -15,13 +15,13 @@ Ask no question before the build. Decide with the rules of the references, and p
 To make a site, do all steps. To add or change 1 part, change the spec file first, and then do the steps 6 to 14 for that part.
 
 1. Run `sources` on the project. It lists each source of facts, each app with its library, and the repository.
-2. Pick the framework. An app that exists wins. If the request names a framework, use it. If not, use Astro in the folder `site/`.
+2. Pick the framework. An app that exists wins. If the request names a framework, use it. If not, use Astro in the folder `site/`. Then read the reference of that framework: references/framework-astro.md, references/framework-svelte.md or references/framework-react.md.
 3. If no app exists, start the setup skill of the library plugin: `astro-kit:astro-setup`, `svelte-kit:svelte-setup` or `react-kit:react-setup`.
 4. Run `blocks` on the app. If it prints `BL-01` or `BL-02`, stop and say why. Offer the upgrade skill or the setup skill of the library plugin.
 5. Write `live-docs.toml` in the site folder with references/thread.md, references/spec.md and references/blocks.md. If the file exists, change only what the request names.
 6. Run `spec`. Correct each finding. Keep each `note` line for the summary.
 7. Write the export for each fact with references/facts-from-code.md. Run it 2 times: the 2 results must be equal.
-8. Start `design-principles:design-screen` for the landing area. Then write the shell with references/layout.md and the reference of the framework.
+8. Start `design-principles:design-screen` for the landing area. Read the facts file of each component of the shell. Then write the shell with references/layout.md and the reference of the framework.
 9. Write each section with the components of its block. Read the facts file of each component first, and read references/choose-a-block.md.
 10. Write the text with references/content-rules.md. Keep each sentence that has no source for the summary.
 11. Build the site with references/build-limits.md.
