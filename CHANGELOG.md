@@ -10,6 +10,25 @@ This file lists the changes of each plugin release. The owner sets the tags.
 
 ## Not released
 
+### docs-kit 0.1.2: the recipes of the shell
+
+A fresh session made the live docs site of this repository with `live-docs`. The site had 3 faults that the owner refused before, and the reference had no recipe for them.
+
+- `layout.md` has the CSS for the buttons of the side columns. The icon shows the state, and the button has no fill.
+- `layout.md` has the CSS for the pressed mode button. Kit 1.0.0 fills it, so the dark mode showed a white box.
+- `layout.md` has the new section "The items of a side column": 1 line for each item, with the full name in `title`.
+- The 3 rows `G-1`, `G-3` and `G-8` of `mistakes.md` now say "fill it", not "local code is permitted".
+- The summary of `live-docs` names each gap of the kit that the site does not fill.
+- `framework-astro.md` adds `.astro/` to `.gitignore`.
+- A new test runs the check of the site CSS on each CSS block of `layout.md`. No block has a `SH-13` finding.
+- `docs-evals.md` has the record of the 3 eval passes: 31 of 36 behaviour runs passed with version 0.1.1.
+- 2 graders were too narrow, and the scaffold of `live-docs-old-version` had 2 packages with wrong facts. The 3 are corrected, with 2 new tests.
+- `check` now permits a script in the page when a `meta` policy before it holds the hash of the script. Before, `LD-33` refused each such script.
+- `framework-svelte.md` has the policy recipe for SvelteKit: the `csp` setting, a hash for the route announcer, and the 2 head scripts as files.
+- `framework-react.md` has the 2 head scripts as files, and 2 faults that 1 run found in a browser.
+- `layout.md` says to give the ProgressBar no `detail`, so the landing area shows no part text.
+- `docs-evals.md` has the 3 clean-room runs with version 0.1.2.
+
 ### docs-kit 0.1.1: the foot of the left column
 
 - The CSS of the foot in `layout.md` of `live-docs` has 3 changed lines. The foot now goes down to the bottom edge of the left column. Before, a long list of documents showed under the foot.

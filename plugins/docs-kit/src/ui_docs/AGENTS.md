@@ -27,7 +27,7 @@ A docs site is true only when each fact comes from the project, and it keeps its
 | `spec.py` | The checks `SP-01` to `SP-11` of the spec file, and its notes |
 | `blocks.py` | `BLOCKS`: the closed list of blocks. The checks `BL-01` and `BL-02` against the installed facts |
 | `site.py` | `load`: the built pages as nodes with their attributes, text and line |
-| `rules.py` | The checks `LD-1`, `LD-16`, `LD-18` and `LD-33` for 1 page, and `LD-33` for the styles |
+| `rules.py` | The checks `LD-1`, `LD-16`, `LD-18` and `LD-33` for 1 page, and `LD-33` for the styles. A script in the page passes when a `meta` policy before it holds the hash of its text |
 | `links.py` | The checks `LD-29` for the links and `LD-34` for the size of the scripts |
 | `project.py` | The checks `LD-28` against `results.json` and `LD-30` against the commit in `.git`, and the repository name |
 | `shape.py` | `Shell`: the Frame, the side columns, the part lists, the parts and the section lists of the home page |

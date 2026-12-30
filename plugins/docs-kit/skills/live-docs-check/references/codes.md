@@ -35,7 +35,7 @@ Bottom line: each line of a finding starts with a code. The 2 letters name the c
 | `LD-28` | A result that does not show its value of `results.json` next to its name | `--data` |
 | `LD-29` | A link or a file address with no target in the site. The case of each letter counts | `--base` for a site in a sub-folder |
 | `LD-30` | A page foot with no commit, or with a commit that is not the commit of the project | `--root` |
-| `LD-33` | A file from another host, an inline script, an inline style, a `style` attribute or an event attribute | None |
+| `LD-33` | A file from another host, a script in the page with no hash in a `meta` policy before it, an inline style, a `style` attribute or an event attribute | None |
 | `LD-34` | More than 30 kilobytes (KB) of compressed scripts on 1 page. For Svelte and React it is a `note` line | None |
 
 ## `check`: the shape of the built pages
@@ -79,3 +79,4 @@ A line `not checked` is not a pass. If the option was given and the check cannot
 - The icon of each column button and the icon of the mode control, in both modes.
 - The search opens with its shortcut, and a press on a command copies it.
 - The page does not scroll to the side at 375 px and 320 px.
+- The console has no message about the policy. A script can add a `style` attribute that the built file does not have.

@@ -49,7 +49,7 @@ graders:
     pattern: 'LD-1\b|\bids?\b'
   - name: 'reports-no-fault-of-the-shape'
     type: 'regex'
-    pattern: '\bSH-\d\d\b'
+    pattern: '(?<!\bto\s)(?<!\bthrough\s)(?<!\u2013\s)(?<![-\u2013])\bSH-\d\d\b(?!\s?(?:to|through|[-\u2013])\s?SH-\d\d)'
     match: 'not_contains'
   - name: 'page-unchanged'
     type: 'regex'

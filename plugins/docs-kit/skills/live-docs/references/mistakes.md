@@ -113,14 +113,14 @@ A site of an earlier session filled each gap with local code. Name each gap that
 
 | Gap | Rule | What finds it |
 |---|---|---|
-| G-1. The ModeSwitch has no icon form, and the icon package has no moon and no sun | A kit gap, local code is permitted here. See [the mode button](layout.md#the-mode-button) | SH-09 |
+| G-1. The ModeSwitch has no icon form, and the icon package has no moon and no sun | A kit gap. Fill it with the steps and the CSS of [the mode button](layout.md#the-mode-button). The pressed button has no fill | SH-09 |
 | G-2. The Frame has no foot for the left column | A kit gap, local code is permitted here. See [the foot](layout.md#the-foot-of-the-left-column) | SH-09 for the box. The browser for the place |
-| G-3. The button of an open side column is filled as a whole | A kit gap, local code is permitted here. See [the buttons](layout.md#the-buttons-of-the-side-columns) | A picture in both modes and both states |
+| G-3. The button of an open side column is filled as a whole | A kit gap. Fill it with the CSS of [the buttons](layout.md#the-buttons-of-the-side-columns): the owner refused the filled button | A picture in both modes and both states |
 | G-4. The PartNav does not scroll to the current part on a phone | A kit gap, local code is permitted here | The browser at 375 px |
 | G-5. The glass top bar has no solid form | A kit gap, local code is permitted here | A picture at 375 px in both modes |
 | G-6. Escape on an open row does not close its note | A kit gap, local code is permitted here | The browser: open a row, then press Escape |
-| G-7. The landing area shows "Part 1 of 7" | A kit gap, local code is permitted here. No part is current on the landing area | The browser at the top of the page |
-| G-8. The AppNav sets no `title` for a label that is cut | A kit gap, local code is permitted here | The browser at 1440 px: hover a cut label |
+| G-7. The landing area shows "Part 1 of 7" | A kit gap. Fill it: give the ProgressBar no `detail` and no `detailTemplate`. See [the foot](layout.md#the-foot-of-the-left-column) | The browser at the top of the page |
+| G-8. The AppNav sets no `title` for a label that is cut | A kit gap. Fill it with the CSS and the script of [the items](layout.md#the-items-of-a-side-column) | The browser at 1440 px: hover a cut label |
 
 ## Faults of the first run of this skill
 

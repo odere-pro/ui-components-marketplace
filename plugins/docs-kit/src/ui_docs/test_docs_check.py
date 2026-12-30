@@ -324,6 +324,55 @@ def test_a_page_loads_only_files_of_the_site(body: str, head: str, bare: Write, 
     assert _found(bare({HOME: _page(body, head)}), capsys) == ["LD-33"]
 
 
+GO = "sha256-5KYv+PUboo5h+0+YAtGRPbwv5d/QxzHslP4YGnUaxRw="
+GO_384 = "sha384-2eR2ebRL3PTAzYG2tevlN+8WTrXsUaQaggr559th5ntotR7G/oN0/gI71qhJrQ5e"
+STOP = "sha256-+cxkFLprM1p+UYdsltwfzLJhu4c0AWgWWM2wCE77y2Q="
+SCRIPT = "<script>go()</script>"
+
+
+def _policy(content: str, name: str = "content-security-policy") -> str:
+    return f'<meta http-equiv="{name}" content="{content}" />'
+
+
+@pytest.mark.parametrize(
+    "head",
+    [
+        _policy(f"default-src 'self'; script-src 'self' '{GO}'") + SCRIPT,
+        _policy(f"default-src 'self' '{GO}'", "Content-Security-Policy") + SCRIPT,
+        _policy(f"script-src 'none'; script-src-elem '{GO_384}'") + SCRIPT,
+        _policy(f"script-src '{GO.replace('+', '-').replace('/', '_')}'") + SCRIPT,
+        _policy(f"script-src '{GO}'") + _policy("img-src 'self'") + SCRIPT,
+        _policy(f"script-src '{GO}' '{STOP}'") + SCRIPT + '<script type="module">stop()</script>',
+    ],
+)
+def test_a_script_in_the_page_with_its_hash_in_the_policy_of_the_page_is_no_finding(
+    head: str, bare: Write, capsys: Capture
+) -> None:
+    assert _found(bare({HOME: _page("", head)}), capsys) == []
+
+
+@pytest.mark.parametrize(
+    "head",
+    [
+        _policy(f"script-src 'self' '{STOP}'") + SCRIPT,
+        SCRIPT + _policy(f"script-src '{GO}'"),
+        _policy(f"script-src '{GO}'") + _policy("script-src 'self'") + SCRIPT,
+        _policy("script-src 'self' 'unsafe-inline'") + SCRIPT,
+        _policy(f"style-src '{GO}'; img-src 'self'") + SCRIPT,
+        _policy(f"script-src 'self'; default-src '{GO}'") + SCRIPT,
+        _policy(f"script-src '{GO}'") + SCRIPT + "<script>stop()</script>",
+    ],
+)
+def test_a_script_in_the_page_that_the_policy_of_the_page_does_not_permit_is_1_finding(
+    head: str, bare: Write, capsys: Capture
+) -> None:
+    code, out = _check(bare({HOME: _page("", head)}), capsys)
+    assert code == 1
+    assert [line for line in out if line.startswith("LD-")] == [
+        "LD-33 index.html:1 1 element has a script in the page, and a strict policy refuses it"
+    ]
+
+
 def test_a_link_to_another_site_and_data_in_a_script_load_nothing(bare: Write, capsys: Capture) -> None:
     head = '<link rel="canonical" href="https://a.example/" /><script type="application/ld+json">{}</script>'
     assert _found(bare({HOME: _page('<a href="https://a.example/">a</a>', head)}), capsys) == []

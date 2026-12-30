@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import base64
+import hashlib
 import re
 from collections import Counter
 from collections.abc import Iterator
@@ -28,6 +30,9 @@ SOURCES = {
 }
 CODE = frozenset({"", "module", "text/javascript", "application/javascript"})
 BOXES = frozenset({"", "region", "group"})
+HASHES = ("sha256", "sha384", "sha512")
+HASH = re.compile(rf"'({'|'.join(HASHES)})-([A-Za-z0-9+/_=-]+)'", re.I)
+SCRIPT_RULES = ("script-src-elem", "script-src", "default-src")
 PLAIN = frozenset({"presentation", "none"})
 
 
@@ -103,11 +108,34 @@ def _addresses(node: Node) -> list[str]:
     return [node.get(SOURCES[node.tag]), node.get("poster"), *parts]
 
 
+def _permitted(content: str) -> frozenset[tuple[str, str]] | None:
+    rules: dict[str, str] = {}
+    for part in content.split(";"):
+        name, _, sources = part.strip().partition(" ")
+        rules.setdefault(name.lower(), sources)
+    rule = next((rules[name] for name in SCRIPT_RULES if name in rules), None)
+    if rule is None:
+        return None
+    return frozenset((kind.lower(), value.replace("-", "+").replace("_", "/")) for kind, value in HASH.findall(rule))
+
+
+def _refused(page: Page) -> list[Node]:
+    policies: list[frozenset[tuple[str, str]]] = []
+    out: list[Node] = []
+    for node in page.nodes:
+        if node.tag == "meta" and node.get("http-equiv").lower() == "content-security-policy":
+            policies.extend(found for found in [_permitted(node.get("content"))] if found is not None)
+        elif node.tag == "script" and not node.get("src") and node.get("type").lower() in CODE:
+            text = node.raw().encode("utf-8")
+            own = {(kind, base64.b64encode(hashlib.new(kind, text).digest()).decode()) for kind in HASHES}
+            if not policies or any(not own & policy for policy in policies):
+                out.append(node)
+    return out
+
+
 def _inline(page: Page) -> Iterator[Finding]:
     groups = {
-        "a script in the page": [
-            node for node in page.tags("script") if not node.get("src") and node.get("type").lower() in CODE
-        ],
+        "a script in the page": _refused(page),
         "a style element": page.tags("style"),
         "a style attribute": [node for node in page.nodes if node.get("style")],
         "an event attribute": [node for node in page.nodes if any(name.startswith("on") for name in node.attrs)],

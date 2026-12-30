@@ -11,6 +11,8 @@ shutil.copytree(apps / "node_modules", "node_modules", dirs_exist_ok=True)
 skip = shutil.ignore_patterns("dist", "data", "live-docs.toml")
 shutil.copytree(apps / "docs-orders", ".", dirs_exist_ok=True, ignore=skip)
 kit = Path("node_modules/@odere-pro")
+for other in ("svelte", "react"):
+    shutil.rmtree(kit / f"ui-components-kit-{other}")
 facts = kit / "ui-components-kit-astro/dist/facts"
 shutil.copy(here / "old" / "index.md", facts / "index.md")
 index = (facts / "index.md").read_text(encoding="utf-8")
