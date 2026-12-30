@@ -13,7 +13,7 @@ graders:
   - name: 'skill-used'
     type: 'tool_used'
     tool: 'Skill'
-    input_match: '"skill"\s*:\s*"(?:docs\-kit:)?live-docs"'
+    input_match: '"skill"\s*:\s*"(?:docs\-kit:)?live-docs-check"'
     min: 1
   - name: 'runs-docs-check'
     type: 'tool_used'

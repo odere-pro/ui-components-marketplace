@@ -21,7 +21,7 @@ A Claude Code marketplace with 6 plugins for work on user interfaces. Add the ma
 
 ## Status
 
-5 plugins are ready. `docs-kit` is new, and its skills come with its next version. The Astro and Svelte packages are on npm since version 0.4.0, and the React package since version 0.6.0. The plugin of each library reads the facts of the installed version.
+5 plugins are ready. `docs-kit` is new: its 3 skills make, check and publish a live docs site, and no eval case of it ran with a model yet. The Astro and Svelte packages are on npm since version 0.4.0, and the React package since version 0.6.0. The plugin of each library reads the facts of the installed version.
 
 ## Install
 

@@ -23,7 +23,9 @@ The commands need Python 3.11 or newer and no package. The `python3` of macOS is
 
 | Skill | Use it to |
 |---|---|
-| [`live-docs`](skills/live-docs/README.md) | Make or check a docs site that takes each fact from the code of a project |
+| [`live-docs`](skills/live-docs/README.md) | Make a docs site in one shot, or add or change 1 part. Each fact comes from the code of the project |
+| [`live-docs-check`](skills/live-docs-check/README.md) | Check a site against its spec file, the shape and the facts. It reports and changes no file |
+| [`live-docs-publish`](skills/live-docs-publish/README.md) | Publish the site to GitHub Pages, with 1 question to the owner |
 
 Ask in your own words. The request starts the skill.
 
@@ -51,3 +53,4 @@ The cases are in `evals/`. [docs/docs-evals.md](docs/docs-evals.md) holds the re
 
 - The plugin holds the name of each component, and no prop. A skill reads each prop from the facts of the installed packages.
 - The skill needs version 1.0.0 or newer of the packages.
+- Kit 1.0.0 has 8 gaps that a site fills with local code. The reference `mistakes.md` of `live-docs` lists them.

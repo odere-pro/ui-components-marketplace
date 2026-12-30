@@ -1,0 +1,81 @@
+framework = "astro"
+name = "Store orders"
+lead = "Store orders adds up each open order of a store."
+
+[covers]
+command-line = "commands"
+api = "endpoints"
+
+[[link]]
+label = "Code"
+href = "https://github.com/example/store-orders"
+
+[[part]]
+kind = "landing"
+title = "Store orders"
+
+[[part.card]]
+title = "I want to run it"
+text = "Install the service and print the open orders."
+target = "install"
+
+[[part]]
+kind = "idea"
+title = "Idea and results"
+
+[[part.section]]
+title = "The results of the last run"
+id = "results"
+block = "result-tiles"
+source = "eval/results.json"
+
+[[part.section]]
+title = "The numbers again"
+block = "result-tiles"
+source = "eval/results.json"
+
+[[part]]
+kind = "architecture"
+title = "Architecture"
+
+[[part.section]]
+title = "The parts of the service"
+block = "tabs"
+source = "docs/architecture.md"
+
+[[part]]
+kind = "how-it-works"
+title = "How it works"
+
+[[part.section]]
+title = "Run it"
+block = "steps-with-commands"
+source = "docs/run.md"
+
+[[part]]
+kind = "privacy"
+title = "Privacy"
+
+[[part.section]]
+title = "The data"
+block = "text"
+source = "README.md"
+
+[[part]]
+kind = "docs"
+title = "Reference"
+
+[[part.section]]
+title = "Commands"
+block = "command-reference"
+source = "Makefile"
+accept = ["The ID column should be on one line"]
+
+[[part]]
+kind = "faq"
+title = "Questions"
+
+[[part.section]]
+title = "Questions"
+block = "questions"
+source = "docs/questions.json"

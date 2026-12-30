@@ -8,7 +8,8 @@ here = Path(sys.argv[0]).resolve().parent
 plugin = here.parent.parent
 apps = plugin / "tests" / "fixtures"
 shutil.copytree(apps / "node_modules", "node_modules", dirs_exist_ok=True)
-shutil.copytree(apps / "docs-orders", ".", dirs_exist_ok=True, ignore=shutil.ignore_patterns("dist", "data", "api"))
+skip = shutil.ignore_patterns("dist", "data", "api", "live-docs.toml")
+shutil.copytree(apps / "docs-orders", ".", dirs_exist_ok=True, ignore=skip)
 if (here / "fixture").is_dir():
     shutil.copytree(here / "fixture", ".", dirs_exist_ok=True)
 Path("ui_docs").symlink_to(plugin / "src" / "ui_docs")

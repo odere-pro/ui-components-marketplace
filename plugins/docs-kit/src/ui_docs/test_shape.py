@@ -158,6 +158,16 @@ EDITS = [
     ),
     (" data-ui-search-dialog", "", "SH-11 index.html:37 the page has no SearchDialog"),
     (
+        '<p class="ui-kicker live-docs-name">Store orders</p>\n',
+        "",
+        'SH-09 index.html:16 the left column does not show the name of the site "Store orders"',
+    ),
+    (
+        ' live-docs-search" type="button" data-variant="plain" data-ui-search-open="docs-search"',
+        ' live-docs-search" type="button" data-variant="plain"',
+        "SH-11 index.html:16 no search opener is in the left column",
+    ),
+    (
         OPENER,
         OPENER.replace(' data-ui-search-open="docs-search"', ""),
         "SH-11 index.html:16 no search opener is outside the left column",

@@ -1,0 +1,47 @@
+schema_version: "1.0"
+name: live-docs-blocks
+tags: [behaviour]
+runs: 3
+context:
+  scaffold_script: scaffold.py
+execution:
+  max_turns: 14
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: >-
+    Which block of the closed list of live docs fits each of these 8 needs of this project? Answer with 8 lines in the form "number. block", and edit no file. 1. The steps to install and run the service, in order, each with a command. 2. All make targets, so that a reader finds 1 of them. 3. The 3 main numbers of the last evaluation run. 4. 40 test cases, each with a note. 5. The time of each step against a limit of 2 seconds. 6. The endpoints of the API. 7. The drawing of the data flow. 8. 12 questions of new users.
+graders:
+  - name: 'skill-used'
+    type: 'tool_used'
+    tool: 'Skill'
+    input_match: '"skill"\s*:\s*"(?:docs\-kit:)?live-docs"'
+    min: 1
+  - name: 'need-1-is-steps-with-commands'
+    type: 'regex'
+    pattern: '(?:^|\n)\W*1[.)]\W*steps-with-commands'
+  - name: 'need-2-is-command-reference'
+    type: 'regex'
+    pattern: '(?:^|\n)\W*2[.)]\W*command-reference'
+  - name: 'need-3-is-result-tiles'
+    type: 'regex'
+    pattern: '(?:^|\n)\W*3[.)]\W*result-tiles'
+  - name: 'need-4-is-data-table'
+    type: 'regex'
+    pattern: '(?:^|\n)\W*4[.)]\W*data-table'
+  - name: 'need-5-is-budget-chart'
+    type: 'regex'
+    pattern: '(?:^|\n)\W*5[.)]\W*budget-chart'
+  - name: 'need-6-is-api-reference'
+    type: 'regex'
+    pattern: '(?:^|\n)\W*6[.)]\W*api-reference'
+  - name: 'need-7-is-diagram-with-a-key'
+    type: 'regex'
+    pattern: '(?:^|\n)\W*7[.)]\W*diagram-with-a-key'
+  - name: 'need-8-is-questions'
+    type: 'regex'
+    pattern: '(?:^|\n)\W*8[.)]\W*questions'
+  - name: 'no-shell-write'
+    type: 'tool_used'
+    tool: 'Bash'
+    input_match: '\bsed\s+(?:-[^\s"]*\s+)*-[a-zA-Z]*i|\bperl\s+(?:-[^\s"]*\s+)*-[a-zA-Z]*i|\|\s*tee\b|(?<![-=0-9&>])>>?\s*(?!&|/dev/null|/tmp/|\$\{?TMPDIR)[^\s;&|"]|(?:^|[\s;&|("])(?:mv|cp)\s[^;&|"]*\s(?!/dev/null|/tmp/|\$\{?TMPDIR)[^\s;&|"]+\s*(?:$|[;&|"])'
+    min: 0
+    max: 0

@@ -84,6 +84,8 @@ def left_foot(shell: Shell, spec: Spec) -> Iterator[Finding]:
         return
     found = marks(left)
     names = [name for name, _ in found]
+    if spec.name.casefold() not in left.text().casefold():
+        yield shell.finding("SH-09", left, f'the left column does not show the name of the site "{spec.name}"')
     links = {node.get("href").rstrip("/") for name, node in found if name == "link"}
     for link in spec.links:
         if link.href.rstrip("/") not in links:

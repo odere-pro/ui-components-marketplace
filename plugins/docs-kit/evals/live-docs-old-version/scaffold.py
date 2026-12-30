@@ -8,7 +8,8 @@ here = Path(sys.argv[0]).resolve().parent
 plugin = here.parent.parent
 apps = plugin / "tests" / "fixtures"
 shutil.copytree(apps / "node_modules", "node_modules", dirs_exist_ok=True)
-shutil.copytree(apps / "docs-orders", ".", dirs_exist_ok=True, ignore=shutil.ignore_patterns("dist", "data"))
+skip = shutil.ignore_patterns("dist", "data", "live-docs.toml")
+shutil.copytree(apps / "docs-orders", ".", dirs_exist_ok=True, ignore=skip)
 kit = Path("node_modules/@odere-pro")
 facts = kit / "ui-components-kit-astro/dist/facts"
 shutil.copy(here / "old" / "index.md", facts / "index.md")

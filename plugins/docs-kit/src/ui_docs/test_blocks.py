@@ -37,8 +37,11 @@ def test_the_facts_of_kit_1_have_each_component_of_each_block(fixtures: Path, ca
         for name in (f"@odere-pro/ui-components-kit-{library}" for library in ("astro", "svelte", "react"))
     ]
     assert "command-reference: FilterBar, Table, InlineCommand" in out
-    assert "shell: Frame, PartNav, ProgressBar, Toc, PartMenu, SearchDialog, ModeSwitch, PageFoot, Link" in out
-    assert out[-1] == "blocks: 13 blocks, 27 components, 0 not in the facts"
+    assert (
+        "shell: Frame, Kicker, PartNav, Popover, ProgressBar, Toc, PartMenu, SearchDialog, Button, PageFoot, Link"
+        in out
+    )
+    assert out[-1] == "blocks: 13 blocks, 29 components, 0 not in the facts"
 
 
 def test_a_component_that_an_old_version_does_not_have_is_named_with_its_block(bare: Write, capsys: Capture) -> None:
@@ -51,7 +54,7 @@ def test_a_component_that_an_old_version_does_not_have_is_named_with_its_block(b
         f'BL-01 {index} the block "command-reference" needs the InlineCommand, and the facts do not have it',
     ]
     assert out[0] == f"library: @odere-pro/ui-components-kit-svelte 0.9.0, facts in {FACTS}"
-    assert out[-1] == "blocks: 13 blocks, 27 components, 3 not in the facts"
+    assert out[-1] == "blocks: 13 blocks, 29 components, 3 not in the facts"
 
 
 def test_a_pattern_for_live_docs_in_the_facts_wins_over_the_list(bare: Write, capsys: Capture) -> None:
@@ -79,3 +82,14 @@ def test_each_block_has_a_need_and_the_page_blocks_are_no_section_blocks() -> No
     assert all(block.need and block.components for block in BLOCKS)
     assert {"shell", "landing", "document-page"} == {block.name for block in BLOCKS} - SECTION_BLOCKS
     assert "PartEnd" not in _all()
+
+
+@pytest.mark.req("DK-04")
+def test_the_reference_of_the_skill_has_the_same_list_of_blocks() -> None:
+    page = Path(__file__).resolve().parents[2] / "skills/live-docs/references/blocks.md"
+    rows = [line.split("|") for line in page.read_text(encoding="utf-8").splitlines() if line.startswith("| `")]
+    listed = [tuple(cell.strip() for cell in row[1:6]) for row in rows if len(row) == 7]
+    assert listed == [
+        (f"`{block.name}`", block.place.capitalize(), block.need, ", ".join(block.components), block.example or "None")
+        for block in BLOCKS
+    ]

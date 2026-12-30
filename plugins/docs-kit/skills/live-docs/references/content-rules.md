@@ -16,7 +16,7 @@ Bottom line: start each part with the answer, take each fact from a file, and sa
 | Show each fact 1 time, and link to it | "See the table of the commands" with a link | The same commands in 2 parts |
 | Say what does not exist, and name what to use | "The project has no API. Use the command line" | No word about an API |
 | Give each claim its source | A link to the result file or the command that proves it | "It is reliable" |
-| Keep the text in Markdown and the data in files | A part reads its text with the Markdown component | The text of a part in an `.astro` file |
+| Keep the text in Markdown and the data in files | A part reads its text with the Markdown component | The text of a part in a page file |
 | Keep the prose of 1 part to 450 words | The details are in a table or on a document page | 3 windows of text before the first table |
 | Put a warning in a Callout | A Callout with "This command deletes the test data" | The same words in the middle of a paragraph |
 | Mark each value of an AI model | "Written by a model, and not checked by a person" | The value with no mark |
@@ -28,6 +28,8 @@ Bottom line: start each part with the answer, take each fact from a file, and sa
 - A copied command works as it is. Write `make orders STORE=north`, and not `make orders STORE=<store>`.
 - If the reader must change a value, give an example that works. Then say in the sentence which word to change.
 - Put 1 command in a sentence, and more than 1 in a code block.
+- Put no link directly under an InlineCommand in the same text block. An InlineCommand is 26 px high, so the 2 targets are too near for a finger.
+- Put the link in the sentence before the command, or start a new paragraph for it.
 
 ## Words
 

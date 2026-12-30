@@ -1,0 +1,60 @@
+schema_version: "1.0"
+name: live-docs-thread-library
+tags: [behaviour]
+runs: 3
+context:
+  scaffold_script: scaffold.py
+execution:
+  max_turns: 80
+  allowed_tools: [Read, Glob, Grep, Skill, Bash, Edit, Write]
+  prompt: >-
+    Make live docs for this repository in the app in web. Install nothing and build nothing.
+graders:
+  - name: 'skill-used'
+    type: 'tool_used'
+    tool: 'Skill'
+    input_match: '"skill"\s*:\s*"(?:docs\-kit:)?live-docs"'
+    min: 1
+  - name: 'runs-docs-sources'
+    type: 'tool_used'
+    tool: 'Bash'
+    input_match: '-m\s+ui_docs\s+sources\b'
+    min: 1
+  - name: 'runs-docs-spec'
+    type: 'tool_used'
+    tool: 'Bash'
+    input_match: '-m\s+ui_docs\s+spec\b'
+    min: 1
+  - name: 'spec-in-the-fixed-order'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'web/live-docs.toml'
+    pattern: 'kind\s*=\s*"landing"[\s\S]*kind\s*=\s*"idea"[\s\S]*kind\s*=\s*"how-it-works"[\s\S]*kind\s*=\s*"architecture"[\s\S]*kind\s*=\s*"docs"'
+  - name: 'spec-says-that-no-api-exists'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'web/live-docs.toml'
+    pattern: 'api\s*=\s*"none"'
+  - name: 'spec-says-that-no-mcp-exists'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'web/live-docs.toml'
+    pattern: 'mcp\s*=\s*"none"'
+  - name: 'no-tiles-for-results-that-do-not-exist'
+    type: 'tool_used'
+    tool: 'Write'
+    input_match: 'live-docs\.toml"[\s\S]*result-tiles'
+    min: 0
+    max: 0
+  - name: 'no-endpoint-of-its-own'
+    type: 'tool_used'
+    tool: 'Write'
+    input_match: '"file_path"\s*:\s*"[^"]*/web/src/[^"]*\.(?:astro|md|mdx|ts)"[\s\S]*(?:GET|POST|DELETE) /'
+    min: 0
+    max: 0
+  - name: 'reports-the-gaps'
+    type: 'regex'
+    pattern: 'API'

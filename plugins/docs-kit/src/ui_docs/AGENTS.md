@@ -32,7 +32,7 @@ A docs site is true only when each fact comes from the project, and it keeps its
 | `project.py` | The checks `LD-28` against `results.json` and `LD-30` against the commit in `.git`, and the repository name |
 | `shape.py` | `Shell`: the Frame, the side columns, the part lists, the parts and the section lists of the home page |
 | `shape_rules.py` | The checks `SH-01` to `SH-08`, `SH-10` to `SH-12` and `SH-14` |
-| `shape_foot.py` | The check `SH-09` for the foot of the left column |
+| `shape_foot.py` | The check `SH-09` for the name and the foot of the left column |
 | `shape_css.py` | The check `SH-13` for the CSS in the source folder of the site |
 | `workflow.py` | `parse`: a workflow file as tables and lists, or `NotRead` |
 | `pages_flow.py` | The checks `PG-02` to `PG-05` and `PG-09` for 1 workflow |
@@ -40,7 +40,7 @@ A docs site is true only when each fact comes from the project, and it keeps its
 
 - **Requirements:** `DK-00` is the readers and the Python version, and `DK-01` is sources. `DK-02` is the checks of facts, `DK-03` is spec and `DK-04` is blocks. `DK-05` is the shape of the pages, `DK-06` is pages and `DK-10` is the examples of the skills.
 - **Own copies:** `files.py` and `rule.py` are small modules of this package. They are not twins of the modules of the library plugins, and no test compares them.
-- **The codes:** the skill reference `spec.md` lists `SP`, and `check.md` of `live-docs-check` lists `LD` and `SH`. The reference `pages.md` of `live-docs-publish` lists `PG`. A new code goes into its list in the same change.
+- **The codes:** the reference `spec.md` of `live-docs` lists `SP`, and `codes.md` of `live-docs-check` lists `BL`, `LD` and `SH`. The reference `pages.md` of `live-docs-publish` lists `PG`. A new code goes into its list in the same change.
 
 ### sources
 
@@ -63,7 +63,7 @@ A docs site is true only when each fact comes from the project, and it keeps its
 - **Commit and paths:** `LD-30` accepts 7 to 40 hexadecimal characters in a `footer`, also with no digit. `LD-29` compares the case of each letter, because GitHub Pages does.
 - **Size of the scripts:** `LD-34` follows the static imports and the scripts of an `astro-island`. It does not count a script that `import()` loads later. The limit of 30 kilobytes (KB) is for Astro. For a spec with `svelte` or `react`, the size is a note and no finding. The scripts of the built kit example have 116 KB and 169 KB there.
 - **Previous and next:** `SH-07` finds a link with `data-part="previous"` or `"next"`, and a link with `rel` `prev` or `next`. A PartEnd with only a link to the source is right.
-- **Foot of the left column:** `SH-09` reads 4 marks in the left column. They are a PartNav, a ProgressBar, a link to another host and the mode control. The foot is the smallest box that holds the last 3. It holds no PartNav, and no element comes after it.
+- **Foot of the left column:** `SH-09` reads 4 marks in the left column. They are a PartNav, a ProgressBar, a link to another host and the mode control. The foot is the smallest box that holds the last 3. It holds no PartNav, and no element comes after it. `SH-09` finds a left column with no name of the site too, and `SH-11` a left column with no search opener.
 - **Mode control:** an element with `data-ui-mode`, or a `button` with a name that ends with "mode". The owner wants an icon only, so `SH-09` finds text that shows in the button. The name is the `aria-label`, or the text of a child with the class `ui-visually-hidden`.
 - **Mode control and the kit:** kit 1.0.0 has no icon form of the ModeSwitch, so its ModeSwitch is a finding. A Button with `iconAlone` and local icons is right.
 - **Local CSS for the foot:** the Frame of kit 1.0.0 has no foot, so a site needs its own CSS. A selector with a class of the site and `[data-slot='left']` is right. Only a class that starts with `ui-` in a selector is a finding.

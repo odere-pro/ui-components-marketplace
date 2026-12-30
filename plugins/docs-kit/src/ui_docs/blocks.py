@@ -25,8 +25,20 @@ BLOCKS = (
     Block(
         "shell",
         "page",
-        "The frame of each page: 2 side columns, the part list, the progress, the search, the mode and the page foot",
-        ("Frame", "PartNav", "ProgressBar", "Toc", "PartMenu", "SearchDialog", "ModeSwitch", "PageFoot", "Link"),
+        "The frame of each page: 2 side columns, the name, the part list, the progress, the search, the mode, the foot",
+        (
+            "Frame",
+            "Kicker",
+            "PartNav",
+            "Popover",
+            "ProgressBar",
+            "Toc",
+            "PartMenu",
+            "SearchDialog",
+            "Button",
+            "PageFoot",
+            "Link",
+        ),
         "Examples/Live docs",
     ),
     Block(

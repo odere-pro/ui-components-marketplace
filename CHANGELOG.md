@@ -17,6 +17,9 @@ This file lists the changes of each plugin release. The owner sets the tags.
 - 3 new commands. `spec` checks the file `live-docs.toml` against the fixed thread, and `blocks` lists the closed list of blocks. `pages` checks the set-up for GitHub Pages.
 - `check --spec` has 14 new checks for the shape of the pages: `SH-01` to `SH-14`. `sources` finds 6 more kinds of source.
 - `LD-30` accepts a commit with no digit.
+- 3 skills. `live-docs` makes the site in one shot from a spec file and a closed list of blocks. `live-docs-check` reports, and `live-docs-publish` publishes to GitHub Pages after 1 question.
+- The site is always 1 scroll page with the fixed thread. It has a landing area, then the idea, how it works, the architecture, the documentation and optional questions.
+- 21 eval cases are written. No case ran with a model.
 
 ### astro-kit 1.0.5: the docs skill leaves
 

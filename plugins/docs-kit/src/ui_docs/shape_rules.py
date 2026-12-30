@@ -159,6 +159,8 @@ def search(shell: Shell, spec: Spec) -> Iterator[Finding]:
             )
     if shell.left is None or not any(not under(node, shell.left) for node in openers):
         yield shell.finding("SH-11", shell.left, "no search opener is outside the left column")
+    if shell.left is not None and not any(under(node, shell.left) for node in openers):
+        yield shell.finding("SH-11", shell.left, "no search opener is in the left column")
 
 
 def controls(shell: Shell, spec: Spec) -> Iterator[Finding]:

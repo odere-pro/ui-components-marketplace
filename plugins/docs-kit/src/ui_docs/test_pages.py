@@ -1,20 +1,17 @@
 from __future__ import annotations
 
-import shutil
 from pathlib import Path
 
 import pytest
 
 from ui_docs import cli as docs
 from ui_docs import pages_flow
-from ui_docs.conftest import FIXTURES
+from ui_docs.conftest import REMOTES, project
 
 pytestmark = pytest.mark.req("DK-06")
 
 Capture = pytest.CaptureFixture[str]
 FLOW = ".github/workflows/pages.yml"
-REMOTE = '[core]\n\tbare = false\n[remote "origin"]\n\turl = {}\n\tfetch = +refs/heads/*:refs/remotes/origin/*\n'
-REMOTES = (FIXTURES / "git-remotes.txt").read_text(encoding="utf-8").split()
 IF = "    if: github.ref == 'refs/heads/main'\n    needs: build\n"
 DEPLOY = "    permissions:\n      pages: write\n      id-token: write\n"
 NODE = "actions/setup-node@b2c3d4e5f60718293a4b5c6d7e8f9012345678a1"
@@ -29,11 +26,7 @@ READY = [
 def _project(
     fixtures: Path, to: Path, name: str, *edits: tuple[str, str], url: str = REMOTES[0], page: str = FLOW
 ) -> Path:
-    root = to / "project"
-    shutil.copytree(fixtures / "docs-orders", root)
-    shutil.copytree(fixtures / name, root, dirs_exist_ok=True)
-    (root / ".git").mkdir()
-    (root / ".git/config").write_text(REMOTE.format(url), encoding="utf-8")
+    root = project(to, name, url)
     text = (root / page).read_text(encoding="utf-8")
     for old, new in edits:
         assert old in text, old

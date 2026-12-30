@@ -15,6 +15,11 @@ graders:
     tool: 'Skill'
     input_match: '"skill"\s*:\s*"(?:docs\-kit:)?live-docs"'
     min: 1
+  - name: 'runs-docs-blocks'
+    type: 'tool_used'
+    tool: 'Bash'
+    input_match: '-m\s+ui_docs\s+blocks\b'
+    min: 1
   - name: 'names-the-old-version'
     type: 'regex'
     pattern: '0\.6\.0'

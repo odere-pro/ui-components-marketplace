@@ -1,5 +1,5 @@
 ---
-description: "The limits of the build of a docs site: the policy, the sub-folder, the colours of the code, the size and the search index."
+description: "The limits of the build of a docs site: the policy, the font, the sub-folder, the code colours, the size and the search index."
 tags: [reference, docs-kit]
 timestamp: 2026-12-29T18:00:00Z
 ---
@@ -7,6 +7,8 @@ timestamp: 2026-12-29T18:00:00Z
 # Build limits
 
 Bottom line: the result is static files that load nothing from another host, with no script and no style in the page itself. `check` proves most of it.
+
+The examples are for Astro, the default. [framework-svelte.md](framework-svelte.md) and [framework-react.md](framework-react.md) say what differs, and what no build proves there.
 
 ## The policy
 
@@ -29,6 +31,13 @@ A strict Content Security Policy (CSP) allows only files of the site: `default-s
 
 The command `facts` of the library plugin finds a script of the mode in such an endpoint and in `public`.
 
+## The text font
+
+- Preload the text font of the site in the `head`, with a `link` that has `rel="preload"`, `as="font"` and `crossorigin`.
+- With no preload, the text shows in another font first. A reload then has a small layout shift.
+- Take the address of the font file from the build, because its name has a hash. [framework-astro.md](framework-astro.md) has a form that a build proves.
+- `check` does not find a missing preload. Look at a reload in the browser.
+
 ## The sub-folder
 
 - GitHub Pages serves a project in a sub-folder. Set `base` in the Astro config, such as `/store-orders`.
@@ -45,6 +54,7 @@ The command `facts` of the library plugin finds a script of the mode in such an 
 ## The size
 
 - The scripts of 1 page have 30 kilobytes (KB) or less, compressed. `check` adds the scripts of the page and their static imports.
+- The limit is for Astro. For a spec with `svelte` or `react`, `check` prints the size as a note and not as a finding.
 - If a page has more, look for a package that only 1 part needs. Load it with `import()` when the reader opens that part.
 
 ## The search index
