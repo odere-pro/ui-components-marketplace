@@ -1,0 +1,95 @@
+---
+import '@odere-pro/ui-components-kit-css/theme.css';
+import '../styles/site.css';
+import Button from '@odere-pro/ui-components-kit-astro/Button.astro';
+import Frame from '@odere-pro/ui-components-kit-astro/Frame.astro';
+import Kicker from '@odere-pro/ui-components-kit-astro/Kicker.astro';
+import Link from '@odere-pro/ui-components-kit-astro/Link.astro';
+import PageFoot from '@odere-pro/ui-components-kit-astro/PageFoot.astro';
+import ProgressBar from '@odere-pro/ui-components-kit-astro/ProgressBar.astro';
+import SearchDialog from '@odere-pro/ui-components-kit-astro/SearchDialog.astro';
+import { links, name, pageFoot, searchFilters, searchGroups, searchId, withBase } from '../lib/site';
+
+interface Props {
+  title: string;
+  description: string;
+  isHome: boolean;
+  place: string;
+}
+
+const { title, description, isHome, place } = Astro.props;
+const opener = { 'data-ui-search-open': searchId, 'aria-haspopup': 'dialog' } as const;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <script is:inline src={withBase('mode.js')}></script>
+    <script is:inline src={withBase('columns.js')}></script>
+  </head>
+  <body>
+    <Frame leftLabel="Site" rightLabel="On this page" skipLabel="Skip to the content" sideControls rightWideOnly>
+      <div slot="left" class="side">
+        <Kicker text={`${name} docs`} class="side-name" />
+        <Button label="Search" class="side-search" {...opener} />
+        <slot name="nav" />
+        <div class="side-foot">
+          <ProgressBar
+            class="side-bar"
+            label="Read so far"
+            value={0}
+            text="0%"
+            template="{percent}%"
+            detail={place}
+            detailTemplate="Part {part} of {total}"
+            variant="dotted"
+          />
+          <ul class="side-links">
+            {links.map(({ href, label }) => (
+              <li><Link href={href} label={label} external externalHint="(opens in a new tab)" /></li>
+            ))}
+          </ul>
+          <span class="live-docs-mode" data-ui-mode>
+            <Button label="Dark mode" iconAlone>
+              <svg data-icon="moon" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16">
+                <path d="M13 10.5A6 6 0 0 1 5.5 3 6 6 0 1 0 13 10.5Z" fill="none" stroke="currentColor"></path>
+              </svg>
+              <svg data-icon="sun" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16">
+                <circle cx="8" cy="8" r="3" fill="none" stroke="currentColor"></circle>
+              </svg>
+            </Button>
+          </span>
+        </div>
+      </div>
+      <Fragment slot="header"><slot name="header" /></Fragment>
+      <Button label="Search the docs" class="search-again" {...opener} />
+      <SearchDialog
+        id={searchId}
+        label="Search the docs"
+        fieldLabel="Search parts, commands, endpoints and documents"
+        closeLabel="Close the search"
+        resultsLabel="Results"
+        count="Results: {shown}"
+        emptyText="Nothing matches. Try a command or the title of a part."
+        controlKey="Ctrl"
+        filtersLabel="Type of result"
+        filters={searchFilters}
+        groups={searchGroups(isHome ? '' : withBase('/'))}
+        omitButton
+        markFirst
+      />
+      <slot />
+      <PageFoot {...pageFoot} />
+      <Fragment slot="right"><slot name="right" /></Fragment>
+    </Frame>
+    <script>
+      import { mode } from '@odere-pro/ui-components-kit-core';
+
+      mode.bindModeSwitches(document, mode.browserEnv(window));
+    </script>
+  </body>
+</html>

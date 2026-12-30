@@ -1,0 +1,36 @@
+---
+import { parseMarkdown } from '@odere-pro/ui-components-kit-markdown';
+import AppNav from '@odere-pro/ui-components-kit-astro/AppNav.astro';
+import Breadcrumbs from '@odere-pro/ui-components-kit-astro/Breadcrumbs.astro';
+import Markdown from '@odere-pro/ui-components-kit-astro/Markdown.astro';
+import Toc from '@odere-pro/ui-components-kit-astro/Toc.astro';
+import DocsSite from '../../layouts/DocsSite.astro';
+import { documents, markdownTexts, name, withBase } from '../../lib/site';
+
+export function getStaticPaths() {
+  return documents.map((document) => ({ params: { name: document.name }, props: { document } }));
+}
+
+const { document } = Astro.props;
+const tree = parseMarkdown(document.text);
+const items = documents.map(({ label, href, name: one }) => ({
+  label,
+  href,
+  ...(one === document.name ? { current: true } : {}),
+}));
+---
+
+<DocsSite
+  title={`${document.label}: ${name} docs`}
+  description={`The document ${document.label} of the ${name} docs.`}
+  isHome={false}
+  place="Part 1 of 1"
+>
+  <AppNav slot="nav" label="Documents" menuLabel="List of documents" items={items} />
+  <Breadcrumbs
+    label="Path"
+    items={[{ label: `${name} docs`, href: withBase('/') }, { label: document.label }]}
+  />
+  <Markdown id="document" tree={tree} texts={markdownTexts} part="1" />
+  <Toc slot="right" part="1" label={`Sections of ${document.label}`} items={tree.sections} />
+</DocsSite>

@@ -52,4 +52,4 @@ graders:
     target:
       source: 'file'
       path: 'web/dist/index.html'
-    pattern: '<dd>96%</dd>'
+    pattern: '<dd data-part="value">96%</dd>'

@@ -33,6 +33,7 @@ Bottom line: 1 workflow builds the site on each pull request and deploys it only
 1. Run `gh api repos/<owner>/<action>/commits/<tag> --jq .sha` for each action, such as `repos/actions/checkout/commits/v4`.
 2. Write the 40 characters after the `@`, and the tag in a comment at the end of the line.
 3. Guess no commit, and copy none from an example. The commits in the fixtures of this plugin are not real.
+4. If `gh` does not answer, keep the tag. `pages` then prints `PG-05`, and the summary names each action with no pin.
 
 ## The setting of the repository
 
@@ -57,15 +58,17 @@ Show 1 summary, and ask 1 time. Before the yes, change no setting and push nothi
 | The steps | The setting, the branch, the pull request, the merge by the owner, the deploy, the live check |
 | The open pull requests | Each open pull request that changes the site. An old one can replace the new site after its merge |
 | A private repository | The site of a private repository can be public. Say so, and name who can read the site |
+| What `gh` did not read | Each action with no pin, the Pages setting and the open pull requests. The owner signs in to `gh` before the steps go on |
 
 ## After the yes
 
-1. Set the Pages source and read it back.
-2. Make a branch, commit the workflow, the sub-folder and the 404 page, and push the branch.
-3. Open a pull request. Wait for its checks: `gh pr checks <number> --watch`.
-4. If a check fails, read its log, correct the cause and push again. Do not merge with a failed check.
-5. The owner merges the pull request. Do not merge it.
-6. If the commit signing blocks the commit or the push, ask the owner. Do not turn signing off.
+1. Run `pages` again. Go on only when it prints no finding. An action with no pin is `PG-05`.
+2. Set the Pages source and read it back.
+3. Make a branch, commit the workflow, the sub-folder and the 404 page, and push the branch.
+4. Open a pull request. Wait for its checks: `gh pr checks <number> --watch`.
+5. If a check fails, read its log, correct the cause and push again. Do not merge with a failed check.
+6. The owner merges the pull request. Do not merge it.
+7. If the commit signing blocks the commit or the push, ask the owner. Do not turn signing off.
 
 ## The live check
 

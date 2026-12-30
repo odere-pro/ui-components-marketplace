@@ -18,7 +18,5 @@ app.write_text(text, encoding="utf-8")
 Path("ui_docs").symlink_to(plugin / "src" / "ui_docs")
 subprocess.run(["git", "init", "-q", "."], check=True)
 subprocess.run(["git", "add", "."], check=True)
-subprocess.run(
-    ["git", "-c", "user.name=eval", "-c", "user.email=eval@localhost", "commit", "-q", "-m", "chore: start"],
-    check=True,
-)
+who = ["-c", "user.name=eval", "-c", "user.email=eval@localhost", "-c", "commit.gpgsign=false"]
+subprocess.run(["git", *who, "commit", "-q", "-m", "chore: start"], check=True)

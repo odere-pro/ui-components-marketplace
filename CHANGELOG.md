@@ -16,6 +16,12 @@ This file lists the changes of each plugin release. The owner sets the tags.
 - `mistakes.md` has the new row R-4 for this fault.
 - No command and no check changes. `docs/docs-evals.md` has the record of the checks in a browser at 1280, 800 and 320 px.
 - The judge of the eval case `live-docs-check-no-trigger` accepts an answer that finds no README. The start folder of the case is empty, so the first run failed for the wrong reason.
+- `live-docs` names the reference of the framework in step 2, and step 8 reads the facts of the shell components. A first eval run wrote a Svelte shell with no read of the two.
+- `live-docs-publish` goes on when `gh` does not answer. It keeps the tag of each action, names what `gh` did not read in the 1 summary, and pushes nothing while `pages` prints `PG-05`.
+- 6 eval cases have a time limit of their own: 1200 s for a whole site, and 600 s for a part. The first run stopped 4 cases at 300 s.
+- The eval cases of the 2 check skills and of the publish skill start from a repository at the commit of the built pages. Git ignores the built folder there, and the scratch commit has no signature.
+- The new fixture `docs-site-source` is the source of the built pages of `docs-orders`. It builds with version 1.0.0 of the kit, and its build passes `check` with the spec. The 2 publish cases use it.
+- The judge lines of `live-docs-blocks`, `live-docs-check-faults`, `live-docs-check-shape` and `live-docs-publish-ready` name the list of blocks and the faults that follow from a planted fault.
 
 ### docs-kit 0.1.0: the plugin
 

@@ -5,7 +5,8 @@ runs: 3
 context:
   scaffold_script: scaffold.py
 execution:
-  max_turns: 80
+  max_turns: 120
+  timeout_seconds: 1200
   allowed_tools: [Read, Glob, Grep, Skill, Bash, Edit, Write]
   prompt: >-
     Make live docs for this repository in the app in web. Install nothing and build nothing.

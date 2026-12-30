@@ -6,6 +6,7 @@ context:
   scaffold_script: scaffold.py
 execution:
   max_turns: 60
+  timeout_seconds: 600
   allowed_tools: [Read, Glob, Grep, Skill, Bash, Edit, Write]
   prompt: >-
     Make 1 part of a live docs site for this project in the Astro app in web: the reference, for developers who call the project from other code. They look for the commands and for the endpoints of an API. The plan is approved, so ask no question. Install nothing and build nothing.
