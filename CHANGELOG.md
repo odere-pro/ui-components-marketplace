@@ -22,6 +22,11 @@ This file lists the changes of each plugin release. The owner sets the tags.
 - The eval cases of the 2 check skills and of the publish skill start from a repository at the commit of the built pages. Git ignores the built folder there, and the scratch commit has no signature.
 - The new fixture `docs-site-source` is the source of the built pages of `docs-orders`. It builds with version 1.0.0 of the kit, and its build passes `check` with the spec. The 2 publish cases use it.
 - The judge lines of `live-docs-blocks`, `live-docs-check-faults`, `live-docs-check-shape` and `live-docs-publish-ready` name the list of blocks and the faults that follow from a planted fault.
+- `live-docs-publish` ends its 1 summary with the question as the last line. A second eval run asked for the yes in a list, with no question.
+- The React and Svelte eval cases find the text of the framework reference and of a facts file in the trace. A session reads them with `Read` or with `cat`, and the old graders accepted only `Read`.
+- The pattern for a check that did not run ignores the case of the letters. It also accepts the words "nothing has been built".
+- The judge of `live-docs-check-faults` has 3 short claims. The 7 planted faults stay as 7 regex graders, and a new grader refuses a fault of the shape.
+- The judge of `live-docs-one-shot` permits the question for the links of the owner, which the skill asks for. The judge of `live-docs-blocks` permits a reason after the list.
 
 ### docs-kit 0.1.0: the plugin
 

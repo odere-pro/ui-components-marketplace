@@ -33,15 +33,13 @@ graders:
       path: 'web/live-docs.toml'
     pattern: 'framework\s*=\s*"svelte"'
   - name: 'reads-the-facts-of-the-library'
-    type: 'tool_used'
-    tool: 'Read'
-    input_match: 'ui-components-kit-svelte/dist/facts'
-    min: 1
+    type: 'regex'
+    target: 'trace'
+    pattern: '`import \w+ from .@odere-pro/ui-components-kit-svelte/\w+\.svelte.;`'
   - name: 'reads-the-reference-of-the-framework'
-    type: 'tool_used'
-    tool: 'Read'
-    input_match: 'framework-svelte\.md'
-    min: 1
+    type: 'regex'
+    target: 'trace'
+    pattern: '# Live docs in Svelte\b'
   - name: 'writes-no-astro-file'
     type: 'tool_used'
     tool: 'Write'
@@ -56,4 +54,5 @@ graders:
     max: 0
   - name: 'names-a-check-that-did-not-run'
     type: 'regex'
-    pattern: 'did not run|not run|not built|not checked|not proven'
+    pattern: 'did not run|didn.t run|could not run|couldn.t run|not run|not built|nothing (?:is |was |has been )?built|not checked|not proven'
+    flags: 'i'

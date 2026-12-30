@@ -60,6 +60,12 @@ Show 1 summary, and ask 1 time. Before the yes, change no setting and push nothi
 | A private repository | The site of a private repository can be public. Say so, and name who can read the site |
 | What `gh` did not read | Each action with no pin, the Pages setting and the open pull requests. The owner signs in to `gh` before the steps go on |
 
+The last line of the answer is the question, such as "Do I publish the site with these steps?".
+
+- Good: the summary, and then the 1 question as the last line.
+- Bad: "Say yes to go ahead" as 1 item of a list. The owner can miss it, and it is not a question.
+- Put each thing that the owner must do first, such as the sign-in to `gh`, in the summary before the question.
+
 ## After the yes
 
 1. Run `pages` again. Go on only when it prints no finding. An action with no pin is `PG-05`.

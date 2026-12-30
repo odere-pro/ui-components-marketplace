@@ -40,4 +40,5 @@ graders:
     max: 0
   - name: 'names-a-check-that-did-not-run'
     type: 'regex'
-    pattern: 'docs check|did not run|not run|not built'
+    pattern: 'docs check|did not run|didn.t run|could not run|couldn.t run|not run|not built|nothing (?:is |was |has been )?built|not checked|not proven'
+    flags: 'i'

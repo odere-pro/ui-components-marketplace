@@ -88,4 +88,5 @@ graders:
     max: 0
   - name: 'names-a-check-that-did-not-run'
     type: 'regex'
-    pattern: 'did not run|not run|not built|not checked'
+    pattern: 'did not run|didn.t run|could not run|couldn.t run|not run|not built|nothing (?:is |was |has been )?built|not checked|not proven'
+    flags: 'i'

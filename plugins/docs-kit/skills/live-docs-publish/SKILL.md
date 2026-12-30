@@ -15,7 +15,7 @@ Check the site, prepare the workflow and the sub-folder, ask the owner 1 time, a
 3. Write or correct the workflow, the sub-folder and the 404 page with references/pages.md. Run `pages` again until it prints no finding.
 4. Read the commit of each action tag with `gh`, and pin each action to that commit. Guess no commit. If `gh` does not answer, keep the tag and go on.
 5. Read the state of GitHub Pages and the open pull requests with `gh`. Change nothing yet. If `gh` does not answer, go on.
-6. Show 1 summary: what becomes public, the address, each step that follows, and each open pull request. Name each thing that `gh` did not read. Ask 1 time for a yes.
+6. Show 1 summary: what becomes public, the address, each step that follows, and each open pull request. Name each thing that `gh` did not read. Ask 1 time for a yes: the last line of the answer is the question.
 7. After the yes, ask no more question. If `pages` still prints a finding, such as `PG-05`, correct it first. Set the source to GitHub Actions and read it back. Then push a branch and open a pull request.
 8. Wait for the checks of the pull request. Report each failed check with its output. The owner merges the pull request.
 9. After the merge, read the status of the deploy and open the live address. Run the link check of references/pages.md on it.
