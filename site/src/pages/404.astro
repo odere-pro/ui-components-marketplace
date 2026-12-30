@@ -1,0 +1,13 @@
+---
+import Link from '@odere-pro/ui-components-kit-astro/Link.astro';
+import PageTitle from '@odere-pro/ui-components-kit-astro/PageTitle.astro';
+import DocsSite from '../layouts/DocsSite.astro';
+import { homeHref, siteName } from '../lib/page';
+
+const title = 'This page does not exist';
+---
+
+<DocsSite title={`${title} | ${siteName} docs`} description={`The address is not a page of the ${siteName} docs.`} isHome={false}>
+  <PageTitle slot="header" title={title} lead="The address can be old, or it can have a typing error." />
+  <p>Go to <Link href={homeHref} label={`the start of the ${siteName} docs`} />.</p>
+</DocsSite>
